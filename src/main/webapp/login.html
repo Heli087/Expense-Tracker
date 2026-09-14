@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up - Expense Tracker</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap-layout.css">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.06) 0%, rgba(15, 23, 42, 0.03) 100%);
+            padding: 1.5rem;
+            position: relative;
+        }
+        [data-bs-theme="dark"] body {
+            background: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 1.25rem;
+            border: 1px solid var(--border-color, #e2e8f0);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            background: var(--card-bg, #ffffff);
+            backdrop-filter: blur(16px);
+        }
+        [data-bs-theme="dark"] .auth-card {
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .brand-logo-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        .nav-pills-auth {
+            background-color: var(--bs-tertiary-bg);
+            padding: 4px;
+            border-radius: 50rem;
+        }
+        .nav-pills-auth .nav-link {
+            border-radius: 50rem;
+            color: var(--bs-secondary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.6rem 1.25rem;
+            transition: all 0.2s ease;
+        }
+        .nav-pills-auth .nav-link.active {
+            background: var(--primary, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        }
+        .theme-toggle-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--border-color, #e2e8f0);
+            color: var(--text-color, #0f172a);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .theme-toggle-btn:hover {
+            transform: scale(1.08);
+        }
+        .input-group-text {
+            border-color: var(--bs-border-color);
+            background-color: var(--bs-tertiary-bg);
+            color: var(--bs-secondary-color);
+        }
+    </style>
+</head>
+<body data-no-auth="true">
+
+    <!-- Theme Toggle Floating Button -->
+    <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+
+    <div class="auth-card p-4 p-sm-5 my-auto">
+        <!-- Logo & Branding Header -->
+        <div class="text-center mb-4">
+            <div class="brand-logo-icon mb-3">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <h2 class="fw-bold tracking-tight mb-1">Expense Tracker</h2>
+            <p class="text-secondary small mb-0">Intelligent personal finance for a clearer future</p>
+        </div>
+
+        <!-- Auth Navigation Pills -->
+        <ul class="nav nav-pills nav-pills-auth nav-fill mb-4" id="authTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-panel" type="button" role="tab" aria-controls="login-panel" aria-selected="true">
+                    <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Sign In
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#register-panel" type="button" role="tab" aria-controls="register-panel" aria-selected="false">
+                    <i class="fa-solid fa-user-plus me-1"></i> Create Account
+                </button>
+            </li>
+        </ul>
+
+        <!-- Alert Notification Box -->
+        <div id="authAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3" role="alert"></div>
+
+        <div class="tab-content" id="authTabContent">
+            <!-- Sign In Panel -->
+            <div class="tab-pane fade show active" id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+                <form id="loginForm" autocomplete="on">
+                    <div class="mb-3">
+                        <label for="loginEmail" class="form-label small fw-semibold text-secondary">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="loginPassword" class="form-label small fw-semibold text-secondary mb-0">Password</label>
+                            <a href="#" class="small text-decoration-none text-primary">Forgot?</a>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+                            <button class="btn btn-outline-secondary" type="button" id="toggleLoginPasswordBtn" title="Toggle password visibility">
+                                <i class="fa-regular fa-eye" id="loginPasswordEye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label small text-secondary" for="rememberMe">Remember me</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="btn btn-primary w-100 py-2 fw-semibold rounded-pill shadow-sm">
+                        <span id="loginBtnText"><i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Sign In</span>
+                        <span id="loginBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Create Account Panel -->
+            <div class="tab-pane fade" id="register-panel" role="tabpanel" aria-labelledby="register-tab">
+                <form id="signupForm" autocomplete="on">
+                    <div class="mb-3">
+                        <label for="signupFullName" class="form-label small fw-semibold text-secondary">Full Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+                            <input type="text" class="form-control" id="signupFullName" placeholder="e.g. John Doe" required autocomplete="name">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signupEmail" class="form-label small fw-semibold text-secondary">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="signupEmail" placeholder="name@example.com" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="signupPassword" class="form-label small fw-semibold text-secondary">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" class="form-control" id="signupPassword" placeholder="Minimum 8 characters" required minlength="8" autocomplete="new-password">
+                            <button class="btn btn-outline-secondary" type="button" id="toggleSignupPasswordBtn" title="Toggle password visibility">
+                                <i class="fa-regular fa-eye" id="signupPasswordEye"></i>
+                            </button>
+                        </div>
+                        <div class="form-text small">Use 8 or more characters for security.</div>
+                    </div>
+
+                    <button type="submit" id="signupSubmitBtn" class="btn btn-primary w-100 py-2 fw-semibold rounded-pill shadow-sm">
+                        <span id="signupBtnText"><i class="fa-solid fa-user-plus me-2"></i>Create Account</span>
+                        <span id="signupBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Social Sign In Divider -->
+        <div class="position-relative my-4">
+            <hr class="text-secondary opacity-25">
+            <span class="position-absolute top-50 start-50 translate-middle px-3 bg-body small text-secondary">or continue with</span>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-6">
+                <button type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
+                    <i class="fa-brands fa-google text-danger"></i> Google
+                </button>
+            </div>
+            <div class="col-6">
+                <button type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
+                    <i class="fa-brands fa-apple"></i> Apple
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="text-center mt-4 pt-2">
+            <p class="text-secondary small mb-0">&copy; 2026 Expense Tracker. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Theme Toggle
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+        const themeIcon = document.getElementById("themeIcon");
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-bs-theme", theme);
+            localStorage.setItem("theme", theme);
+            if (theme === "dark") {
+                themeIcon.className = "fa-solid fa-sun text-warning";
+            } else {
+                themeIcon.className = "fa-solid fa-moon";
+            }
+        }
+
+        const savedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        applyTheme(savedTheme);
+
+        themeToggleBtn.addEventListener("click", () => {
+            const currentTheme = document.documentElement.getAttribute("data-bs-theme") || "light";
+            applyTheme(currentTheme === "dark" ? "light" : "dark");
+        });
+
+        // Toggle Password Visibility
+        function setupPasswordToggle(toggleBtnId, inputId, eyeId) {
+            const btn = document.getElementById(toggleBtnId);
+            const input = document.getElementById(inputId);
+            const eye = document.getElementById(eyeId);
+            if (btn && input && eye) {
+                btn.addEventListener("click", () => {
+                    if (input.type === "password") {
+                        input.type = "text";
+                        eye.className = "fa-regular fa-eye-slash";
+                    } else {
+                        input.type = "password";
+                        eye.className = "fa-regular fa-eye";
+                    }
+                });
+            }
+        }
+        setupPasswordToggle("toggleLoginPasswordBtn", "loginPassword", "loginPasswordEye");
+        setupPasswordToggle("toggleSignupPasswordBtn", "signupPassword", "signupPasswordEye");
+
+        // Helper Alert
+        const authAlert = document.getElementById("authAlert");
+        function showAlert(message, type = "danger") {
+            authAlert.className = `alert alert-${type} py-2 px-3 small rounded-3 mb-3`;
+            authAlert.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'} me-2"></i>${message}`;
+            authAlert.classList.remove("d-none");
+        }
+        function hideAlert() {
+            authAlert.classList.add("d-none");
+            authAlert.textContent = "";
+        }
+
+        // Check if already logged in
+        async function checkAlreadyLoggedIn() {
+            try {
+                const res = await fetch("GetLoggedInUserServlet");
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.status === "logged_in") {
+                        window.location.replace("dashboard.html");
+                    }
+                }
+            } catch (_) {}
+        }
+        checkAlreadyLoggedIn();
+
+        // Login Handler (Async fetch)
+        const loginForm = document.getElementById("loginForm");
+        const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+        const loginBtnText = document.getElementById("loginBtnText");
+        const loginBtnSpinner = document.getElementById("loginBtnSpinner");
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlert();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            if (!email || !password) {
+                showAlert("Please enter both email and password.");
+                return;
+            }
+
+            loginSubmitBtn.disabled = true;
+            loginBtnText.classList.add("d-none");
+            loginBtnSpinner.classList.remove("d-none");
+
+            const params = new URLSearchParams();
+            params.append("email", email);
+            params.append("password", password);
+
+            try {
+                const response = await fetch("LoginServlet", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: params.toString()
+                });
+
+                const data = await response.json();
+                if (data.status === "success") {
+                    window.location.href = "dashboard.html";
+                } else {
+                    showAlert(data.message || "Invalid email or password.", "danger");
+                    loginSubmitBtn.disabled = false;
+                    loginBtnText.classList.remove("d-none");
+                    loginBtnSpinner.classList.add("d-none");
+                }
+            } catch (err) {
+                console.error("Login error:", err);
+                showAlert("Unable to connect to the authentication server. Please try again.", "danger");
+                loginSubmitBtn.disabled = false;
+                loginBtnText.classList.remove("d-none");
+                loginBtnSpinner.classList.add("d-none");
+            }
+        });
+
+        // Registration Handler (Async fetch)
+        const signupForm = document.getElementById("signupForm");
+        const signupSubmitBtn = document.getElementById("signupSubmitBtn");
+        const signupBtnText = document.getElementById("signupBtnText");
+        const signupBtnSpinner = document.getElementById("signupBtnSpinner");
+
+        signupForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlert();
+
+            const fullName = document.getElementById("signupFullName").value.trim();
+            const email = document.getElementById("signupEmail").value.trim();
+            const password = document.getElementById("signupPassword").value;
+
+            if (!fullName || !email || !password) {
+                showAlert("Please fill in all required fields.");
+                return;
+            }
+            if (password.length < 8) {
+                showAlert("Password must be at least 8 characters long.");
+                return;
+            }
+
+            signupSubmitBtn.disabled = true;
+            signupBtnText.classList.add("d-none");
+            signupBtnSpinner.classList.remove("d-none");
+
+            const params = new URLSearchParams();
+            params.append("fullName", fullName);
+            params.append("email", email);
+            params.append("password", password);
+
+            try {
+                const response = await fetch("RegisterServlet", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: params.toString()
+                });
+
+                const data = await response.json();
+                if (data.status === "success") {
+                    showAlert("Account created successfully! Switching to sign in...", "success");
+                    signupForm.reset();
+                    setTimeout(() => {
+                        const loginTab = new bootstrap.Tab(document.getElementById("login-tab"));
+                        loginTab.show();
+                        document.getElementById("loginEmail").value = email;
+                        hideAlert();
+                    }, 1500);
+                } else {
+                    showAlert(data.message || "Failed to create account.", "danger");
+                }
+            } catch (err) {
+                console.error("Register error:", err);
+                showAlert("Unable to connect to the server. Please try again.", "danger");
+            } finally {
+                signupSubmitBtn.disabled = false;
+                signupBtnText.classList.remove("d-none");
+                signupBtnSpinner.classList.add("d-none");
+            }
+        });
+    </script>
+</body>
+</html>

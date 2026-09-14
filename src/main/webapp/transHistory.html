@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - Expense Tracker</title>
+
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Shared Bootstrap Layout CSS -->
+    <link href="css/bootstrap-layout.css" rel="stylesheet">
+
+    <style>
+        .transactions-page .type-toggle-btn {
+            flex: 1 1 0% !important;
+            width: 50% !important;
+            font-weight: 600;
+            padding: 0.45rem 0.75rem;
+            border-radius: 0.5rem !important;
+            font-size: 0.88rem;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+        .transactions-page .type-toggle-btn:hover,
+        .transactions-page .type-toggle-btn:focus,
+        .transactions-page .type-toggle-btn:active {
+            transform: none !important;
+        }
+        .transactions-page .btn-check:checked + #labelRadioExpense {
+            background-color: var(--soft-danger) !important;
+            border: 1px solid var(--soft-danger) !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+        }
+        .transactions-page .btn-check:not(:checked) + #labelRadioExpense {
+            background-color: transparent !important;
+            border: 1px solid rgba(220, 38, 38, 0.35) !important;
+            color: var(--soft-danger) !important;
+        }
+        .transactions-page .btn-check:not(:checked) + #labelRadioExpense:hover {
+            background-color: rgba(220, 38, 38, 0.08) !important;
+        }
+        .transactions-page .btn-check:checked + #labelRadioIncome {
+            background-color: var(--soft-success) !important;
+            border: 1px solid var(--soft-success) !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+        }
+        .transactions-page .btn-check:not(:checked) + #labelRadioIncome {
+            background-color: transparent !important;
+            border: 1px solid rgba(22, 163, 74, 0.35) !important;
+            color: var(--soft-success) !important;
+        }
+        .transactions-page .btn-check:not(:checked) + #labelRadioIncome:hover {
+            background-color: rgba(22, 163, 74, 0.08) !important;
+        }
+        .transactions-page #saveExpenseBtn {
+            width: 100% !important;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .transactions-page #saveExpenseBtn:hover,
+        .transactions-page #saveExpenseBtn:focus,
+        .transactions-page #saveExpenseBtn:active {
+            transform: none !important;
+        }
+        .transactions-page #saveExpenseBtn.btn-success {
+            background-color: var(--soft-success);
+            border-color: var(--soft-success);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+        }
+        .transactions-page #saveExpenseBtn.btn-success:hover,
+        .transactions-page #saveExpenseBtn.btn-success:focus,
+        .transactions-page #saveExpenseBtn.btn-success:active {
+            background-color: var(--soft-success-hover) !important;
+            border-color: var(--soft-success-hover) !important;
+            color: #ffffff !important;
+            transform: none !important;
+        }
+        .transactions-page #saveExpenseBtn.btn-primary:hover,
+        .transactions-page #saveExpenseBtn.btn-primary:focus,
+        .transactions-page #saveExpenseBtn.btn-primary:active {
+            transform: none !important;
+        }
+        .transactions-page .add-trans-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--card-shadow);
+        }
+        .transactions-page .history-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--card-shadow);
+        }
+        .transactions-page .history-table-container {
+            max-height: 520px;
+            overflow-y: auto;
+            position: relative;
+        }
+        .transactions-page .history-table thead th {
+            position: sticky;
+            top: 0;
+            background-color: var(--card-bg);
+            z-index: 2;
+            box-shadow: 0 1px 0 var(--card-border);
+        }
+        [data-bs-theme="dark"] .transactions-page .history-table thead th {
+            background-color: var(--card-bg);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="app-sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+                <div class="sidebar-brand-title">Expense Tracker</div>
+                <div class="sidebar-brand-subtitle">Personal Finance</div>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Main</div>
+            <a class="nav-link" href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-link active" href="transHistory.html">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Transactions</span>
+            </a>
+            <a class="nav-link" href="categories.html">
+                <i class="fa-solid fa-tags"></i>
+                <span>Categories</span>
+            </a>
+            <a class="nav-link" href="budget.html">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Budgets</span>
+            </a>
+
+            <div class="nav-section-title">Analytics</div>
+            <a class="nav-link" href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+            <a class="nav-link" href="search.html">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+            </a>
+
+            <div class="nav-section-title">Financial</div>
+            <a class="nav-link" href="previousyear.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Financial Years</span>
+            </a>
+
+            <div class="nav-section-title">Account</div>
+            <a class="nav-link" href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-user-pill">
+                <div class="sidebar-user-avatar user-avatar-initial">U</div>
+                <div class="overflow-hidden">
+                    <div class="fw-bold small text-truncate" id="sidebarUserName">Loading...</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Account Settings</div>
+                </div>
+            </a>
+            <button type="button" class="btn btn-outline-danger w-100 rounded-pill btn-sm py-2" onclick="logoutUser()">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+            </button>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <div class="main-wrapper">
+        <!-- TOP NAVBAR -->
+        <header class="app-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="nav-icon-btn d-lg-none" id="sidebarToggleBtn" type="button" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="navbar-search d-none d-md-block">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search transactions...">
+                </div>
+            </div>
+
+            <div class="navbar-actions">
+                <button type="button" class="nav-icon-btn" id="themeToggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon text-secondary" id="themeIcon"></i>
+                </button>
+
+                <div class="dropdown">
+                    <button class="nav-icon-btn p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="sidebar-user-avatar user-avatar-initial" style="width: 34px; height: 34px; font-size: 0.82rem;">U</div>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 rounded-4 mt-2">
+                        <li><h6 class="dropdown-header" id="navbarUserName">User</h6></li>
+                        <li><a class="dropdown-item py-2" href="settings.html"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="content-container transactions-page">
+            <!-- PAGE HEADER -->
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div>
+                    <h2 class="fw-bold mb-1">Transactions</h2>
+                    <p class="text-muted mb-0 small">Add, view, filter and manage your income and expenses in one place.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3 btn-sm" onclick="exportToCsv()">
+                        <i class="fa-solid fa-download me-1"></i> Export CSV
+                    </button>
+                    <button type="button" class="btn btn-primary rounded-pill px-3 btn-sm" onclick="focusAddTransaction()">
+                        <i class="fa-solid fa-plus me-1"></i> Add Transaction
+                    </button>
+                </div>
+            </div>
+
+            <!-- TWO-SECTION COMPACT LAYOUT: LEFT SIDE ADD (35-40%), RIGHT SIDE HISTORY (60-65%) -->
+            <div class="row g-3 g-xl-4 align-items-start">
+                <!-- LEFT SIDE (Desktop): ADD TRANSACTION -->
+                <div class="col-12 col-lg-5 col-xl-4">
+                    <div class="add-trans-card p-3 p-xl-4" id="addTransactionCard">
+                        <a id="addSection" style="position: relative; top: -70px; display: block; visibility: hidden;"></a>
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom flex-wrap gap-1">
+                            <h5 class="fw-bold mb-0 text-body">
+                                <i class="fa-solid fa-circle-plus text-primary me-2"></i>Add Transaction
+                            </h5>
+                            <!-- Compact Financial Year line defaulting to active year -->
+                            <div class="d-flex align-items-center gap-1 small text-muted">
+                                <span class="fw-semibold">FY:</span>
+                                <span id="activeYearText" class="d-none">Loading...</span>
+                                <select id="selYear" class="form-select form-select-sm py-0 px-2 fw-semibold rounded-pill" style="font-size: 0.78rem; width: auto; background-color: var(--app-bg); border-color: var(--card-border); color: var(--text-secondary);" title="Select Financial Year">
+                                    <option value="">Loading...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- No Financial Year Warning Notice -->
+                        <div id="noFyTransNotice" class="alert alert-warning border-0 rounded-3 p-3 mb-3 d-none">
+                            <div class="fw-bold mb-1"><i class="fa-solid fa-triangle-exclamation me-1"></i> No Financial Year configured</div>
+                            <div class="small text-muted mb-2">Create a Financial Year before adding transactions.</div>
+                            <a href="previousyear.html" class="btn btn-sm btn-primary rounded-pill px-3">
+                                <i class="fa-solid fa-plus me-1"></i> Add Financial Year
+                            </a>
+                        </div>
+
+                        <!-- Transaction Type Toggle: Expense / Income -->
+                        <div class="mb-3">
+                            <div class="btn-group w-100 p-1 rounded-3" style="background-color: var(--app-bg); display: flex !important; width: 100% !important;" role="group" aria-label="Transaction Type">
+                                <input type="radio" class="btn-check" name="txTypeRadio" id="typeRadioExpense" value="Debit" autocomplete="off" checked>
+                                <label class="btn btn-outline-danger border-0 type-toggle-btn d-flex align-items-center justify-content-center gap-1" for="typeRadioExpense" id="labelRadioExpense" style="flex: 1 1 50% !important; width: 50% !important;">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                    <span>Expense</span>
+                                </label>
+
+                                <input type="radio" class="btn-check" name="txTypeRadio" id="typeRadioIncome" value="Credit" autocomplete="off">
+                                <label class="btn btn-outline-success border-0 type-toggle-btn d-flex align-items-center justify-content-center gap-1" for="typeRadioIncome" id="labelRadioIncome" style="flex: 1 1 50% !important; width: 50% !important;">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                    <span>Income</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Add Transaction Form -->
+                        <form id="addTransactionForm" class="transaction-form d-flex flex-column gap-2">
+                            <input type="hidden" id="txTypeHidden" value="Debit">
+
+                            <!-- Category -->
+                            <div>
+                                <label for="expenseCategorySelect" id="lblCategory" class="form-label fw-semibold small text-muted mb-1">Category <span class="text-danger">*</span></label>
+                                <select id="expenseCategorySelect" class="form-select form-select-sm" required>
+                                    <option value="">Select Expense Category</option>
+                                </select>
+                            </div>
+
+                            <!-- Amount with dynamic currency -->
+                            <div>
+                                <label for="expenseAmount" id="lblAmount" class="form-label fw-semibold small text-muted mb-1">Amount Spent (<span class="currency-symbol-label">₹</span>) <span class="text-danger">*</span></label>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text currency-symbol-label fw-bold">₹</span>
+                                    <input type="number" step="0.01" min="0.01" id="expenseAmount" class="form-control form-control-sm" placeholder="0.00" required>
+                                </div>
+                            </div>
+
+                            <!-- Date -->
+                            <div>
+                                <label for="expenseDate" class="form-label fw-semibold small text-muted mb-1">Date <span class="text-danger">*</span></label>
+                                <input type="date" id="expenseDate" class="form-control form-control-sm" required>
+                            </div>
+
+                            <!-- Note (Optional) -->
+                            <div>
+                                <label for="expenseRemark" class="form-label fw-semibold small text-muted mb-1">Note (Optional)</label>
+                                <input type="text" id="expenseRemark" class="form-control form-control-sm" placeholder="e.g. Dinner with friends" maxlength="255">
+                            </div>
+
+                            <!-- Save Button -->
+                            <div class="pt-2 w-100" style="width: 100% !important;">
+                                <button type="submit" id="saveExpenseBtn" class="btn btn-primary rounded-pill w-100 fw-semibold py-2" style="width: 100% !important; min-width: 100% !important; max-width: 100% !important; display: block !important; box-sizing: border-box !important;">
+                                    <i class="fa-solid fa-check me-1"></i> <span id="saveBtnText">Save Expense</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: TRANSACTION HISTORY -->
+                <div class="col-12 col-lg-7 col-xl-8">
+                    <div class="history-card p-3 p-xl-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold mb-0">Transaction History</h5>
+                                <span class="text-muted small">Browse, filter, edit, or delete past entries</span>
+                            </div>
+                            <span class="badge badge-soft-primary px-3 py-1 rounded-pill fw-medium" id="historyCountBadge">0 Records</span>
+                        </div>
+
+                        <!-- COMPACT FILTER BAR -->
+                        <div class="p-2 p-sm-3 mb-3 border rounded-3" style="background-color: var(--app-bg);">
+                            <div class="row g-2 align-items-center">
+                                <!-- Search Keyword -->
+                                <div class="col-12 col-sm-6 col-md-3">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                        <input type="text" id="filterKeyword" class="form-control" placeholder="Search remark...">
+                                    </div>
+                                </div>
+
+                                <!-- Type Filter -->
+                                <div class="col-6 col-sm-6 col-md-2">
+                                    <select id="filterType" class="form-select form-select-sm">
+                                        <option value="">All Types</option>
+                                        <option value="Credit">Income</option>
+                                        <option value="Debit">Expense</option>
+                                    </select>
+                                </div>
+
+                                <!-- Category Filter -->
+                                <div class="col-6 col-sm-4 col-md-2">
+                                    <select id="filterCategory" class="form-select form-select-sm">
+                                        <option value="">All Categories</option>
+                                    </select>
+                                </div>
+
+                                <!-- Financial Year Filter -->
+                                <div class="col-6 col-sm-4 col-md-2">
+                                    <select id="filterYear" class="form-select form-select-sm">
+                                        <option value="">All Financial Years</option>
+                                    </select>
+                                </div>
+
+                                <!-- Sort By Filter -->
+                                <div class="col-6 col-sm-4 col-md-2">
+                                    <select id="filterSort" class="form-select form-select-sm">
+                                        <option value="newest" selected>Newest First</option>
+                                        <option value="oldest">Oldest First</option>
+                                        <option value="amount_desc">Amount High to Low</option>
+                                        <option value="amount_asc">Amount Low to High</option>
+                                    </select>
+                                </div>
+
+                                <!-- Reset Filter Button -->
+                                <div class="col-12 col-md-1 d-flex">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm w-100 rounded-pill" onclick="resetFilters()" title="Reset Filters">
+                                        <i class="fa-solid fa-rotate-left"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TRANSACTIONS TABLE WITH INTERNAL SCROLLING -->
+                        <div class="history-table-container">
+                            <table class="table table-hover history-table align-middle mb-0" id="historyTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Category / Source</th>
+                                        <th>Description</th>
+                                        <th>Financial Year</th>
+                                        <th class="text-end">Amount</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4 text-muted">
+                                            <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                                            Loading transaction history...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ================= EDIT TRANSACTION MODAL ================= -->
+<div class="modal fade" id="editExpenseModal" tabindex="-1" aria-labelledby="editExpenseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="editExpenseModalLabel">Edit Transaction</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editExpenseForm">
+                <input type="hidden" id="editTransId">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label for="editTransactionType" class="form-label fw-semibold small">Transaction Type <span class="text-danger">*</span></label>
+                        <select id="editTransactionType" class="form-select" required>
+                            <option value="Debit">Expense (Debit)</option>
+                            <option value="Credit">Income (Credit)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editCategorySelect" class="form-label fw-semibold small" id="editCategoryLabel">Category / Source <span class="text-danger">*</span></label>
+                        <select id="editCategorySelect" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editYearSelect" class="form-label fw-semibold small">Financial Year <span class="text-danger">*</span></label>
+                        <select id="editYearSelect" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editAmount" class="form-label fw-semibold small">Amount (<span class="currency-symbol-label">₹</span>) <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text currency-symbol-label">₹</span>
+                            <input type="number" step="0.01" min="0.01" id="editAmount" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editDate" class="form-label fw-semibold small">Date <span class="text-danger">*</span></label>
+                        <input type="date" id="editDate" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editRemark" class="form-label fw-semibold small">Description / Remark</label>
+                        <input type="text" id="editRemark" class="form-control" maxlength="255">
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="updateExpenseBtn" class="btn btn-primary rounded-pill px-4 fw-semibold">Update Transaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5.3 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Shared Layout Script -->
+<script src="JS/layout.js"></script>
+
+<!-- Integrated Transactions Page Logic -->
+<script>
+let allTransactions = [];
+let allCategories = [];
+let allYears = [];
+let currentTxType = "Debit"; // "Debit" for Expense, "Credit" for Income
+
+document.addEventListener("DOMContentLoaded", async function () {
+    // 1. Set today's date as smart default for Add Form
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("expenseDate").value = today;
+
+    // 2. Load all base data concurrently
+    await Promise.all([loadCategories(), loadYears(), loadTransactions()]);
+
+    // 3. Listen for global currency changes
+    window.addEventListener("currencyChanged", () => {
+        updateAmountLabel();
+        renderTable(getFilteredTransactions());
+    });
+
+    // 4. Add Transaction: Type switch listeners
+    document.getElementById("typeRadioExpense").addEventListener("change", function () {
+        if (this.checked) switchTransactionType("Debit");
+    });
+    document.getElementById("typeRadioIncome").addEventListener("change", function () {
+        if (this.checked) switchTransactionType("Credit");
+    });
+
+    // 5. Add Transaction: Financial Year selector change
+    document.getElementById("selYear").addEventListener("change", function () {
+        const chosenId = this.value;
+        const chosenYear = allYears.find(y => String(y.fyId || y.id) === String(chosenId));
+        if (chosenYear) {
+            document.getElementById("activeYearText").textContent = (chosenYear.fyName || chosenYear.year) + (chosenYear.isActive ? " (Active)" : "");
+            const curDate = document.getElementById("expenseDate").value;
+            const from = (chosenYear.fromDate || chosenYear.from || "").substring(0, 10);
+            const to = (chosenYear.toDate || chosenYear.to || "").substring(0, 10);
+            if (from && to && curDate && (curDate < from || curDate > to)) {
+                const todayStr = new Date().toISOString().split("T")[0];
+                document.getElementById("expenseDate").value = (todayStr >= from && todayStr <= to) ? todayStr : from;
+            }
+        }
+    });
+
+    // 5b. Add Transaction: Date change auto-syncs Financial Year
+    document.getElementById("expenseDate").addEventListener("change", syncYearWithExpenseDate);
+    document.getElementById("expenseDate").addEventListener("input", syncYearWithExpenseDate);
+
+    // 6. Add Transaction Form Submission
+    document.getElementById("addTransactionForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const saveBtn = document.getElementById("saveExpenseBtn");
+        const catSelect = document.getElementById("expenseCategorySelect");
+        const yearSelect = document.getElementById("selYear");
+        const amountInput = document.getElementById("expenseAmount");
+        const dateInput = document.getElementById("expenseDate");
+        const remarkInput = document.getElementById("expenseRemark");
+
+        const categoryId = catSelect.value;
+        const amount = amountInput.value;
+        const transDate = dateInput.value;
+        const remark = remarkInput.value.trim();
+        const txType = currentTxType;
+
+        if (!categoryId) {
+            window.showToast("Please select a category.", "warning");
+            catSelect.focus();
+            return;
+        }
+
+        if (!transDate) {
+            window.showToast("Please select a date.", "warning");
+            dateInput.focus();
+            return;
+        }
+
+        const matchedFy = findYearForDate(transDate);
+        if (!matchedFy && allYears && allYears.length > 0) {
+            window.showToast("No Financial Year configured for " + transDate + ". Please create it first.", "danger");
+            dateInput.focus();
+            return;
+        }
+
+        const fyId = matchedFy ? String(matchedFy.fyId || matchedFy.id) : yearSelect.value;
+
+        if (!fyId) {
+            window.showToast("Financial year is not selected.", "danger");
+            return;
+        }
+
+        if (!amount || Number(amount) <= 0) {
+            window.showToast("Please enter an amount greater than 0.", "warning");
+            amountInput.focus();
+            return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status"></span> Saving...`;
+
+        const formData = new URLSearchParams();
+        formData.append("categoryId", categoryId);
+        formData.append("fyId", fyId);
+        formData.append("amount", amount);
+        formData.append("transDate", transDate);
+        formData.append("remark", remark);
+        formData.append("transactionType", txType);
+
+        try {
+            const res = await fetch("AddExpenseServlet", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+                body: formData.toString()
+            });
+            const data = await res.json();
+
+            if (data.status === "success") {
+                const msg = txType === "Credit" ? "Income recorded successfully!" : "Expense added successfully!";
+                window.showToast(msg, "success");
+
+                // Clear/reset only necessary fields
+                amountInput.value = "";
+                remarkInput.value = "";
+                catSelect.value = "";
+
+                // AUTOMATICALLY REFRESH TRANSACTION HISTORY BELOW
+                localStorage.setItem("expense_tracker_crud_event", Date.now().toString());
+                await loadTransactions();
+            } else {
+                window.showToast(data.message || "Failed to save transaction", "danger");
+            }
+        } catch (err) {
+            console.error("Add transaction error:", err);
+            window.showToast("Server communication error.", "danger");
+        } finally {
+            saveBtn.disabled = false;
+            updateSaveButtonText();
+        }
+    });
+
+    // 7. Filter Bar Event Listeners
+    document.getElementById("filterKeyword").addEventListener("input", applyFilters);
+    document.getElementById("filterType").addEventListener("change", applyFilters);
+    document.getElementById("filterCategory").addEventListener("change", applyFilters);
+    document.getElementById("filterYear").addEventListener("change", applyFilters);
+    document.getElementById("filterSort").addEventListener("change", applyFilters);
+
+    // 8. Edit Modal: Type switcher & date sync
+    document.getElementById("editTransactionType").addEventListener("change", function () {
+        populateEditCategoryDropdown(this.value);
+    });
+    document.getElementById("editDate").addEventListener("change", function () {
+        const matched = findYearForDate(this.value);
+        if (matched) {
+            document.getElementById("editYearSelect").value = String(matched.fyId || matched.id);
+        }
+    });
+
+    // 9. Edit Form Submission
+    document.getElementById("editExpenseForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const btn = document.getElementById("updateExpenseBtn");
+        const transId = document.getElementById("editTransId").value;
+        const categoryId = document.getElementById("editCategorySelect").value;
+        const fyId = document.getElementById("editYearSelect").value;
+        const amount = document.getElementById("editAmount").value;
+        const transDate = document.getElementById("editDate").value;
+        const remark = document.getElementById("editRemark").value.trim();
+        const transactionType = document.getElementById("editTransactionType").value;
+
+        if (!categoryId || !fyId || !amount || !transDate) {
+            window.showToast("Please fill all required fields.", "warning");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status"></span> Updating...`;
+
+        const formData = new URLSearchParams();
+        formData.append("transactionId", transId);
+        formData.append("categoryId", categoryId);
+        formData.append("fyId", fyId);
+        formData.append("amount", amount);
+        formData.append("transDate", transDate);
+        formData.append("remark", remark);
+        formData.append("transactionType", transactionType);
+
+        try {
+            const res = await fetch("EditExpenseServlet", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+                body: formData.toString()
+            });
+            const data = await res.json();
+            if (data.status === "success") {
+                window.showToast("Transaction updated successfully", "success");
+                const modalEl = document.getElementById("editExpenseModal");
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                if (modal) modal.hide();
+                localStorage.setItem("expense_tracker_crud_event", Date.now().toString());
+                await loadTransactions();
+            } else {
+                window.showToast(data.message || "Failed to update transaction", "danger");
+            }
+        } catch (err) {
+            console.error("Update error:", err);
+            window.showToast("Server communication error.", "danger");
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = "Update Transaction";
+        }
+    });
+
+    // Check if URL has #addSection, #addTransactionCard, or auto-focus requested
+    if (window.location.hash === "#addSection" || window.location.hash === "#addTransactionCard" || window.location.search.includes("action=add")) {
+        focusAddTransaction();
+    }
+});
+
+function focusAddTransaction() {
+    const card = document.getElementById("addTransactionCard");
+    if (card) {
+        card.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+            const catSelect = document.getElementById("expenseCategorySelect");
+            if (catSelect) catSelect.focus();
+        }, 300);
+    }
+}
+
+function switchTransactionType(type) {
+    currentTxType = type;
+    document.getElementById("txTypeHidden").value = type;
+    updateAmountLabel();
+    updateSaveButtonText();
+    renderAddCategoryDropdown();
+}
+
+function updateAmountLabel() {
+    const isIncome = currentTxType === "Credit";
+    const sym = window.getUserCurrencySymbol();
+    const lblAmount = document.getElementById("lblAmount");
+    lblAmount.innerHTML = (isIncome ? "Amount Received" : "Amount Spent") + 
+        ` (<span class="currency-symbol-label">${sym}</span>) <span class="text-danger">*</span>`;
+}
+
+function updateSaveButtonText() {
+    const isIncome = currentTxType === "Credit";
+    const saveBtn = document.getElementById("saveExpenseBtn");
+    if (!saveBtn) return;
+    const label = isIncome ? "Save Income" : "Save Expense";
+    saveBtn.innerHTML = `<i class="fa-solid fa-check me-1"></i> <span id="saveBtnText">${label}</span>`;
+    saveBtn.className = "btn rounded-pill w-100 fw-semibold py-2 " + (isIncome ? "btn-success" : "btn-primary");
+    saveBtn.style.setProperty("width", "100%", "important");
+    saveBtn.style.setProperty("min-width", "100%", "important");
+    saveBtn.style.setProperty("max-width", "100%", "important");
+    saveBtn.style.setProperty("display", "block", "important");
+    saveBtn.style.setProperty("box-sizing", "border-box", "important");
+}
+
+async function loadTransactions() {
+    try {
+        const res = await fetch("GetExpenseTransactionServlet", { 
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+        });
+        const data = await res.json();
+
+        if (data.status === "success" && Array.isArray(data.transactions)) {
+            allTransactions = data.transactions;
+            applyFilters();
+        }
+    } catch (err) {
+        console.error("Load transactions error:", err);
+    }
+}
+
+async function loadCategories() {
+    try {
+        const res = await fetch("GetCategoryServlet", { 
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+        });
+        const data = await res.json();
+        if (data.status === "success" && Array.isArray(data.categories)) {
+            allCategories = data.categories;
+
+            // Render Add Form Category dropdown
+            renderAddCategoryDropdown();
+
+            // Populate Filter Bar Category dropdown
+            const filterSelect = document.getElementById("filterCategory");
+            filterSelect.innerHTML = '<option value="">All Categories</option>';
+
+            const expGroup = document.createElement("optgroup");
+            expGroup.label = "Expense Categories";
+            const incGroup = document.createElement("optgroup");
+            incGroup.label = "Income Categories";
+
+            data.categories.forEach(c => {
+                const id = c.categoryId || c.id;
+                const name = c.categoryName || c.name;
+                const type = (c.categoryType || "Expense").toLowerCase();
+
+                const opt = document.createElement("option");
+                opt.value = id;
+                opt.textContent = name;
+
+                if (type === "income") {
+                    incGroup.appendChild(opt);
+                } else {
+                    expGroup.appendChild(opt);
+                }
+            });
+
+            if (expGroup.children.length > 0) filterSelect.appendChild(expGroup);
+            if (incGroup.children.length > 0) filterSelect.appendChild(incGroup);
+        }
+    } catch (e) {
+        console.error("Load categories error:", e);
+    }
+}
+
+function renderAddCategoryDropdown() {
+    const select = document.getElementById("expenseCategorySelect");
+    const isIncome = currentTxType === "Credit";
+    const targetType = isIncome ? "income" : "expense";
+    const placeholderText = isIncome ? "Select Income Source" : "Select Expense Category";
+
+    const filtered = allCategories.filter(c => {
+        const cType = (c.categoryType || c.type || "Expense").toLowerCase();
+        return cType === targetType;
+    });
+
+    select.innerHTML = `<option value="">${placeholderText}</option>`;
+
+    filtered.forEach(cat => {
+        const catId = cat.categoryId || cat.id;
+        const catName = cat.categoryName || cat.name || "";
+        const opt = document.createElement("option");
+        opt.value = catId;
+        opt.textContent = catName;
+        select.appendChild(opt);
+    });
+}
+
+function populateEditCategoryDropdown(type, selectedCatId = null) {
+    const editSelect = document.getElementById("editCategorySelect");
+    const isIncome = type === "Credit" || type === "Income";
+    const targetType = isIncome ? "income" : "expense";
+    const placeholderText = isIncome ? "Select Income Source" : "Select Expense Category";
+    editSelect.innerHTML = `<option value="">${placeholderText}</option>`;
+
+    document.getElementById("editCategoryLabel").innerHTML = (isIncome ? "Income Source / Category" : "Expense Category") + ' <span class="text-danger">*</span>';
+
+    const matching = allCategories.filter(c => (c.categoryType || "Expense").toLowerCase() === targetType);
+
+    matching.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.categoryId || c.id;
+        opt.textContent = c.categoryName || c.name;
+        editSelect.appendChild(opt);
+    });
+
+    if (selectedCatId) {
+        editSelect.value = selectedCatId;
+    }
+}
+
+async function loadYears() {
+    try {
+        const res = await fetch("GetYearsServlet", { 
+            headers: { "Accept": "application/json" },
+            cache: "no-store" 
+        });
+        const data = await res.json();
+        const noticeEl = document.getElementById("noFyTransNotice");
+        const addYearSelect = document.getElementById("selYear");
+        const filterSelect = document.getElementById("filterYear");
+        const editSelect = document.getElementById("editYearSelect");
+        const saveBtn = document.getElementById("saveExpenseBtn");
+
+        if (data.status === "success" && Array.isArray(data.years) && data.years.length > 0) {
+            allYears = data.years;
+            if (noticeEl) noticeEl.classList.add("d-none");
+            if (addYearSelect) addYearSelect.disabled = false;
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.title = "";
+            }
+            ["expenseCategorySelect", "expenseAmount", "expenseDate", "expenseRemark"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = false;
+            });
+
+            addYearSelect.innerHTML = "";
+            filterSelect.innerHTML = '<option value="">All Financial Years</option>';
+            editSelect.innerHTML = '<option value="">Select Financial Year</option>';
+
+            let activeYear = data.years.find(y => Boolean(y.isActive || y.is_active));
+            if (!activeYear && data.years.length > 0) activeYear = data.years[0];
+
+            const activeId = activeYear ? String(activeYear.fyId || activeYear.id) : "";
+            const activeName = activeYear ? (activeYear.fyName || activeYear.year) : "None";
+
+            document.getElementById("activeYearText").textContent = activeName + (activeYear && activeYear.isActive ? " (Active)" : "");
+
+            data.years.forEach(y => {
+                const id = String(y.fyId || y.id);
+                const name = (y.fyName || y.year) + (y.isActive ? " (Active)" : "");
+
+                // Add Form Year option
+                const opt1 = document.createElement("option");
+                opt1.value = id;
+                opt1.textContent = name;
+                if (id === activeId) opt1.selected = true;
+                addYearSelect.appendChild(opt1);
+
+                // Filter Year option
+                const opt2 = document.createElement("option");
+                opt2.value = id;
+                opt2.textContent = name;
+                filterSelect.appendChild(opt2);
+
+                // Edit Modal Year option
+                const opt3 = document.createElement("option");
+                opt3.value = id;
+                opt3.textContent = name;
+                editSelect.appendChild(opt3);
+            });
+            syncYearWithExpenseDate();
+        } else {
+            allYears = [];
+            if (noticeEl) noticeEl.classList.remove("d-none");
+            if (addYearSelect) {
+                addYearSelect.innerHTML = '<option value="">No Financial Year</option>';
+                addYearSelect.disabled = true;
+            }
+            if (filterSelect) filterSelect.innerHTML = '<option value="">All Financial Years</option>';
+            if (editSelect) editSelect.innerHTML = '<option value="">Select Financial Year</option>';
+            document.getElementById("activeYearText").textContent = "None";
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.title = "Create a Financial Year before adding transactions.";
+            }
+            ["expenseCategorySelect", "expenseAmount", "expenseDate", "expenseRemark"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = true;
+            });
+        }
+    } catch (e) {
+        console.error("Load years error:", e);
+    }
+}
+
+function findYearForDate(dateStr) {
+    if (!dateStr || !Array.isArray(allYears) || allYears.length === 0) return null;
+    const d = dateStr.trim().substring(0, 10);
+    return allYears.find(y => {
+        const from = (y.fromDate || y.from || "").substring(0, 10);
+        const to = (y.toDate || y.to || "").substring(0, 10);
+        if (!from || !to) return false;
+        return d >= from && d <= to;
+    }) || null;
+}
+
+function syncYearWithExpenseDate() {
+    const dateInput = document.getElementById("expenseDate");
+    if (!dateInput) return;
+    const dateVal = dateInput.value;
+    const yearSelect = document.getElementById("selYear");
+    const activeYearText = document.getElementById("activeYearText");
+
+    if (!dateVal) return;
+
+    const matched = findYearForDate(dateVal);
+    if (matched) {
+        const yId = String(matched.fyId || matched.id);
+        if (yearSelect && yearSelect.value !== yId) {
+            yearSelect.value = yId;
+        }
+        if (activeYearText) {
+            activeYearText.textContent = (matched.fyName || matched.year) + (matched.isActive ? " (Active)" : "");
+        }
+    }
+}
+
+function getFilteredTransactions() {
+    const keyword = document.getElementById("filterKeyword").value.toLowerCase().trim();
+    const typeFilter = document.getElementById("filterType").value;
+    const catFilter = document.getElementById("filterCategory").value;
+    const yearFilter = document.getElementById("filterYear").value;
+    const sortBy = document.getElementById("filterSort").value;
+
+    let filtered = allTransactions.filter(t => {
+        const matchKw = !keyword || 
+            (t.remark || "").toLowerCase().includes(keyword) || 
+            (t.categoryName || "").toLowerCase().includes(keyword);
+        const matchType = !typeFilter || t.transactionType === typeFilter;
+        const matchCat = !catFilter || String(t.categoryId) === String(catFilter);
+        const matchYear = !yearFilter || String(t.fyId) === String(yearFilter);
+        return matchKw && matchType && matchCat && matchYear;
+    });
+
+    // Sort
+    filtered.sort((a, b) => {
+        if (sortBy === "oldest") {
+            const cmp = (a.transDate || "").localeCompare(b.transDate || "");
+            return cmp !== 0 ? cmp : ((a.transactionId || a.transId || 0) - (b.transactionId || b.transId || 0));
+        } else if (sortBy === "amount_desc") {
+            return Number(b.amount || 0) - Number(a.amount || 0);
+        } else if (sortBy === "amount_asc") {
+            return Number(a.amount || 0) - Number(b.amount || 0);
+        } else {
+            // Newest First (default)
+            const cmp = (b.transDate || "").localeCompare(a.transDate || "");
+            return cmp !== 0 ? cmp : ((b.transactionId || b.transId || 0) - (a.transactionId || a.transId || 0));
+        }
+    });
+
+    return filtered;
+}
+
+function applyFilters() {
+    renderTable(getFilteredTransactions());
+}
+
+function resetFilters() {
+    document.getElementById("filterKeyword").value = "";
+    document.getElementById("filterType").value = "";
+    document.getElementById("filterCategory").value = "";
+    document.getElementById("filterYear").value = "";
+    document.getElementById("filterSort").value = "newest";
+    applyFilters();
+}
+
+function renderTable(list) {
+    const tbody = document.getElementById("historyTableBody");
+    const countBadge = document.getElementById("historyCountBadge");
+    const sym = window.getUserCurrencySymbol();
+
+    countBadge.textContent = `${list.length} Record${list.length === 1 ? '' : 's'}`;
+
+    if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">No transactions found matching your criteria.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = "";
+    list.forEach(tx => {
+        const tr = document.createElement("tr");
+        const isCredit = tx.transactionType === "Credit";
+        const amtColor = isCredit ? "var(--soft-success)" : "var(--soft-danger)";
+        const amtPrefix = isCredit ? "" : "- ";
+        const typeBadge = isCredit
+            ? `<span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-down me-1"></i>Income</span>`
+            : `<span class="badge badge-soft-danger rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-up me-1"></i>Expense</span>`;
+
+        tr.innerHTML = `
+            <td class="text-nowrap text-muted small">${escapeHtml(tx.transDate || "-")}</td>
+            <td>${typeBadge}</td>
+            <td><span class="badge badge-soft-primary rounded-pill px-3 py-1">${escapeHtml(tx.categoryName || "General")}</span></td>
+            <td class="text-truncate" style="max-width: 240px;">${escapeHtml(tx.remark || "-")}</td>
+            <td><span class="badge badge-soft-info rounded-pill px-2">${escapeHtml(tx.financialYear || "-")}</span></td>
+            <td class="text-end fw-bold" style="color: ${amtColor};">${amtPrefix}${window.formatCurrency ? window.formatCurrency(tx.amount) : sym + Number(tx.amount || 0).toFixed(2)}</td>
+            <td class="text-center text-nowrap">
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle me-1" style="width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center;" title="Edit"
+                        onclick="openEditModal(${tx.transactionId || tx.transId}, ${tx.categoryId || tx.catId}, ${tx.fyId}, ${tx.amount}, '${escapeAttr(tx.transDate || '')}', '${escapeAttr(tx.remark || '')}', '${escapeAttr(tx.transactionType || 'Debit')}')">
+                    <i class="fa-solid fa-pen" style="font-size: 0.75rem;"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-circle" style="width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center;" title="Delete" onclick="deleteTransaction(${tx.transactionId || tx.transId})">
+                    <i class="fa-solid fa-trash" style="font-size: 0.75rem;"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function openEditModal(transId, catId, fyId, amount, date, remark, type = "Debit") {
+    document.getElementById("editTransId").value = transId;
+    document.getElementById("editTransactionType").value = (type === "Credit" ? "Credit" : "Debit");
+    populateEditCategoryDropdown(type, catId);
+    document.getElementById("editYearSelect").value = fyId;
+    document.getElementById("editAmount").value = amount;
+    document.getElementById("editDate").value = date;
+    document.getElementById("editRemark").value = remark;
+
+    const modal = new bootstrap.Modal(document.getElementById("editExpenseModal"));
+    modal.show();
+}
+
+async function deleteTransaction(transId) {
+    if (!confirm("Are you sure you want to delete this transaction record?")) return;
+
+    const formData = new URLSearchParams();
+    formData.append("transactionId", transId);
+
+    try {
+        const res = await fetch("DeleteExpenseServlet", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+            body: formData.toString()
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+            window.showToast("Transaction deleted successfully", "info");
+            localStorage.setItem("expense_tracker_crud_event", Date.now().toString());
+            // REFRESH IMMEDIATELY FROM DATABASE
+            await loadTransactions();
+        } else {
+            window.showToast(data.message || "Failed to delete transaction", "danger");
+        }
+    } catch (err) {
+        console.error("Delete error:", err);
+        window.showToast("Server communication error.", "danger");
+    }
+}
+
+function exportToCsv() {
+    const list = getFilteredTransactions();
+    if (!list || list.length === 0) {
+        window.showToast("No data to export", "warning");
+        return;
+    }
+
+    const headers = ["ID", "Date", "Type", "Category", "Description", "Financial Year", "Amount"];
+    const rows = list.map(t => [
+        t.transactionId || t.transId,
+        `"${t.transDate || ''}"`,
+        `"${t.transactionType || 'Debit'}"`,
+        `"${t.categoryName || ''}"`,
+        `"${(t.remark || '').replace(/"/g, '""')}"`,
+        `"${t.financialYear || ''}"`,
+        t.amount
+    ]);
+
+    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `transactions_${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+}
+
+function escapeHtml(str) {
+    if (!str) return "";
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+function escapeAttr(str) {
+    if (!str) return "";
+    return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+}
+</script>
+
+</body>
+</html>

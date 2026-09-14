@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Reports - Expense Tracker</title>
+
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Shared Bootstrap Layout CSS -->
+    <link href="css/bootstrap-layout.css" rel="stylesheet">
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="app-sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+                <div class="sidebar-brand-title">Expense Tracker</div>
+                <div class="sidebar-brand-subtitle">Personal Finance</div>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Main</div>
+            <a class="nav-link" href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-link" href="transHistory.html">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Transactions</span>
+            </a>
+            <a class="nav-link" href="categories.html">
+                <i class="fa-solid fa-tags"></i>
+                <span>Categories</span>
+            </a>
+            <a class="nav-link" href="budget.html">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Budgets</span>
+            </a>
+
+            <div class="nav-section-title">Analytics</div>
+            <a class="nav-link active" href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+            <a class="nav-link" href="search.html">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+            </a>
+
+            <div class="nav-section-title">Financial</div>
+            <a class="nav-link" href="previousyear.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Financial Years</span>
+            </a>
+
+            <div class="nav-section-title">Account</div>
+            <a class="nav-link" href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-user-pill">
+                <div class="sidebar-user-avatar user-avatar-initial">U</div>
+                <div class="overflow-hidden">
+                    <div class="fw-bold small text-truncate" id="sidebarUserName">Loading...</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Account Settings</div>
+                </div>
+            </a>
+            <button type="button" class="btn btn-outline-danger w-100 rounded-pill btn-sm py-2" onclick="logoutUser()">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+            </button>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <div class="main-wrapper">
+        <!-- TOP NAVBAR -->
+        <header class="app-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="nav-icon-btn d-lg-none" id="sidebarToggleBtn" type="button" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="navbar-search d-none d-md-block">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search transactions...">
+                </div>
+            </div>
+
+            <div class="navbar-actions">
+                <button type="button" class="nav-icon-btn" id="themeToggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon text-secondary" id="themeIcon"></i>
+                </button>
+
+                <button type="button" class="btn btn-outline-primary rounded-pill px-3 py-1 btn-sm" onclick="window.print()">
+                    <i class="fa-solid fa-print me-1"></i> Print Report
+                </button>
+
+                <div class="dropdown">
+                    <button class="nav-icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="sidebar-user-avatar user-avatar-initial" style="width: 32px; height: 32px; font-size: 0.8rem;">U</div>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4 mt-2">
+                        <li><h6 class="dropdown-header" id="navbarUserName">User</h6></li>
+                        <li><a class="dropdown-item py-2" href="settings.html"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="content-container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <div>
+                    <h2 class="fw-bold mb-1">Financial Reports &amp; Analytics</h2>
+                    <p class="text-muted mb-0">Interactive visual breakdown, cash flow trends, and category intelligence.</p>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <!-- Financial Year Selector -->
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="reportFySelect" class="fw-semibold small text-muted text-nowrap mb-0">Financial Year:</label>
+                        <select id="reportFySelect" class="form-select form-select-sm rounded-pill fw-semibold shadow-xs" style="min-width: 180px; height: 38px; cursor: pointer;">
+                            <option value="">Loading years...</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" style="height: 38px;" onclick="exportReportCsv()">
+                        <i class="fa-solid fa-file-csv me-1"></i> Export Data
+                    </button>
+                    <button type="button" class="btn btn-primary rounded-pill px-3" style="height: 38px;" onclick="window.print()">
+                        <i class="fa-solid fa-print me-1"></i> Print Summary
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 CORE METRIC CARDS (Total Income, Total Expenses, Net Savings, Savings Rate) -->
+            <div class="row g-4 mb-4">
+                <!-- 1. Total Income -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card stat-card h-100 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="text-muted fw-semibold small text-uppercase">Total Income</span>
+                            <div class="stat-icon" style="background-color: var(--soft-success-bg); color: var(--soft-success);">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1 mb-1">
+                            <span class="fs-4 fw-bold" style="color: var(--soft-success);">+</span>
+                            <h3 class="fw-bold mb-0" style="color: var(--soft-success);" id="reportIncome"><span class="currency-symbol-label">₹</span>0.00</h3>
+                        </div>
+                        <span class="small text-muted">Total earnings received</span>
+                    </div>
+                </div>
+
+                <!-- 2. Total Expenses -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card stat-card h-100 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="text-muted fw-semibold small text-uppercase">Total Expenses</span>
+                            <div class="stat-icon" style="background-color: var(--soft-danger-bg); color: var(--soft-danger);">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1 mb-1">
+                            <span class="fs-4 fw-bold" style="color: var(--soft-danger);">-</span>
+                            <h3 class="fw-bold mb-0" style="color: var(--soft-danger);" id="reportExpense"><span class="currency-symbol-label">₹</span>0.00</h3>
+                        </div>
+                        <span class="small text-muted">Total recorded debits</span>
+                    </div>
+                </div>
+
+                <!-- 3. Net Savings -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card stat-card h-100 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="text-muted fw-semibold small text-uppercase">Net Savings</span>
+                            <div class="stat-icon" style="background-color: var(--app-primary-subtle); color: var(--app-primary);">
+                                <i class="fa-solid fa-piggy-bank"></i>
+                            </div>
+                        </div>
+                        <h3 class="fw-bold mb-1" id="reportSavings"><span class="currency-symbol-label">₹</span>0.00</h3>
+                        <span class="small text-muted">Net cash retention</span>
+                    </div>
+                </div>
+
+                <!-- 4. Savings Rate -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card stat-card h-100 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="text-muted fw-semibold small text-uppercase">Savings Rate</span>
+                            <div class="stat-icon" style="background-color: var(--soft-info-bg); color: var(--soft-info);">
+                                <i class="fa-solid fa-percent"></i>
+                            </div>
+                        </div>
+                        <h3 class="fw-bold mb-1 text-primary" id="reportSavingsRate">0%</h3>
+                        <div class="progress rounded-pill mb-1" style="height: 6px; background-color: var(--sidebar-border);">
+                            <div class="progress-bar bg-primary rounded-pill" id="reportSavingsRateBarTop" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                        <span class="small text-muted" id="reportTransCountSub">0 transactions recorded</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHARTS ROW 1: MONTHLY INCOME VS EXPENSE & CATEGORY DOUGHNUT -->
+            <div class="row g-4 mb-4">
+                <!-- CHART 1: MONTHLY INCOME VS EXPENSE (Grouped Bar Chart) -->
+                <div class="col-12 col-xl-8">
+                    <div class="card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    <i class="fa-solid fa-chart-column text-primary me-2"></i>Monthly Income vs. Expense
+                                </h5>
+                                <p class="text-muted small mb-0">Compare monthly cash inflow against expenditure for the selected fiscal year.</p>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 small fw-semibold text-muted">
+                                <span class="d-inline-flex align-items-center gap-1">
+                                    <span style="display:inline-block;width:10px;height:10px;background-color:var(--soft-success);border-radius:2px;"></span> Inflow
+                                </span>
+                                <span class="d-inline-flex align-items-center gap-1">
+                                    <span style="display:inline-block;width:10px;height:10px;background-color:var(--soft-danger);border-radius:2px;"></span> Outflow
+                                </span>
+                            </div>
+                        </div>
+                        <div class="position-relative" style="min-height: 280px; max-height: 330px; width: 100%;">
+                            <canvas id="incomeExpenseBarChart" style="max-height: 310px;"></canvas>
+                            <div id="incExpEmptyMsg" class="d-none position-absolute top-50 start-50 translate-middle text-center text-muted">
+                                <i class="fa-solid fa-chart-simple d-block mb-2 text-muted" style="font-size: 2rem; opacity: 0.35;"></i>
+                                <span class="small">No transaction activity recorded for this financial year.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHART 2: CATEGORY-WISE EXPENSE BREAKDOWN (Doughnut Chart) -->
+                <div class="col-12 col-xl-4">
+                    <div class="card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0">
+                                <i class="fa-solid fa-chart-pie text-primary me-2"></i>Expense Breakdown
+                            </h5>
+                            <span class="badge badge-soft-primary rounded-pill px-2 py-1 small">By Category</span>
+                        </div>
+                        <div class="position-relative d-flex align-items-center justify-content-center" style="min-height: 280px; max-height: 330px; width: 100%;">
+                            <canvas id="categoryDoughnutChart" style="max-height: 280px;"></canvas>
+                            <div id="categoryDoughnutEmptyMsg" class="d-none position-absolute top-50 start-50 translate-middle text-center text-muted">
+                                <i class="fa-solid fa-pie-chart d-block mb-2 text-muted" style="font-size: 2rem; opacity: 0.35;"></i>
+                                <span class="small">No expense debits recorded.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHARTS ROW 2: EXPENSE TREND & FINANCIAL HEALTH INDICATORS -->
+            <div class="row g-4 mb-4">
+                <!-- CHART 3: EXPENSE TREND (Line Chart) -->
+                <div class="col-12 col-xl-7">
+                    <div class="card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    <i class="fa-solid fa-chart-line text-primary me-2"></i>Expense Trend Analysis
+                                </h5>
+                                <p class="text-muted small mb-0">Track expenditure velocity and peaks across the fiscal year.</p>
+                            </div>
+                            <span class="badge badge-soft-danger rounded-pill px-3 py-1 fw-semibold small">Outflow Pacing</span>
+                        </div>
+                        <div class="position-relative" style="min-height: 240px; max-height: 280px; width: 100%;">
+                            <canvas id="expenseTrendLineChart" style="max-height: 260px;"></canvas>
+                            <div id="trendEmptyMsg" class="d-none position-absolute top-50 start-50 translate-middle text-center text-muted">
+                                <i class="fa-solid fa-chart-line d-block mb-2 text-muted" style="font-size: 2rem; opacity: 0.35;"></i>
+                                <span class="small">No expense trend data available.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINANCIAL HEALTH INDICATORS -->
+                <div class="col-12 col-xl-5">
+                    <div class="card p-4 h-100">
+                        <h5 class="fw-bold mb-3">
+                            <i class="fa-solid fa-heart-pulse text-danger me-2"></i>Financial Health Indicators
+                        </h5>
+                        <div class="d-flex flex-column gap-3">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-semibold small">Savings Retention Rate</span>
+                                    <span class="fw-bold text-primary" id="savingsRateLabel">0%</span>
+                                </div>
+                                <div class="progress rounded-pill" style="height: 8px;">
+                                    <div class="progress-bar bg-primary rounded-pill" id="savingsRateBar" role="progressbar" style="width: 0%;"></div>
+                                </div>
+                                <p class="text-muted small mt-1 mb-0" style="font-size: 0.76rem;">Percentage of total inflow retained as net savings.</p>
+                            </div>
+
+                            <div class="border-top pt-2">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-semibold small">Expense-to-Income Ratio</span>
+                                    <span class="fw-bold text-danger" id="expenseRatioLabel">0%</span>
+                                </div>
+                                <div class="progress rounded-pill" style="height: 8px;">
+                                    <div class="progress-bar bg-danger rounded-pill" id="expenseRatioBar" role="progressbar" style="width: 0%;"></div>
+                                </div>
+                                <p class="text-muted small mt-1 mb-0" style="font-size: 0.76rem;">Percentage of earnings consumed by expenses.</p>
+                            </div>
+
+                            <div class="p-3 bg-body-tertiary rounded-3 mt-auto">
+                                <h6 class="fw-bold mb-1"><i class="fa-solid fa-lightbulb text-warning me-2"></i>Smart Recommendation</h6>
+                                <p class="text-muted small mb-0" id="reportAdvice">
+                                    Continue tracking and reviewing categories to maintain balanced spending.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 3: CATEGORY SPENDING BREAKDOWN TABLE -->
+            <div class="card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <div>
+                        <h5 class="fw-bold mb-0">Detailed Category Breakdown</h5>
+                        <span class="text-muted small">Comprehensive distribution of both Inflow (Income) and Outflow (Expense) categories</span>
+                    </div>
+                    <span class="badge badge-soft-primary rounded-pill px-3 py-1 fw-semibold small" id="reportTransCount">0 Transactions</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Transactions</th>
+                                <th>Share</th>
+                                <th class="text-end">Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportCategoryTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                                    Compiling category statistics...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Bootstrap 5.3 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Shared Layout Script -->
+<script src="JS/layout.js"></script>
+
+<!-- Asynchronous Reports Page Logic with Chart.js Visualization -->
+<script>
+let reportTransactions = [];
+let categorySummary = [];
+let allYears = [];
+let activeFyId = 0;
+let incomeExpenseChart = null;
+let categoryDoughnutChart = null;
+let expenseTrendChart = null;
+let lastReloadTime = 0;
+
+document.addEventListener("DOMContentLoaded", async function () {
+    await loadYearsAndInit();
+
+    // Auto-update when currency changes
+    window.addEventListener("currencyChanged", async () => {
+        await reloadAllReports();
+    });
+
+    // Year Dropdown change listener
+    const fySelect = document.getElementById("reportFySelect");
+    if (fySelect) {
+        fySelect.addEventListener("change", async function () {
+            activeFyId = this.value;
+            await reloadAllReports();
+        });
+    }
+
+    // Dynamic auto-update when user performs CRUD in any window/tab
+    window.addEventListener("storage", async (e) => {
+        if (e.key === "expense_tracker_crud_event") {
+            await reloadAllReports();
+        }
+    });
+
+    // Auto-refresh when tab/window regains focus or becomes visible
+    window.addEventListener("focus", async () => {
+        if (Date.now() - lastReloadTime > 1500) {
+            await reloadAllReports();
+        }
+    });
+
+    document.addEventListener("visibilitychange", async () => {
+        if (document.visibilityState === "visible" && Date.now() - lastReloadTime > 1500) {
+            await reloadAllReports();
+        }
+    });
+
+    // Theme toggle observer to dynamically update chart colors
+    const themeObserver = new MutationObserver(() => {
+        renderAllCharts();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
+});
+
+async function loadYearsAndInit() {
+    const fySelect = document.getElementById("reportFySelect");
+    try {
+        const yRes = await fetch("GetYearsServlet", { headers: { "Accept": "application/json" }, cache: "no-store" });
+        const yData = await yRes.json();
+        if (yData.status === "success" && Array.isArray(yData.years) && yData.years.length > 0) {
+            allYears = yData.years;
+            fySelect.innerHTML = "";
+
+            let defaultYear = allYears.find(y => y.isActive || y.is_active) || allYears[0];
+            activeFyId = String(defaultYear.fyId || defaultYear.id);
+
+            allYears.forEach(y => {
+                const opt = document.createElement("option");
+                const yId = String(y.fyId || y.id);
+                opt.value = yId;
+                opt.textContent = (y.fyName || y.year) + (y.isActive ? " (Active)" : "");
+                if (yId === activeFyId) opt.selected = true;
+                fySelect.appendChild(opt);
+            });
+        } else {
+            allYears = [];
+            fySelect.innerHTML = '<option value="">All Financial Years</option>';
+            activeFyId = 0;
+        }
+    } catch (e) {
+        console.error("Load years error:", e);
+    }
+
+    await reloadAllReports();
+}
+
+async function reloadAllReports() {
+    lastReloadTime = Date.now();
+    await Promise.all([loadReportStats(), loadReportTransactions()]);
+}
+
+async function loadReportStats() {
+    try {
+        const url = activeFyId ? `DashboardStatsServlet?fyId=${activeFyId}` : "DashboardStatsServlet";
+        const res = await fetch(url, { headers: { "Accept": "application/json" }, cache: "no-store" });
+        const data = await res.json();
+        if (data.status === "success") {
+            const inc = Number(data.totalIncome || 0);
+            const exp = Number(data.totalExpense || 0);
+            const sav = Number(data.netSavings || 0);
+
+            document.getElementById("reportIncome").textContent = window.formatCurrency(inc);
+            document.getElementById("reportExpense").textContent = window.formatCurrency(exp);
+
+            const savingsEl = document.getElementById("reportSavings");
+            savingsEl.textContent = window.formatCurrency(sav);
+            savingsEl.style.color = sav >= 0 ? "var(--soft-success)" : "var(--soft-danger)";
+
+            if (inc > 0) {
+                const sRate = Math.max(0, Math.min(100, Math.round((sav / inc) * 100)));
+                const eRate = Math.max(0, Math.min(100, Math.round((exp / inc) * 100)));
+
+                document.getElementById("reportSavingsRate").textContent = sRate + "%";
+                document.getElementById("reportSavingsRateBarTop").style.width = sRate + "%";
+                document.getElementById("savingsRateLabel").textContent = sRate + "%";
+                document.getElementById("savingsRateBar").style.width = sRate + "%";
+
+                document.getElementById("expenseRatioLabel").textContent = eRate + "%";
+                document.getElementById("expenseRatioBar").style.width = eRate + "%";
+
+                if (sRate >= 20) {
+                    document.getElementById("reportAdvice").textContent = "Excellent savings discipline! You are retaining more than 20% of your earnings.";
+                } else {
+                    document.getElementById("reportAdvice").textContent = "Consider trimming top category expenses to reach the recommended 20% savings margin.";
+                }
+            } else {
+                document.getElementById("reportSavingsRate").textContent = "0%";
+                document.getElementById("reportSavingsRateBarTop").style.width = "0%";
+                document.getElementById("savingsRateLabel").textContent = "0%";
+                document.getElementById("savingsRateBar").style.width = "0%";
+                document.getElementById("expenseRatioLabel").textContent = exp > 0 ? "100%" : "0%";
+                document.getElementById("expenseRatioBar").style.width = exp > 0 ? "100%" : "0%";
+                document.getElementById("reportAdvice").textContent = "Log income and expenses to view detailed performance metrics.";
+            }
+        }
+    } catch (e) {
+        console.error("Load report stats error:", e);
+    }
+}
+
+async function loadReportTransactions() {
+    const tbody = document.getElementById("reportCategoryTableBody");
+    try {
+        // 1. Fetch system categories so ALL categories of both expense and income are recognized
+        let systemCategories = [];
+        try {
+            const catRes = await fetch("GetCategoryServlet", { headers: { "Accept": "application/json" }, cache: "no-store" });
+            const catData = await catRes.json();
+            if (catData.status === "success" && Array.isArray(catData.categories)) {
+                systemCategories = catData.categories;
+            }
+        } catch (_) {}
+
+        // 2. Fetch transactions for selected financial year
+        const url = activeFyId ? `GetExpenseTransactionServlet?fyId=${activeFyId}` : "GetExpenseTransactionServlet";
+        const res = await fetch(url, { headers: { "Accept": "application/json" }, cache: "no-store" });
+        const data = await res.json();
+
+        if (data.status === "success" && Array.isArray(data.transactions)) {
+            let txList = data.transactions;
+            if (activeFyId) {
+                txList = txList.filter(t => !t.fyId || String(t.fyId) === String(activeFyId));
+            }
+            reportTransactions = txList;
+            const transCount = reportTransactions.length;
+            const countLabel = `${transCount} transaction${transCount === 1 ? '' : 's'} recorded`;
+            const subEl = document.getElementById("reportTransCountSub");
+            if (subEl) subEl.textContent = countLabel;
+            const badgeEl = document.getElementById("reportTransCount");
+            if (badgeEl) badgeEl.textContent = `${transCount} Transactions`;
+
+            // 3. Map ALL categories (both Expense and Income)
+            const catMap = {};
+
+            systemCategories.forEach(c => {
+                const name = c.categoryName || c.name;
+                const type = (c.categoryType || c.type || "Expense").toLowerCase() === "income" ? "Income" : "Expense";
+                if (name) {
+                    catMap[name.toLowerCase()] = {
+                        name: name,
+                        type: type,
+                        count: 0,
+                        total: 0
+                    };
+                }
+            });
+
+            let totalIncome = 0;
+            let totalExpense = 0;
+
+            reportTransactions.forEach(t => {
+                const isCredit = t.transactionType === "Credit";
+                const type = isCredit ? "Income" : "Expense";
+                const cName = t.categoryName || (isCredit ? "General Income" : "General Expense");
+                const key = cName.toLowerCase();
+                const amt = Number(t.amount || 0);
+
+                if (!catMap[key]) {
+                    catMap[key] = {
+                        name: cName,
+                        type: type,
+                        count: 0,
+                        total: 0
+                    };
+                }
+
+                catMap[key].count += 1;
+                catMap[key].total += amt;
+                if (!catMap[key].type) catMap[key].type = type;
+
+                if (isCredit) {
+                    totalIncome += amt;
+                } else {
+                    totalExpense += amt;
+                }
+            });
+
+            // Calculate percentage shares and sort
+            categorySummary = Object.values(catMap).map(c => {
+                const baseTotal = c.type === "Income" ? totalIncome : totalExpense;
+                const pct = baseTotal > 0 ? Math.round((c.total / baseTotal) * 100) : 0;
+                return {
+                    name: c.name,
+                    type: c.type,
+                    count: c.count,
+                    total: c.total,
+                    pct: pct
+                };
+            }).sort((a, b) => {
+                if (b.total !== a.total) return b.total - a.total;
+                if (b.count !== a.count) return b.count - a.count;
+                return a.name.localeCompare(b.name);
+            });
+
+            // 4. Render All 3 Charts
+            renderAllCharts();
+
+            // 5. Render Table
+            tbody.innerHTML = "";
+            if (categorySummary.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">No categories recorded.</td></tr>`;
+                return;
+            }
+
+            categorySummary.forEach(c => {
+                const tr = document.createElement("tr");
+                const isIncome = c.type === "Income";
+                const typeBadge = isIncome
+                    ? `<span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-down me-1"></i>Income</span>`
+                    : `<span class="badge badge-soft-danger rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-up me-1"></i>Expense</span>`;
+                const amtClass = isIncome ? "text-success" : "text-danger";
+                const amtPrefix = isIncome ? "+" : "-";
+                const barColorClass = isIncome ? "bg-success" : "bg-danger";
+                const shareContext = isIncome ? "of Income" : "of Expense";
+
+                tr.innerHTML = `
+                    <td class="fw-bold">${escapeHtml(c.name)}</td>
+                    <td>${typeBadge}</td>
+                    <td>${c.count} transaction${c.count === 1 ? '' : 's'}</td>
+                    <td style="width: 28%;">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="progress flex-grow-1" style="height: 6px;">
+                                <div class="progress-bar ${barColorClass}" style="width: ${c.pct}%;"></div>
+                            </div>
+                            <span class="small text-muted">${c.pct}% <span class="d-none d-md-inline" style="font-size:0.75rem;">${shareContext}</span></span>
+                        </div>
+                    </td>
+                    <td class="text-end fw-bold ${amtClass}">${amtPrefix}${window.formatCurrency(c.total)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    } catch (e) {
+        console.error("Load report transactions error:", e);
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">Failed to generate report data.</td></tr>`;
+    }
+}
+
+function getMonthsForCurrentYear() {
+    const chosenYear = allYears.find(y => String(y.fyId || y.id) === String(activeFyId));
+    let months = [];
+
+    if (chosenYear && chosenYear.fromDate && chosenYear.toDate) {
+        const start = new Date(chosenYear.fromDate);
+        const end = new Date(chosenYear.toDate);
+        let cur = new Date(start.getFullYear(), start.getMonth(), 1);
+        let count = 0;
+        while (cur <= end && count < 24) {
+            const y = cur.getFullYear();
+            const m = cur.getMonth();
+            const key = `${y}-${String(m + 1).padStart(2, '0')}`;
+            const label = cur.toLocaleString('default', { month: 'short' }) + " '" + y.toString().slice(-2);
+            months.push({ key, label });
+            cur.setMonth(cur.getMonth() + 1);
+            count++;
+        }
+    }
+
+    if (months.length === 0) {
+        let baseYear = new Date().getFullYear();
+        if (chosenYear && chosenYear.fyName) {
+            const match = chosenYear.fyName.match(/\d{4}/);
+            if (match) baseYear = parseInt(match[0]);
+        }
+        for (let i = 0; i < 12; i++) {
+            const mIndex = (i + 3) % 12;
+            const y = (i < 9) ? baseYear : (baseYear + 1);
+            const key = `${y}-${String(mIndex + 1).padStart(2, '0')}`;
+            const d = new Date(y, mIndex, 1);
+            const label = d.toLocaleString('default', { month: 'short' }) + " '" + y.toString().slice(-2);
+            months.push({ key, label });
+        }
+    }
+
+    return months;
+}
+
+function renderAllCharts() {
+    const isDark = document.documentElement.getAttribute("data-bs-theme") === "dark";
+    const textColor = isDark ? "#cbd5e1" : "#475569";
+    const gridColor = isDark ? "rgba(148, 163, 184, 0.12)" : "rgba(148, 163, 184, 0.18)";
+    const sym = window.getUserCurrencySymbol();
+
+    const months = getMonthsForCurrentYear();
+    const monthlyIncome = {};
+    const monthlyExpense = {};
+    months.forEach(m => {
+        monthlyIncome[m.key] = 0;
+        monthlyExpense[m.key] = 0;
+    });
+
+    let hasIncExpData = false;
+    let hasExpenseData = false;
+
+    reportTransactions.forEach(t => {
+        if (t.transDate) {
+            const ym = t.transDate.substring(0, 7);
+            const amt = window.convertAmount ? window.convertAmount(Number(t.amount || 0)) : Number(t.amount || 0);
+            if (t.transactionType === "Credit") {
+                monthlyIncome[ym] = (monthlyIncome[ym] || 0) + amt;
+                hasIncExpData = true;
+            } else if (t.transactionType === "Debit") {
+                monthlyExpense[ym] = (monthlyExpense[ym] || 0) + amt;
+                hasIncExpData = true;
+                hasExpenseData = true;
+            }
+        }
+    });
+
+    // -------------------------------------------------------------
+    // 1. Grouped Bar Chart: Monthly Income vs Expense
+    // -------------------------------------------------------------
+    const incExpCanvas = document.getElementById("incomeExpenseBarChart");
+    const incExpEmpty = document.getElementById("incExpEmptyMsg");
+    if (incExpCanvas) {
+        if (!hasIncExpData) {
+            if (incExpEmpty) incExpEmpty.classList.remove("d-none");
+            if (incomeExpenseChart) { incomeExpenseChart.destroy(); incomeExpenseChart = null; }
+        } else {
+            if (incExpEmpty) incExpEmpty.classList.add("d-none");
+            if (incomeExpenseChart) { incomeExpenseChart.destroy(); incomeExpenseChart = null; }
+
+            const labels = months.map(m => m.label);
+            const incData = months.map(m => monthlyIncome[m.key] || 0);
+            const expData = months.map(m => monthlyExpense[m.key] || 0);
+
+            const ctx1 = incExpCanvas.getContext("2d");
+            incomeExpenseChart = new Chart(ctx1, {
+                type: "bar",
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: "Inflow",
+                            data: incData,
+                            backgroundColor: isDark ? "rgba(34, 197, 94, 0.85)" : "rgba(22, 163, 74, 0.85)",
+                            hoverBackgroundColor: "#4ade80",
+                            borderRadius: 5,
+                            borderSkipped: false,
+                            maxBarThickness: 30
+                        },
+                        {
+                            label: "Outflow",
+                            data: expData,
+                            backgroundColor: isDark ? "rgba(239, 68, 68, 0.85)" : "rgba(220, 38, 38, 0.85)",
+                            hoverBackgroundColor: "#f87171",
+                            borderRadius: 5,
+                            borderSkipped: false,
+                            maxBarThickness: 30
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 500 },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: isDark ? '#1e293b' : '#ffffff',
+                            titleColor: isDark ? '#f8fafc' : '#0f172a',
+                            bodyColor: isDark ? '#38bdf8' : '#2563eb',
+                            borderColor: isDark ? '#334155' : '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 10,
+                            boxPadding: 4,
+                            callbacks: {
+                                label: function(context) {
+                                    const prefix = context.dataset.label.startsWith("Inflow") ? "+" : "-";
+                                    return ` ${context.dataset.label}: ${prefix}${sym}${Number(context.parsed.y).toFixed(2)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textColor, font: { family: 'Inter', size: 11, weight: '500' } }
+                        },
+                        y: {
+                            grid: { color: gridColor },
+                            ticks: {
+                                color: textColor,
+                                font: { family: 'Inter', size: 11 },
+                                callback: function(val) { return sym + Number(val).toLocaleString(); }
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    // -------------------------------------------------------------
+    // 2. Doughnut Chart: Category-wise Expense Breakdown
+    // -------------------------------------------------------------
+    const catDoughnutCanvas = document.getElementById("categoryDoughnutChart");
+    const catEmpty = document.getElementById("categoryDoughnutEmptyMsg");
+    if (catDoughnutCanvas) {
+        const expenseCategories = categorySummary.filter(c => c.type === "Expense" && c.total > 0);
+        if (expenseCategories.length === 0) {
+            if (catEmpty) catEmpty.classList.remove("d-none");
+            if (categoryDoughnutChart) { categoryDoughnutChart.destroy(); categoryDoughnutChart = null; }
+        } else {
+            if (catEmpty) catEmpty.classList.add("d-none");
+            if (categoryDoughnutChart) { categoryDoughnutChart.destroy(); categoryDoughnutChart = null; }
+
+            const palette = [
+                "#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6",
+                "#ec4899", "#14b8a6", "#f97316", "#06b6d4", "#6366f1"
+            ];
+
+            const catLabels = expenseCategories.map(c => c.name);
+            const catAmounts = expenseCategories.map(c => window.convertAmount ? window.convertAmount(c.total) : c.total);
+            const bgColors = expenseCategories.map((c, idx) => palette[idx % palette.length]);
+
+            const ctx2 = catDoughnutCanvas.getContext("2d");
+            categoryDoughnutChart = new Chart(ctx2, {
+                type: "doughnut",
+                data: {
+                    labels: catLabels,
+                    datasets: [{
+                        data: catAmounts,
+                        backgroundColor: bgColors,
+                        borderWidth: 2,
+                        borderColor: isDark ? "#161e2e" : "#ffffff",
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 500 },
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: {
+                                color: textColor,
+                                font: { family: 'Inter', size: 11 },
+                                boxWidth: 12,
+                                padding: 8
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: isDark ? '#1e293b' : '#ffffff',
+                            titleColor: isDark ? '#f8fafc' : '#0f172a',
+                            bodyColor: isDark ? '#38bdf8' : '#2563eb',
+                            borderColor: isDark ? '#334155' : '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    const totalExpense = catAmounts.reduce((a, b) => a + b, 0);
+                                    const val = Number(context.parsed || 0);
+                                    const pct = totalExpense > 0 ? Math.round((val / totalExpense) * 100) : 0;
+                                    return ` ${context.label}: ${sym}${val.toFixed(2)} (${pct}%)`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: "68%"
+                }
+            });
+        }
+    }
+
+    // -------------------------------------------------------------
+    // 3. Line Chart: Expense Trend
+    // -------------------------------------------------------------
+    const trendCanvas = document.getElementById("expenseTrendLineChart");
+    const trendEmpty = document.getElementById("trendEmptyMsg");
+    if (trendCanvas) {
+        if (!hasExpenseData) {
+            if (trendEmpty) trendEmpty.classList.remove("d-none");
+            if (expenseTrendChart) { expenseTrendChart.destroy(); expenseTrendChart = null; }
+        } else {
+            if (trendEmpty) trendEmpty.classList.add("d-none");
+            if (expenseTrendChart) { expenseTrendChart.destroy(); expenseTrendChart = null; }
+
+            const labels = months.map(m => m.label);
+            const expTrendData = months.map(m => monthlyExpense[m.key] || 0);
+
+            const ctx3 = trendCanvas.getContext("2d");
+            expenseTrendChart = new Chart(ctx3, {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Monthly Expenses",
+                        data: expTrendData,
+                        borderColor: isDark ? "#f87171" : "#dc2626",
+                        backgroundColor: isDark ? "rgba(239, 68, 68, 0.15)" : "rgba(220, 38, 38, 0.08)",
+                        borderWidth: 3,
+                        pointBackgroundColor: isDark ? "#ef4444" : "#dc2626",
+                        pointBorderColor: isDark ? "#161e2e" : "#ffffff",
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        tension: 0.35,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 500 },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: isDark ? '#1e293b' : '#ffffff',
+                            titleColor: isDark ? '#f8fafc' : '#0f172a',
+                            bodyColor: isDark ? '#f87171' : '#dc2626',
+                            borderColor: isDark ? '#334155' : '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return ` Outflow: ${sym}${Number(context.parsed.y).toFixed(2)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textColor, font: { family: 'Inter', size: 11, weight: '500' } }
+                        },
+                        y: {
+                            grid: { color: gridColor },
+                            ticks: {
+                                color: textColor,
+                                font: { family: 'Inter', size: 11 },
+                                callback: function(val) { return sym + Number(val).toLocaleString(); }
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    }
+}
+
+function exportReportCsv() {
+    if (!categorySummary.length) {
+        window.showToast("No report data to export.", "warning");
+        return;
+    }
+    let csv = "Category,Type,Transaction Count,Share Percentage,Total Amount\n";
+    categorySummary.forEach(c => {
+        csv += `"${c.name}","${c.type}",${c.count},${c.pct}%,${c.total.toFixed(2)}\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `financial_report_${new Date().toISOString().split("T")[0]}.csv`;
+    link.click();
+}
+
+function escapeHtml(str) {
+    if (!str) return "";
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+window.addEventListener('currencyChanged', function () {
+    loadReportStats();
+    loadReportTransactions();
+});
+</script>
+
+</body>
+</html>

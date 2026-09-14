@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Expense Tracker</title>
+
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Shared Bootstrap Layout CSS -->
+    <link href="css/bootstrap-layout.css?v=2" rel="stylesheet">
+    <style>
+        .category-menu-btn {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--text-secondary) !important;
+            cursor: pointer;
+            line-height: 1;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .category-menu-btn:hover,
+        .category-menu-btn:focus-visible,
+        .category-menu-btn[aria-expanded="true"] {
+            background-color: var(--app-primary-subtle) !important;
+            color: var(--text-main) !important;
+            box-shadow: none !important;
+            border: none !important;
+            outline: none !important;
+        }
+        .category-menu-btn i {
+            font-size: 1rem;
+            color: inherit;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .category-menu-btn::after {
+            display: none !important;
+        }
+        .category-menu-btn.btn,
+        .dropdown > .category-menu-btn {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="app-sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+                <div class="sidebar-brand-title">Expense Tracker</div>
+                <div class="sidebar-brand-subtitle">Personal Finance</div>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Main</div>
+            <a class="nav-link" href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-link" href="transHistory.html">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Transactions</span>
+            </a>
+            <a class="nav-link active" href="categories.html">
+                <i class="fa-solid fa-tags"></i>
+                <span>Categories</span>
+            </a>
+            <a class="nav-link" href="budget.html">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Budgets</span>
+            </a>
+
+            <div class="nav-section-title">Analytics</div>
+            <a class="nav-link" href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+            <a class="nav-link" href="search.html">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+            </a>
+
+            <div class="nav-section-title">Financial</div>
+            <a class="nav-link" href="previousyear.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Financial Years</span>
+            </a>
+
+            <div class="nav-section-title">Account</div>
+            <a class="nav-link" href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-user-pill">
+                <div class="sidebar-user-avatar user-avatar-initial">U</div>
+                <div class="overflow-hidden">
+                    <div class="fw-bold small text-truncate" id="sidebarUserName">Loading...</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Account Settings</div>
+                </div>
+            </a>
+            <button type="button" class="btn btn-outline-danger w-100 rounded-pill btn-sm py-2" onclick="logoutUser()">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+            </button>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <div class="main-wrapper">
+        <!-- TOP NAVBAR -->
+        <header class="app-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="nav-icon-btn d-lg-none" id="sidebarToggleBtn" type="button" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="navbar-search d-none d-md-block">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search transactions...">
+                </div>
+            </div>
+
+            <div class="navbar-actions">
+                <button type="button" class="nav-icon-btn" id="themeToggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon text-secondary" id="themeIcon"></i>
+                </button>
+
+                <div class="dropdown">
+                    <button class="nav-icon-btn p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="sidebar-user-avatar user-avatar-initial" style="width: 34px; height: 34px; font-size: 0.82rem;">U</div>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 rounded-4 mt-2">
+                        <li><h6 class="dropdown-header" id="navbarUserName">User</h6></li>
+                        <li><a class="dropdown-item py-2" href="settings.html"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="content-container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h2 class="fw-bold mb-1">Categories</h2>
+                    <p class="text-muted mb-0">Organize your expenses and set budget limits for every group.</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="badge badge-soft-primary px-3 py-2 rounded-pill fs-6">
+                        Active Categories: <span id="categoryCount" class="fw-bold ms-1">0</span>
+                    </div>
+                    <button type="button" class="btn btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#categoryModal" onclick="openAddCategoryModal()">
+                        <i class="fa-solid fa-plus me-1"></i> Add Category
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEARCH & TYPE FILTER -->
+            <div class="card p-3 mb-4">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-8">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <input type="text" id="categorySearchInput" class="form-control" placeholder="Search categories by name or description...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <select id="categoryTypeFilter" class="form-select">
+                            <option value="">All Categories (Income &amp; Expense)</option>
+                            <option value="Expense">Expense Categories Only</option>
+                            <option value="Income">Income Categories Only</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY CARDS GRID (Prompt Requirement #11) -->
+            <div class="row g-4" id="categoryGrid">
+                <!-- Add Category Card -->
+                <div class="col-12 col-md-6 col-xl-4" id="addCategoryCardCol">
+                    <div class="card h-100 p-4 border-2 border-dashed text-center d-flex flex-column align-items-center justify-content-center" 
+                         style="cursor: pointer; min-height: 220px;" 
+                         data-bs-toggle="modal" data-bs-target="#categoryModal" onclick="openAddCategoryModal()">
+                        <div class="stat-icon bg-primary-subtle text-primary mb-3">
+                            <i class="fa-solid fa-plus fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">Add New Category</h5>
+                        <p class="text-muted small mb-0">Create an Expense or Income category</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ================= ADD / EDIT CATEGORY MODAL ================= -->
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="categoryModalLabel">Add Category</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="categoryModalForm">
+                <input type="hidden" id="modalCategoryId">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Category Type <span class="text-danger">*</span></label>
+                        <div class="d-flex gap-4 p-2 rounded-3" style="background: var(--app-bg);">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="modalCatType" id="catTypeExpense" value="Expense" checked>
+                                <label class="form-check-label fw-semibold" for="catTypeExpense">
+                                    <i class="fa-solid fa-arrow-up text-danger me-1"></i> Expense
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="modalCatType" id="catTypeIncome" value="Income">
+                                <label class="form-check-label fw-semibold" for="catTypeIncome">
+                                    <i class="fa-solid fa-arrow-down text-success me-1"></i> Income
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalCatName" class="form-label fw-semibold small" id="modalCatNameLabel">Category Name <span class="text-danger">*</span></label>
+                        <input type="text" id="modalCatName" class="form-control" placeholder="e.g. Food, Salary, Freelance" maxlength="50" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalCatDesc" class="form-label fw-semibold small">Description</label>
+                        <textarea id="modalCatDesc" class="form-control" rows="2" placeholder="e.g. Monthly salary, dinner, grocery" maxlength="200"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="saveCategoryModalBtn" class="btn btn-primary rounded-pill px-4">Save Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5.3 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Shared Layout Script -->
+<script src="JS/layout.js?v=2"></script>
+
+<!-- Category Management Logic -->
+<script>
+const LOCAL_INCOME_ICONS = {
+    'salary': 'fa-money-bill-wave',
+    'pocket money': 'fa-wallet',
+    'scholarship': 'fa-graduation-cap',
+    'freelancing': 'fa-laptop',
+    'freelance': 'fa-laptop',
+    'internship': 'fa-briefcase',
+    'gift': 'fa-gift',
+    'interest': 'fa-chart-line',
+    'investment': 'fa-chart-line',
+    'dividend': 'fa-building-columns',
+    'bonus': 'fa-award',
+    'rental': 'fa-house',
+    'rent': 'fa-house',
+    'other': 'fa-coins',
+    'other income': 'fa-coins'
+};
+
+const LOCAL_EXPENSE_ICONS = {
+    'food & dining': 'fa-utensils',
+    'food': 'fa-utensils',
+    'dining': 'fa-utensils',
+    'groceries': 'fa-cart-shopping',
+    'grocery': 'fa-cart-shopping',
+    'transportation': 'fa-car',
+    'transport': 'fa-car',
+    'travel': 'fa-plane',
+    'fuel': 'fa-gas-pump',
+    'housing & utilities': 'fa-house',
+    'housing': 'fa-house',
+    'rent': 'fa-house',
+    'utilities': 'fa-bolt',
+    'electricity': 'fa-bolt',
+    'water': 'fa-faucet-drip',
+    'internet': 'fa-wifi',
+    'entertainment': 'fa-film',
+    'movies': 'fa-film',
+    'games': 'fa-gamepad',
+    'shopping': 'fa-bag-shopping',
+    'clothes': 'fa-shirt',
+    'healthcare': 'fa-heart-pulse',
+    'health': 'fa-heart-pulse',
+    'medical': 'fa-notes-medical',
+    'pharmacy': 'fa-pills',
+    'education': 'fa-book-open',
+    'books': 'fa-book',
+    'tuition': 'fa-graduation-cap',
+    'bills': 'fa-file-invoice-dollar',
+    'other': 'fa-tag',
+    'other expense': 'fa-tag'
+};
+
+function resolveCategoryIcon(name, type) {
+    if (typeof window !== 'undefined' && typeof window.getCategoryIcon === 'function') {
+        return window.getCategoryIcon(name, type);
+    }
+    const clean = (name || '').toLowerCase().trim();
+    const isInc = (type || '').toLowerCase() === 'income' || (type || '').toLowerCase() === 'credit';
+    if (isInc) {
+        if (LOCAL_INCOME_ICONS[clean]) return LOCAL_INCOME_ICONS[clean];
+        for (const [k, v] of Object.entries(LOCAL_INCOME_ICONS)) {
+            if (clean.includes(k) || k.includes(clean)) return v;
+        }
+        return 'fa-wallet';
+    } else {
+        if (LOCAL_EXPENSE_ICONS[clean]) return LOCAL_EXPENSE_ICONS[clean];
+        for (const [k, v] of Object.entries(LOCAL_EXPENSE_ICONS)) {
+            if (clean.includes(k) || k.includes(clean)) return v;
+        }
+        return 'fa-tag';
+    }
+}
+
+let categoriesData = [];
+let categoryBudgetsMap = {};
+let categorySpentMap = {};
+let categoryIncomeMap = {};
+
+document.addEventListener("DOMContentLoaded", function () {
+    loadAllCategoryData();
+
+    window.addEventListener("currencyChanged", () => loadAllCategoryData());
+
+    document.getElementById("categorySearchInput").addEventListener("input", filterCategories);
+    document.getElementById("categoryTypeFilter").addEventListener("change", filterCategories);
+
+    // Modal Form Submission
+    document.getElementById("categoryModalForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const catId = document.getElementById("modalCategoryId").value;
+        const catType = document.querySelector('input[name="modalCatType"]:checked')?.value || "Expense";
+        const name = document.getElementById("modalCatName").value.trim();
+        const desc = document.getElementById("modalCatDesc").value.trim();
+        const saveBtn = document.getElementById("saveCategoryModalBtn");
+
+        if (!name) return;
+
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Saving...`;
+
+        const isEdit = Boolean(catId);
+        const endpoint = isEdit ? "EditCategoryServlet" : "AddCategoryServlet";
+
+        const formData = new URLSearchParams();
+        if (isEdit) formData.append("categoryId", catId);
+        formData.append("categoryName", name);
+        formData.append("categoryDesc", desc);
+        formData.append("categoryType", catType);
+
+        try {
+            const res = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+                body: formData.toString()
+            });
+            const data = await res.json();
+
+            if (data.status === "success") {
+                window.showToast(`Category '${name}' ${isEdit ? 'updated' : 'created'} successfully!`, "success");
+                bootstrap.Modal.getInstance(document.getElementById("categoryModal")).hide();
+                await loadAllCategoryData();
+            } else {
+                window.showToast(data.message || "Operation failed", "danger");
+            }
+        } catch (err) {
+            console.error("Save category error:", err);
+            window.showToast("Server communication error.", "danger");
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = isEdit ? "Update Category" : "Save Category";
+        }
+    });
+});
+
+function filterCategories() {
+    const query = document.getElementById("categorySearchInput").value.toLowerCase().trim();
+    const typeFilter = document.getElementById("categoryTypeFilter").value;
+    const filtered = categoriesData.filter(c => {
+        const matchQuery = (c.categoryName || "").toLowerCase().includes(query) ||
+                           (c.categoryDesc || "").toLowerCase().includes(query);
+        const matchType = !typeFilter || (c.categoryType || "Expense") === typeFilter;
+        return matchQuery && matchType;
+    });
+    renderCategoryCards(filtered);
+}
+
+async function loadAllCategoryData() {
+    try {
+        const [catRes, budgetRes, txRes] = await Promise.all([
+            fetch("GetCategoryServlet", { headers: { "Accept": "application/json" }, cache: "no-store" }),
+            fetch("GetBudgetServlet", { headers: { "Accept": "application/json" }, cache: "no-store" }),
+            fetch("GetExpenseTransactionServlet", { headers: { "Accept": "application/json" }, cache: "no-store" })
+        ]);
+
+        const catData = await catRes.json();
+        const budgetData = await budgetRes.json();
+        const txData = await txRes.json();
+
+        categorySpentMap = {};
+        categoryIncomeMap = {};
+        if (txData.status === "success" && Array.isArray(txData.transactions)) {
+            txData.transactions.forEach(t => {
+                const cId = t.categoryId || t.catId;
+                if (cId) {
+                    if (t.transactionType === "Credit") {
+                        categoryIncomeMap[cId] = (categoryIncomeMap[cId] || 0) + Number(t.amount || 0);
+                    } else {
+                        categorySpentMap[cId] = (categorySpentMap[cId] || 0) + Number(t.amount || 0);
+                    }
+                }
+            });
+        }
+
+        categoryBudgetsMap = {};
+        if (budgetData.status === "success" && Array.isArray(budgetData.categories)) {
+            budgetData.categories.forEach(b => {
+                categoryBudgetsMap[b.categoryId] = Number(b.budgetAmount || 0);
+            });
+        }
+
+        if (catData.status === "success" && Array.isArray(catData.categories)) {
+            categoriesData = catData.categories;
+            document.getElementById("categoryCount").textContent = categoriesData.length;
+            filterCategories();
+        }
+    } catch (err) {
+        console.error("Load category data error:", err);
+    }
+}
+
+function renderCategoryCards(categories) {
+    const grid = document.getElementById("categoryGrid");
+    const addCardCol = document.getElementById("addCategoryCardCol");
+    grid.innerHTML = "";
+
+    if (categoriesData.length === 0) {
+        // Friendly empty state for brand-new users or users with zero categories
+        const emptyCol = document.createElement("div");
+        emptyCol.className = "col-12 text-center py-5";
+        emptyCol.innerHTML = `
+            <div class="card p-5 border-2 border-dashed d-flex flex-column align-items-center justify-content-center mx-auto" style="max-width: 600px;">
+                <div class="stat-icon bg-primary-subtle text-primary mb-3" style="width: 64px; height: 64px; font-size: 1.75rem;">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+                <h4 class="fw-bold mb-2">No categories yet.</h4>
+                <p class="text-muted mb-4">Create your first category to start recording transactions.</p>
+                <button type="button" class="btn btn-primary rounded-pill px-4 py-2" data-bs-toggle="modal" data-bs-target="#categoryModal" onclick="openAddCategoryModal()">
+                    <i class="fa-solid fa-plus me-1"></i> Add Category
+                </button>
+            </div>
+        `;
+        grid.appendChild(emptyCol);
+        return;
+    }
+
+    grid.appendChild(addCardCol);
+
+    if (categories.length === 0) {
+        const noMatchCol = document.createElement("div");
+        noMatchCol.className = "col-12 col-md-6 col-xl-8 d-flex align-items-center justify-content-center";
+        noMatchCol.innerHTML = `
+            <div class="text-center py-4 text-muted w-100">
+                <i class="fa-solid fa-magnifying-glass mb-2 text-muted" style="font-size: 1.5rem; opacity: 0.5;"></i>
+                <p class="mb-0">No categories match your search criteria.</p>
+            </div>
+        `;
+        grid.appendChild(noMatchCol);
+        return;
+    }
+
+    const sym = window.getUserCurrencySymbol();
+
+    categories.forEach(cat => {
+        const catId = cat.categoryId || cat.id;
+        const name = cat.categoryName || cat.name || "";
+        const desc = cat.categoryDesc || cat.description || "No description provided";
+        const catType = cat.categoryType || "Expense";
+        const isIncome = catType === "Income";
+        const spent = categorySpentMap[catId] || 0;
+        const incomeAmt = categoryIncomeMap[catId] || 0;
+        const budget = categoryBudgetsMap[catId] || 0;
+
+        const typeBadge = isIncome
+            ? `<span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-down me-1"></i>Income</span>`
+            : `<span class="badge badge-soft-danger rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-up me-1"></i>Expense</span>`;
+        const iconColor = isIncome ? "var(--soft-success)" : "var(--app-primary)";
+        const iconBg = isIncome ? "var(--soft-success-bg)" : "var(--app-primary-subtle)";
+        const iconClass = resolveCategoryIcon(name, catType);
+
+        const snapshotHtml = isIncome ? `
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="text-muted small">Inflow received</span>
+                <span class="fw-bold" style="color: var(--soft-success);">+ ${window.formatCurrency ? window.formatCurrency(incomeAmt) : sym + incomeAmt.toFixed(2)}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted small">Category type</span>
+                <span class="fw-semibold small text-success">Income Source</span>
+            </div>
+        ` : `
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="text-muted small">Spent this month</span>
+                <span class="fw-bold" style="color: var(--soft-danger);">${window.formatCurrency ? window.formatCurrency(spent) : sym + spent.toFixed(2)}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted small">Budget target</span>
+                <span class="fw-semibold small">${budget > 0 ? (window.formatCurrency ? window.formatCurrency(budget) : sym + budget.toFixed(2)) : '<span class="text-muted">Not set</span>'}</span>
+            </div>
+        `;
+
+        const col = document.createElement("div");
+        col.className = "col-12 col-md-6 col-xl-4";
+
+        col.innerHTML = `
+            <div class="card h-100 p-4 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div class="stat-icon" style="background-color: ${iconBg}; color: ${iconColor};">
+                            <i class="fa-solid ${iconClass}"></i>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            ${typeBadge}
+                            <div class="dropdown">
+                                <button class="category-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Category options" style="background: transparent !important; border: none !important; box-shadow: none !important;">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end border-0 rounded-3 shadow-sm">
+                                    <li>
+                                        <button class="dropdown-item py-2 small" onclick="openEditCategoryModal(${catId})">
+                                            <i class="fa-solid fa-pen text-primary me-2"></i> Edit Category
+                                        </button>
+                                    </li>
+                                    ${!isIncome ? `
+                                    <li>
+                                        <a class="dropdown-item py-2 small" href="budget.html">
+                                            <i class="fa-solid fa-bullseye text-info me-2"></i> Set Budget
+                                        </a>
+                                    </li>` : ''}
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <button class="dropdown-item py-2 small text-danger" onclick="deleteCategory(${catId})">
+                                            <i class="fa-solid fa-trash me-2"></i> Delete
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold mb-1">${escapeHtml(name)}</h5>
+                    <p class="category-desc mb-3 text-truncate-2">${escapeHtml(desc)}</p>
+                </div>
+
+                <!-- Financial Snapshot -->
+                <div class="border-top pt-3 mt-2" style="border-color: var(--card-border) !important;">
+                    ${snapshotHtml}
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill w-100" onclick="openEditCategoryModal(${catId})">
+                            <i class="fa-solid fa-pen me-1"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteCategory(${catId})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        grid.appendChild(col);
+    });
+}
+
+function openAddCategoryModal() {
+    document.getElementById("categoryModalLabel").textContent = "Add Category";
+    document.getElementById("modalCategoryId").value = "";
+    document.getElementById("catTypeExpense").checked = true;
+    document.getElementById("modalCatName").value = "";
+    document.getElementById("modalCatDesc").value = "";
+    document.getElementById("saveCategoryModalBtn").textContent = "Save Category";
+}
+
+function openEditCategoryModal(catId) {
+    const cat = categoriesData.find(c => (c.categoryId || c.id) == catId);
+    if (!cat) return;
+    const name = cat.categoryName || cat.name || "";
+    const desc = cat.categoryDesc || cat.description || "";
+    const type = cat.categoryType || "Expense";
+
+    document.getElementById("categoryModalLabel").textContent = "Edit Category";
+    document.getElementById("modalCategoryId").value = catId;
+    if (type === "Income") {
+        document.getElementById("catTypeIncome").checked = true;
+    } else {
+        document.getElementById("catTypeExpense").checked = true;
+    }
+    document.getElementById("modalCatName").value = name;
+    document.getElementById("modalCatDesc").value = desc;
+    document.getElementById("saveCategoryModalBtn").textContent = "Update Category";
+    const modal = new bootstrap.Modal(document.getElementById("categoryModal"));
+    modal.show();
+}
+
+async function deleteCategory(catId) {
+    const cat = categoriesData.find(c => (c.categoryId || c.id) == catId);
+    const name = cat ? (cat.categoryName || cat.name) : "this category";
+    if (!confirm(`Are you sure you want to delete category '${name}'?`)) {
+        return;
+    }
+
+    const formData = new URLSearchParams();
+    formData.append("categoryId", catId);
+
+    try {
+        const res = await fetch("DeleteCategoryServlet", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+            body: formData.toString()
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+            window.showToast(`Category '${name}' deleted successfully`, "info");
+            await loadAllCategoryData();
+        } else {
+            window.showToast(data.message || "Failed to delete category", "danger");
+        }
+    } catch (err) {
+        console.error("Delete category error:", err);
+        window.showToast("Server communication error.", "danger");
+    }
+}
+
+function escapeHtml(str) {
+    if (!str) return "";
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+function escapeAttr(str) {
+    if (!str) return "";
+    return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+}
+</script>
+
+</body>
+</html>

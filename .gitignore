@@ -1,0 +1,49 @@
+# Maven build files
+target/
+
+# Java compiled files
+*.class
+
+# ZIP files
+*.zip
+
+# Log files
+*.log
+
+# VS Code
+.vscode/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Old / backup project folders
+231430131083_Heli_CSE/
+Backend/
+Configuration/
+ExpenseTrackerJava/
+Frontend/
+Testing/
+backup_checkpoint_current/
+
+# Backup files
+*.bak
+
+# Duplicate SQL file
+src/main/webapp/expTracker1.sql
+
+# Temporary database connection test
+src/main/java/com/expensetracker/TestConnection.java

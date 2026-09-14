@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Expense Tracker</title>
+
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Shared Bootstrap Layout CSS -->
+    <link href="css/bootstrap-layout.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="app-sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+                <div class="sidebar-brand-title">Expense Tracker</div>
+                <div class="sidebar-brand-subtitle">Personal Finance</div>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Main</div>
+            <a class="nav-link active" href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-link" href="transHistory.html">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Transactions</span>
+            </a>
+            <a class="nav-link" href="categories.html">
+                <i class="fa-solid fa-tags"></i>
+                <span>Categories</span>
+            </a>
+            <a class="nav-link" href="budget.html">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Budgets</span>
+            </a>
+
+            <div class="nav-section-title">Analytics</div>
+            <a class="nav-link" href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+            <a class="nav-link" href="search.html">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+            </a>
+
+            <div class="nav-section-title">Financial</div>
+            <a class="nav-link" href="previousyear.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Financial Years</span>
+            </a>
+
+            <div class="nav-section-title">Account</div>
+            <a class="nav-link" href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-user-pill">
+                <div class="sidebar-user-avatar user-avatar-initial">U</div>
+                <div class="overflow-hidden">
+                    <div class="fw-bold small text-truncate" id="sidebarUserName">Loading...</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Account Settings</div>
+                </div>
+            </a>
+            <button type="button" class="btn btn-outline-danger w-100 rounded-pill btn-sm py-2" onclick="logoutUser()">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+            </button>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <div class="main-wrapper">
+        <!-- TOP NAVBAR -->
+        <header class="app-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="nav-icon-btn d-lg-none" id="sidebarToggleBtn" type="button" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="navbar-search d-none d-md-block">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search transactions...">
+                </div>
+            </div>
+
+            <div class="navbar-actions">
+                <button type="button" class="nav-icon-btn" id="themeToggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon text-secondary" id="themeIcon"></i>
+                </button>
+
+                <div class="dropdown">
+                    <button class="nav-icon-btn p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="sidebar-user-avatar user-avatar-initial" style="width: 34px; height: 34px; font-size: 0.82rem;">U</div>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 rounded-4 mt-2">
+                        <li><h6 class="dropdown-header" id="navbarUserName">User</h6></li>
+                        <li><a class="dropdown-item py-2" href="settings.html"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="content-container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h2 class="fw-bold mb-1">Financial Overview</h2>
+                    <p class="text-muted mb-0">Track your incoming funds, expenses, and monthly budget in real time.</p>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <!-- PROPER VISIBLE FINANCIAL YEAR DROPDOWN -->
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="dashFySelect" class="fw-semibold small text-muted text-nowrap mb-0">Financial Year:</label>
+                        <select id="dashFySelect" class="form-select form-select-sm rounded-pill fw-semibold shadow-xs" style="min-width: 200px; height: 38px; cursor: pointer; border-color: var(--input-border);" aria-label="Financial Year">
+                            <option value="">Loading years...</option>
+                        </select>
+                    </div>
+
+                    <a href="transHistory.html#addTransactionCard" class="btn btn-primary rounded-pill px-3" style="height: 38px; display: inline-flex; align-items: center;">
+                        <i class="fa-solid fa-plus me-1"></i> Add Transaction
+                    </a>
+                    <a href="budget.html" class="btn btn-outline-primary rounded-pill px-3" style="height: 38px; display: inline-flex; align-items: center;">
+                        <i class="fa-solid fa-sliders me-1"></i> Manage Budget
+                    </a>
+                </div>
+            </div>
+
+            <!-- FIRST FINANCIAL YEAR ONBOARDING BANNER -->
+            <div id="firstFyOnboarding" class="card border-0 shadow-sm p-4 mb-4 d-none" style="background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(99, 102, 241, 0.02)); border-left: 4px solid var(--primary-color) !important;">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                    <div>
+                        <h4 class="fw-bold mb-1">Set up your first Financial Year</h4>
+                        <p class="text-muted mb-0">Choose the financial year you want to start tracking.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#addFirstFyModal">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>+ Add Financial Year</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DYNAMIC BUDGET WARNING BANNER (Prompt Requirement: Budget Warnings) -->
+            <div id="dashBudgetWarningBanner" class="budget-warning-banner d-none">
+                <div class="d-flex align-items-center gap-3">
+                    <div id="dashBudgetWarningIconBox" class="stat-icon" style="width: 44px; height: 44px; border-radius: 12px; font-size: 1.2rem;">
+                        <i class="fa-solid fa-triangle-exclamation" id="dashBudgetWarningIcon"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1" id="dashBudgetWarningTitle">Budget Warning</h6>
+                        <p class="mb-0 small" id="dashBudgetWarningDesc">You have utilized 85% of your monthly budget.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="text-end d-none d-sm-block">
+                        <div class="fw-bold" id="dashBudgetWarningStats">₹0 / ₹0</div>
+                        <span class="small text-muted" id="dashBudgetWarningPct">0% used</span>
+                    </div>
+                    <a href="budget.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">Manage Budget</a>
+                </div>
+            </div>
+
+            <!-- SMART FINANCIAL INSIGHTS SECTION (Prompt Requirement: Smart Financial Insights) -->
+            <div class="card p-4 mb-4 border-0 shadow-sm" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.04), rgba(14, 165, 233, 0.02)); border: 1px solid var(--sidebar-border) !important;">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="stat-icon" style="background-color: var(--app-primary-subtle); color: var(--app-primary); width: 36px; height: 36px; font-size: 0.95rem;">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">Smart Financial Insights</h5>
+                            <span class="text-muted small">Rule-based spending trends & intelligence derived from your transaction history</span>
+                        </div>
+                    </div>
+                    <span class="badge badge-soft-primary rounded-pill px-3 py-1 fw-semibold" style="font-size: 0.75rem;">
+                        <i class="fa-solid fa-chart-line me-1"></i>Real-time Analysis
+                    </span>
+                </div>
+
+                <div class="row g-3" id="dashSmartInsightsGrid">
+                    <!-- 1. Highest Spending Category -->
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="insight-stat-item h-100 d-flex flex-column justify-content-between">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="text-muted small fw-semibold text-uppercase" style="font-size:0.72rem;">Top Outflow Category</span>
+                                <i class="fa-solid fa-fire text-danger"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1 text-truncate" id="insightTopCategory">Analyzing...</h6>
+                                <div class="d-flex align-items-center justify-content-between small text-muted">
+                                    <span id="insightTopCategoryAmt">₹0.00</span>
+                                    <span class="badge badge-soft-danger rounded-pill px-2" id="insightTopCategoryPct">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Monthly Expense Change -->
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="insight-stat-item h-100 d-flex flex-column justify-content-between">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="text-muted small fw-semibold text-uppercase" style="font-size:0.72rem;">Monthly Expense Change</span>
+                                <i class="fa-solid fa-chart-column text-primary" id="insightMomIcon"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1" id="insightMomChange">Evaluating...</h6>
+                                <div class="small text-muted" id="insightMomDesc">vs previous month</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Current Net Savings -->
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="insight-stat-item h-100 d-flex flex-column justify-content-between">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="text-muted small fw-semibold text-uppercase" style="font-size:0.72rem;">Current Savings</span>
+                                <i class="fa-solid fa-piggy-bank text-success"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1" id="insightSavingsVal">₹0.00</h6>
+                                <div class="small text-muted" id="insightSavingsDesc">0% retention rate</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Budget Usage Status -->
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="insight-stat-item h-100 d-flex flex-column justify-content-between">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="text-muted small fw-semibold text-uppercase" style="font-size:0.72rem;">Budget Usage</span>
+                                <i class="fa-solid fa-bullseye text-info"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1" id="insightBudgetUsage">No limit set</h6>
+                                <div class="small text-muted" id="insightBudgetBuffer">0% utilized</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Estimated Monthly Savings -->
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="insight-stat-item h-100 d-flex flex-column justify-content-between">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="text-muted small fw-semibold text-uppercase" style="font-size:0.72rem;">Est. Monthly Savings</span>
+                                <i class="fa-solid fa-calculator text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1" id="insightEstSavings">₹0.00</h6>
+                                <div class="small text-muted" id="insightEstSavingsDesc">Projected month-end</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 CORE METRIC CARDS (Prompt Requirement #16) -->
+            <div class="row g-4 mb-4">
+                <!-- 1. Total Income (Income Inflow) -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card stat-card h-100 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="text-muted fw-semibold small text-uppercase">1. Income Inflow</span>
+                            <div class="stat-icon" style="background-color: var(--soft-success-bg); color: var(--soft-success);">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1 mb-1">
+                            <span class="fs-4 fw-bold" style="color: var(--soft-success);">+</span>
+                            <h3 class="fw-bold mb-0" style="color: var(--soft-success);" id="dashTotalIncome"><span class="currency-symbol-label">₹</span>0.00</h3>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="small text-muted">Total money received</span>
+                            <span class="badge badge-soft-success rounded-pill px-2 py-0" style="font-size: 0.72rem;">
+                                <i class="fa-solid fa-plus me-1"></i>Inflow
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Total Expenses (Total Spent) -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card stat-card h-100 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="text-muted fw-semibold small text-uppercase">2. Total Spent</span>
+                            <div class="stat-icon" style="background-color: var(--soft-danger-bg); color: var(--soft-danger);">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1 mb-1">
+                            <span class="fs-4 fw-bold" style="color: var(--soft-danger);">-</span>
+                            <h3 class="fw-bold mb-0" style="color: var(--soft-danger);" id="dashTotalExpense"><span class="currency-symbol-label">₹</span>0.00</h3>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="small text-muted">Debit expenditures recorded</span>
+                            <span class="badge badge-soft-danger rounded-pill px-2 py-0" style="font-size: 0.72rem;">
+                                <i class="fa-solid fa-minus me-1"></i>Outflow
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Net Savings -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card stat-card h-100 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="text-muted fw-semibold small text-uppercase">3. Money Left</span>
+                            <div class="stat-icon" style="background-color: var(--app-primary-subtle); color: var(--app-primary);">
+                                <i class="fa-solid fa-piggy-bank"></i>
+                            </div>
+                        </div>
+                        <h3 class="fw-bold mb-1" id="dashNetSavings"><span class="currency-symbol-label">₹</span>0.00</h3>
+                        <span class="small text-muted">Net cash retention</span>
+                    </div>
+                </div>
+
+                <!-- 4. Budget Status -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card stat-card h-100 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="text-muted fw-semibold small text-uppercase">4. Budget Status</span>
+                            <div class="stat-icon" style="background-color: var(--soft-info-bg); color: var(--soft-info);">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1 mb-1">
+                            <h3 class="fw-bold mb-0" id="dashBudgetRemaining"><span class="currency-symbol-label">₹</span>0.00</h3>
+                            <span class="small text-muted">left</span>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted mb-1">
+                            <span>Cap: <strong id="dashMonthlyBudget"><span class="currency-symbol-label">₹</span>0.00</strong></span>
+                            <span id="dashBudgetPercentText">0%</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 6px; background-color: var(--sidebar-border);">
+                            <div class="progress-bar rounded-pill" id="dashBudgetProgressBar" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TWO-COLUMN LAYOUT: RECENT TRANSACTIONS + SPENDING BY CATEGORY -->
+            <div class="row g-4">
+                <!-- RECENT TRANSACTIONS TABLE -->
+                <div class="col-12 col-xl-8">
+                    <div class="card h-100 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h5 class="fw-bold mb-0">Recent Transactions</h5>
+                                <span class="text-muted small">Latest financial activities</span>
+                            </div>
+                            <a href="transHistory.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">View All History</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Category</th>
+                                        <th>Remark</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentTransactionsTable">
+                                    <tr>
+                                        <td colspan="5" class="text-center py-4 text-muted">
+                                            <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                                            Loading recent transactions...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: SPENDING BY CATEGORY & ACTIVE FINANCIAL YEAR -->
+                <div class="col-12 col-xl-4 d-flex flex-column gap-4">
+                    <!-- Categories Breakdown Card -->
+                    <div class="card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0">Spending by Category</h5>
+                                <span class="text-muted small">Active allocations</span>
+                            </div>
+                            <a href="categories.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">Manage</a>
+                        </div>
+                        <div id="dashCategoryList" class="d-flex flex-column gap-2">
+                            <div class="text-center py-3 text-muted small">Loading categories...</div>
+                        </div>
+                    </div>
+
+                    <!-- Active Financial Year Card -->
+                    <div class="card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">Financial Year</h5>
+                            <a href="previousyear.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">All Years</a>
+                        </div>
+                        <div class="p-3 rounded-3 mt-2" style="background-color: var(--app-bg);">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <i class="fa-solid fa-calendar-check text-primary"></i>
+                                <span class="fw-bold" id="dashFinancialYear">-</span>
+                                <span class="badge badge-soft-success ms-auto" id="dashActiveYearBadge">Active</span>
+                            </div>
+                            <p class="text-muted small mb-2" id="dashFyDesc">Transactions and metrics are currently scoped to this fiscal period.</p>
+                            <button type="button" class="btn btn-sm btn-outline-success rounded-pill w-100 mt-2 d-none" id="btnMakeActiveYear" onclick="activateCurrentYear()">
+                                <i class="fa-solid fa-check me-1"></i> Set as Default Active Year
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ================= SET UP FIRST FINANCIAL YEAR MODAL ================= -->
+<div class="modal fade" id="addFirstFyModal" tabindex="-1" aria-labelledby="addFirstFyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="addFirstFyModalLabel">Set up your first Financial Year</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="addFirstFyForm" novalidate>
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-3">Choose the financial year you want to start tracking.</p>
+                    <div class="mb-3">
+                        <label for="firstFyNameInput" class="form-label fw-semibold small">Financial Year <span class="text-danger">*</span></label>
+                        <input type="text" id="firstFyNameInput" class="form-control" placeholder="e.g. 2026-2027" required autocomplete="off">
+                        <div class="form-text small text-muted">Format: YYYY-YYYY (e.g. 2026-2027). Consecutive years only (1st April - 31st March).</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="firstFyFromDateInput" class="form-label fw-semibold small">From Date <span class="text-danger">*</span></label>
+                        <input type="date" id="firstFyFromDateInput" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="firstFyToDateInput" class="form-label fw-semibold small">To Date <span class="text-danger">*</span></label>
+                        <input type="date" id="firstFyToDateInput" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="saveFirstFyBtn" class="btn btn-primary rounded-pill px-4">+ Add Financial Year</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5.3 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Shared Layout Script -->
+<script src="JS/layout.js"></script>
+
+<!-- Dashboard Page Logic -->
+<script>
+let currentFyId = 0;
+let defaultActiveFyId = 0;
+let allYears = [];
+
+document.addEventListener("DOMContentLoaded", async function () {
+    await loadYearsDropdown();
+    await loadDashboardData();
+
+    document.getElementById("dashFySelect").addEventListener("change", function () {
+        currentFyId = Number(this.value);
+        updateActiveYearBadge();
+        loadDashboardData();
+    });
+
+    window.addEventListener("currencyChanged", () => loadDashboardData());
+
+    const firstFyInput = document.getElementById("firstFyNameInput");
+    const firstFromInput = document.getElementById("firstFyFromDateInput");
+    const firstToInput = document.getElementById("firstFyToDateInput");
+
+    function parseValidFy(val) {
+        if (!val) return null;
+        const match = val.trim().match(/^(\d{4})-(\d{4})$/);
+        if (!match) return null;
+        const startYear = parseInt(match[1], 10);
+        const endYear = parseInt(match[2], 10);
+        if (endYear !== startYear + 1) return null;
+        return { startYear, endYear };
+    }
+
+    function showFirstFyError() {
+        window.showToast("Enter valid year format", "danger");
+    }
+
+    if (firstFyInput) {
+        firstFyInput.addEventListener("input", function () {
+            const val = this.value.trim();
+            if (val.length === 0) {
+                if (firstFromInput) firstFromInput.value = "";
+                if (firstToInput) firstToInput.value = "";
+                return;
+            }
+            if (val.length >= 9) {
+                const parsed = parseValidFy(val);
+                if (parsed) {
+                    if (firstFromInput) firstFromInput.value = `${parsed.startYear}-04-01`;
+                    if (firstToInput) firstToInput.value = `${parsed.endYear}-03-31`;
+                } else {
+                    showFirstFyError();
+                    if (firstFromInput) firstFromInput.value = "";
+                    if (firstToInput) firstToInput.value = "";
+                }
+            }
+        });
+
+        firstFyInput.addEventListener("change", function () {
+            const val = this.value.trim();
+            if (val.length > 0) {
+                const parsed = parseValidFy(val);
+                if (parsed) {
+                    if (firstFromInput) firstFromInput.value = `${parsed.startYear}-04-01`;
+                    if (firstToInput) firstToInput.value = `${parsed.endYear}-03-31`;
+                } else {
+                    showFirstFyError();
+                    if (firstFromInput) firstFromInput.value = "";
+                    if (firstToInput) firstToInput.value = "";
+                }
+            }
+        });
+    }
+
+    if (firstFromInput) {
+        firstFromInput.addEventListener("change", function () {
+            const dateVal = this.value;
+            if (!dateVal) return;
+            const parts = dateVal.split("-");
+            if (parts.length !== 3) {
+                showFirstFyError();
+                this.value = "";
+                return;
+            }
+            const year = parseInt(parts[0], 10);
+            const month = parts[1];
+            const day = parts[2];
+
+            if (month !== "04" || day !== "01") {
+                showFirstFyError();
+                const currentParsed = parseValidFy(firstFyInput ? firstFyInput.value : "");
+                this.value = currentParsed ? `${currentParsed.startYear}-04-01` : "";
+                return;
+            }
+
+            const startYear = year;
+            const endYear = year + 1;
+            const currentParsed = parseValidFy(firstFyInput ? firstFyInput.value : "");
+            if (currentParsed && currentParsed.startYear !== startYear) {
+                showFirstFyError();
+                this.value = `${currentParsed.startYear}-04-01`;
+                return;
+            }
+
+            if (firstFyInput) firstFyInput.value = `${startYear}-${endYear}`;
+            if (firstToInput) firstToInput.value = `${endYear}-03-31`;
+        });
+    }
+
+    if (firstToInput) {
+        toInputEventListener = firstToInput.addEventListener("change", function () {
+            const dateVal = this.value;
+            if (!dateVal) return;
+            const parts = dateVal.split("-");
+            if (parts.length !== 3) {
+                showFirstFyError();
+                this.value = "";
+                return;
+            }
+            const year = parseInt(parts[0], 10);
+            const month = parts[1];
+            const day = parts[2];
+
+            if (month !== "03" || day !== "31") {
+                showFirstFyError();
+                const currentParsed = parseValidFy(firstFyInput ? firstFyInput.value : "");
+                this.value = currentParsed ? `${currentParsed.endYear}-03-31` : "";
+                return;
+            }
+
+            const endYear = year;
+            const startYear = year - 1;
+            const currentParsed = parseValidFy(firstFyInput ? firstFyInput.value : "");
+            if (currentParsed && currentParsed.endYear !== endYear) {
+                showFirstFyError();
+                this.value = `${currentParsed.endYear}-03-31`;
+                return;
+            }
+
+            if (firstFyInput) firstFyInput.value = `${startYear}-${endYear}`;
+            if (firstFromInput) firstFromInput.value = `${startYear}-04-01`;
+        });
+    }
+
+    const firstFyForm = document.getElementById("addFirstFyForm");
+    if (firstFyForm) {
+        firstFyForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const name = firstFyInput.value.trim();
+            const fromDate = firstFromInput.value;
+            const toDate = firstToInput.value;
+            const btn = document.getElementById("saveFirstFyBtn");
+
+            const parsed = parseValidFy(name);
+            if (!parsed) {
+                showFirstFyError();
+                return;
+            }
+
+            const expectedFrom = `${parsed.startYear}-04-01`;
+            const expectedTo = `${parsed.endYear}-03-31`;
+
+            if (fromDate !== expectedFrom || toDate !== expectedTo) {
+                showFirstFyError();
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Saving...`;
+
+            const formData = new URLSearchParams();
+            formData.append("fyName", name);
+            if (fromDate) formData.append("fromDate", fromDate);
+            if (toDate) formData.append("toDate", toDate);
+
+            try {
+                const res = await fetch("AddFinancialYearServlet", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+                    body: formData.toString()
+                });
+                const data = await res.json();
+                if (data.status === "success") {
+                    window.showToast(`Financial year '${name}' created successfully!`, "success");
+                    firstFyForm.reset();
+                    if (firstFromInput) firstFromInput.value = "";
+                    if (firstToInput) firstToInput.value = "";
+                    const modalEl = document.getElementById("addFirstFyModal");
+                    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+                    if (modalInstance) modalInstance.hide();
+                    await loadYearsDropdown();
+                    await loadDashboardData();
+                } else {
+                    window.showToast(data.message || "Enter valid year format", "danger");
+                }
+            } catch (err) {
+                console.error("Add first year error:", err);
+                window.showToast("Server communication error.", "danger");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "+ Add Financial Year";
+            }
+        });
+    }
+
+    window.addEventListener('currencyChanged', function () {
+        loadDashboardData();
+        loadCategoryBreakdown();
+    });
+});
+
+async function loadYearsDropdown() {
+    const select = document.getElementById("dashFySelect");
+    const onboardingBanner = document.getElementById("firstFyOnboarding");
+    try {
+        const res = await fetch("GetYearsServlet", { headers: { "Accept": "application/json" } });
+        const data = await res.json();
+        if (data.status === "success" && Array.isArray(data.years) && data.years.length > 0) {
+            allYears = data.years;
+            if (onboardingBanner) onboardingBanner.classList.add("d-none");
+            select.innerHTML = "";
+
+            let activeFound = false;
+            data.years.forEach((y, idx) => {
+                const fyId = y.fyId || y.id;
+                const fyName = y.fyName || y.year;
+                const opt = document.createElement("option");
+                opt.value = fyId;
+                opt.textContent = fyName + (y.isActive ? " (Active)" : "");
+
+                if (y.isActive && !activeFound) {
+                    opt.selected = true;
+                    currentFyId = fyId;
+                    defaultActiveFyId = fyId;
+                    activeFound = true;
+                } else if (idx === 0 && !activeFound) {
+                    opt.selected = true;
+                    currentFyId = fyId;
+                    defaultActiveFyId = fyId;
+                }
+                select.appendChild(opt);
+            });
+            updateActiveYearBadge();
+        } else {
+            allYears = [];
+            currentFyId = 0;
+            defaultActiveFyId = 0;
+            if (onboardingBanner) onboardingBanner.classList.remove("d-none");
+            select.innerHTML = '<option value="">No Financial Year configured</option>';
+            updateActiveYearBadge();
+        }
+    } catch (e) {
+        console.error("Failed to load financial years:", e);
+    }
+}
+
+function updateActiveYearBadge() {
+    const badge = document.getElementById("dashActiveYearBadge");
+    const pillBadge = document.getElementById("dashFyPillBadge");
+    const activateBtn = document.getElementById("btnMakeActiveYear");
+    const isDefault = (currentFyId === defaultActiveFyId);
+
+    if (currentFyId <= 0) {
+        if (badge) {
+            badge.className = "badge badge-soft-warning ms-auto";
+            badge.textContent = "No Year";
+        }
+        if (pillBadge) {
+            pillBadge.className = "badge badge-soft-warning rounded-pill px-2 py-1 ms-1 d-none d-sm-inline-block";
+            pillBadge.textContent = "No Year";
+        }
+        if (activateBtn) activateBtn.classList.add("d-none");
+        return;
+    }
+
+    if (badge) {
+        badge.className = isDefault ? "badge badge-soft-success ms-auto" : "badge badge-soft-info ms-auto";
+        badge.textContent = isDefault ? "Active" : "Browsing";
+    }
+    if (pillBadge) {
+        pillBadge.className = isDefault ? "badge badge-soft-success rounded-pill px-2 py-1 ms-1 d-none d-sm-inline-block" : "badge badge-soft-info rounded-pill px-2 py-1 ms-1 d-none d-sm-inline-block";
+        pillBadge.textContent = isDefault ? "Active" : "Browsing";
+    }
+    if (activateBtn) {
+        if (!isDefault && currentFyId > 0) {
+            activateBtn.classList.remove("d-none");
+        } else {
+            activateBtn.classList.add("d-none");
+        }
+    }
+}
+
+async function activateCurrentYear() {
+    if (!currentFyId) return;
+    const formData = new URLSearchParams();
+    formData.append("fyId", currentFyId);
+
+    try {
+        const res = await fetch("SetActiveFinancialYearServlet", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+            body: formData.toString()
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+            defaultActiveFyId = currentFyId;
+            window.showToast("Financial year set as default active!", "success");
+            await loadYearsDropdown();
+            updateActiveYearBadge();
+        } else {
+            window.showToast(data.message || "Failed to set active year", "danger");
+        }
+    } catch (e) {
+        console.error("Activate year error:", e);
+        window.showToast("Server communication error.", "danger");
+    }
+}
+
+let lastDashboardStats = null;
+let lastDashboardTransactions = [];
+
+async function loadDashboardData() {
+    const [statsData, txData] = await Promise.all([
+        loadDashboardStats(),
+        loadRecentTransactions(),
+        loadCategoryBreakdown()
+    ]);
+    updateSmartInsightsAndWarnings(statsData || lastDashboardStats, txData || lastDashboardTransactions);
+}
+
+async function loadDashboardStats() {
+    try {
+        const url = currentFyId > 0 ? `DashboardStatsServlet?fyId=${currentFyId}` : "DashboardStatsServlet";
+        const response = await fetch(url, {
+            headers: { "Accept": "application/json" }
+        });
+        const data = await response.json();
+
+        if (data.status === "success") {
+            lastDashboardStats = data;
+            const sym = data.currencySymbol || window.getUserCurrencySymbol();
+            if (data.currency && data.currencySymbol) {
+                window.setUserCurrency(data.currency, data.currencySymbol);
+            }
+
+            if (!currentFyId && data.fyId) {
+                currentFyId = data.fyId;
+                defaultActiveFyId = data.fyId;
+                document.getElementById("dashFySelect").value = currentFyId;
+                updateActiveYearBadge();
+            }
+
+            const income = Number(data.totalIncome || 0);
+            const expense = Number(data.totalExpense || 0);
+            const savings = Number(data.netSavings || 0);
+            const monthlyBudget = Number(data.monthlyBudget || 0);
+
+            document.getElementById("dashTotalIncome").textContent = window.formatCurrency(income);
+            document.getElementById("dashTotalExpense").textContent = window.formatCurrency(expense);
+
+            const savingsEl = document.getElementById("dashNetSavings");
+            savingsEl.textContent = (savings < 0 ? "-" : "") + window.formatCurrency(Math.abs(savings));
+            savingsEl.style.color = savings >= 0 ? "var(--soft-success)" : "var(--soft-danger)";
+
+            // Budget stats
+            const budgetRemaining = monthlyBudget > 0 ? (monthlyBudget - expense) : 0;
+            const pct = monthlyBudget > 0 ? Math.min(100, Math.round((expense / monthlyBudget) * 100)) : 0;
+
+            document.getElementById("dashMonthlyBudget").textContent = monthlyBudget > 0 ? window.formatCurrency(monthlyBudget) : "Not set";
+            document.getElementById("dashBudgetRemaining").textContent = monthlyBudget > 0 ? window.formatCurrency(budgetRemaining) : "—";
+            document.getElementById("dashBudgetPercentText").textContent = monthlyBudget > 0 ? pct + "% used" : "No limit";
+
+            const pBar = document.getElementById("dashBudgetProgressBar");
+            pBar.style.width = pct + "%";
+            pBar.className = "progress-bar rounded-pill " + (pct > 95 ? "bg-danger" : pct > 75 ? "bg-warning" : "bg-primary");
+
+            document.getElementById("dashFinancialYear").textContent = data.financialYear || "Standard";
+            return data;
+        }
+    } catch (e) {
+        console.error("Failed to load dashboard stats:", e);
+    }
+    return null;
+}
+
+async function loadRecentTransactions() {
+    const tbody = document.getElementById("recentTransactionsTable");
+    try {
+        const url = currentFyId > 0 ? `GetExpenseTransactionServlet?fyId=${currentFyId}` : "GetExpenseTransactionServlet";
+        const response = await fetch(url, {
+            headers: { "Accept": "application/json" }
+        });
+        const data = await response.json();
+
+        if (data.status === "success" && Array.isArray(data.transactions)) {
+            lastDashboardTransactions = data.transactions;
+            if (data.transactions.length > 0) {
+                tbody.innerHTML = "";
+                const sym = window.getUserCurrencySymbol();
+
+                data.transactions.slice(0, 6).forEach(tx => {
+                    const tr = document.createElement("tr");
+                    const isCredit = tx.transactionType === "Credit";
+                    const amtColor = isCredit ? "var(--soft-success)" : "var(--soft-danger)";
+                    const amtPrefix = isCredit ? "+ " : "- ";
+                    const typeBadge = isCredit
+                        ? `<span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-down me-1"></i>Income</span>`
+                        : `<span class="badge badge-soft-danger rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-up me-1"></i>Expense</span>`;
+
+                    tr.innerHTML = `
+                        <td class="text-nowrap text-muted small">${escapeHtml(tx.transDate || "-")}</td>
+                        <td>${typeBadge}</td>
+                        <td><span class="badge badge-soft-primary rounded-pill px-3 py-1">${escapeHtml(tx.categoryName || "General")}</span></td>
+                        <td class="text-truncate" style="max-width: 200px;">${escapeHtml(tx.remark || "-")}</td>
+                        <td class="text-end fw-bold" style="color: ${amtColor};">${amtPrefix}${window.formatCurrency(tx.amount)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } else {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted"><i class="fa-solid fa-receipt d-block mb-2 text-muted" style="font-size: 2rem; opacity: 0.35;"></i>No transactions recorded for this financial year yet. Click <strong>Add Transaction</strong> to get started!</td></tr>`;
+            }
+            return data.transactions;
+        } else {
+            lastDashboardTransactions = [];
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted"><i class="fa-solid fa-receipt d-block mb-2 text-muted" style="font-size: 2rem; opacity: 0.35;"></i>No transactions recorded for this financial year yet. Click <strong>Add Transaction</strong> to get started!</td></tr>`;
+        }
+    } catch (e) {
+        console.error("Failed to load recent transactions:", e);
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">Unable to load transactions.</td></tr>`;
+    }
+    return [];
+}
+
+function updateSmartInsightsAndWarnings(stats, txList) {
+    const sym = window.getUserCurrencySymbol();
+    const income = Number(stats ? stats.totalIncome || 0 : 0);
+    const expense = Number(stats ? stats.totalExpense || 0 : 0);
+    const savings = Number(stats ? stats.netSavings || 0 : 0);
+    const monthlyBudget = Number(stats ? stats.monthlyBudget || 0 : 0);
+
+    // 1. Budget Warnings Check (Dashboard Banner)
+    const banner = document.getElementById("dashBudgetWarningBanner");
+    const warningIconBox = document.getElementById("dashBudgetWarningIconBox");
+    const warningIcon = document.getElementById("dashBudgetWarningIcon");
+    const warningTitle = document.getElementById("dashBudgetWarningTitle");
+    const warningDesc = document.getElementById("dashBudgetWarningDesc");
+    const warningStats = document.getElementById("dashBudgetWarningStats");
+    const warningPct = document.getElementById("dashBudgetWarningPct");
+
+    if (banner) {
+        if (monthlyBudget > 0) {
+            const pct = Math.round((expense / monthlyBudget) * 100);
+            const remaining = monthlyBudget - expense;
+
+            if (pct >= 100) {
+                banner.classList.remove("d-none");
+                banner.style.backgroundColor = "var(--soft-danger-bg)";
+                banner.style.border = "1px solid var(--soft-danger-border)";
+                banner.style.color = "var(--soft-danger-text)";
+                if (warningIconBox) {
+                    warningIconBox.style.backgroundColor = "var(--soft-danger)";
+                    warningIconBox.style.color = "#ffffff";
+                }
+                if (warningIcon) warningIcon.className = "fa-solid fa-triangle-exclamation";
+                if (warningTitle) warningTitle.textContent = "Budget Exceeded!";
+                if (warningDesc) warningDesc.textContent = `You have breached your monthly budget limit by ${window.formatCurrency(Math.abs(remaining))}. Consider pausing optional expenses.`;
+                if (warningStats) warningStats.textContent = `${window.formatCurrency(expense)} / ${window.formatCurrency(monthlyBudget)}`;
+                if (warningPct) {
+                    warningPct.textContent = `${pct}% used`;
+                    warningPct.className = "small fw-bold text-danger";
+                }
+            } else if (pct >= 80) {
+                banner.classList.remove("d-none");
+                banner.style.backgroundColor = "var(--soft-warning-bg)";
+                banner.style.border = "1px solid var(--soft-warning-border)";
+                banner.style.color = "var(--soft-warning-text)";
+                if (warningIconBox) {
+                    warningIconBox.style.backgroundColor = "var(--soft-warning)";
+                    warningIconBox.style.color = "#ffffff";
+                }
+                if (warningIcon) warningIcon.className = "fa-solid fa-triangle-exclamation";
+                if (warningTitle) warningTitle.textContent = "Budget Warning: Approaching Limit (80%+)";
+                if (warningDesc) warningDesc.textContent = `You have utilized ${pct}% of your budget limit. Only ${window.formatCurrency(remaining)} remaining.`;
+                if (warningStats) warningStats.textContent = `${window.formatCurrency(expense)} / ${window.formatCurrency(monthlyBudget)}`;
+                if (warningPct) {
+                    warningPct.textContent = `${pct}% used`;
+                    warningPct.className = "small fw-bold text-warning";
+                }
+            } else {
+                banner.classList.add("d-none");
+            }
+        } else {
+            banner.classList.add("d-none");
+        }
+    }
+
+    // 2. Smart Insights Computation
+    const debitTxs = Array.isArray(txList) ? txList.filter(t => t.transactionType === "Debit") : [];
+    const creditTxs = Array.isArray(txList) ? txList.filter(t => t.transactionType === "Credit") : [];
+
+    // Insight 1: Highest spending category
+    const catMap = {};
+    debitTxs.forEach(t => {
+        const cName = t.categoryName || "General";
+        catMap[cName] = (catMap[cName] || 0) + Number(t.amount || 0);
+    });
+
+    let topCat = null;
+    let topCatAmt = 0;
+    for (const [cName, amt] of Object.entries(catMap)) {
+        if (amt > topCatAmt) {
+            topCat = cName;
+            topCatAmt = amt;
+        }
+    }
+
+    const topCatEl = document.getElementById("insightTopCategory");
+    const topCatAmtEl = document.getElementById("insightTopCategoryAmt");
+    const topCatPctEl = document.getElementById("insightTopCategoryPct");
+
+    if (topCatEl && topCatAmtEl && topCatPctEl) {
+        if (topCat && expense > 0) {
+            const catShare = Math.round((topCatAmt / expense) * 100);
+            topCatEl.textContent = topCat;
+            topCatAmtEl.textContent = window.formatCurrency(topCatAmt);
+            topCatPctEl.textContent = `${catShare}% of spent`;
+        } else {
+            topCatEl.textContent = "No expenses";
+            topCatAmtEl.textContent = window.formatCurrency(0);
+            topCatPctEl.textContent = "0%";
+        }
+    }
+
+    // Insight 2: Monthly Expense Change
+    const monthDebitMap = {};
+    debitTxs.forEach(t => {
+        if (t.transDate && t.transDate.length >= 7) {
+            const mKey = t.transDate.substring(0, 7); // "YYYY-MM"
+            monthDebitMap[mKey] = (monthDebitMap[mKey] || 0) + Number(t.amount || 0);
+        }
+    });
+
+    const sortedMonthKeys = Object.keys(monthDebitMap).sort();
+    const momChangeEl = document.getElementById("insightMomChange");
+    const momDescEl = document.getElementById("insightMomDesc");
+    const momIcon = document.getElementById("insightMomIcon");
+
+    if (momChangeEl && momDescEl) {
+        if (sortedMonthKeys.length >= 2) {
+            const curMonthKey = sortedMonthKeys[sortedMonthKeys.length - 1];
+            const prevMonthKey = sortedMonthKeys[sortedMonthKeys.length - 2];
+            const curAmt = monthDebitMap[curMonthKey] || 0;
+            const prevAmt = monthDebitMap[prevMonthKey] || 0;
+
+            if (prevAmt > 0) {
+                const diffPct = Math.round(((curAmt - prevAmt) / prevAmt) * 100);
+                if (diffPct < 0) {
+                    momChangeEl.textContent = `${Math.abs(diffPct)}% Decreased`;
+                    momChangeEl.style.color = "var(--soft-success)";
+                    momDescEl.textContent = `Spent less than previous month`;
+                    if (momIcon) momIcon.className = "fa-solid fa-arrow-trend-down text-success";
+                } else if (diffPct > 0) {
+                    momChangeEl.textContent = `+${diffPct}% Increased`;
+                    momChangeEl.style.color = "var(--soft-danger)";
+                    momDescEl.textContent = `Spent more than previous month`;
+                    if (momIcon) momIcon.className = "fa-solid fa-arrow-trend-up text-danger";
+                } else {
+                    momChangeEl.textContent = "Identical Spending";
+                    momChangeEl.style.color = "var(--text-main)";
+                    momDescEl.textContent = `Matched previous month outflow`;
+                    if (momIcon) momIcon.className = "fa-solid fa-equals text-muted";
+                }
+            } else {
+                momChangeEl.textContent = "Stable baseline";
+                momChangeEl.style.color = "var(--text-main)";
+                momDescEl.textContent = "Initial tracking period";
+            }
+        } else {
+            momChangeEl.textContent = sortedMonthKeys.length === 1 ? "First month active" : "No trend data";
+            momChangeEl.style.color = "var(--text-main)";
+            momDescEl.textContent = "Log 2+ months for comparisons";
+        }
+    }
+
+    // Insight 3: Current Savings & Retention
+    const savValEl = document.getElementById("insightSavingsVal");
+    const savDescEl = document.getElementById("insightSavingsDesc");
+    if (savValEl && savDescEl) {
+        savValEl.textContent = (savings < 0 ? "-" : "") + window.formatCurrency(Math.abs(savings));
+        savValEl.style.color = savings >= 0 ? "var(--soft-success)" : "var(--soft-danger)";
+        const retentionRate = income > 0 ? Math.max(0, Math.round((savings / income) * 100)) : 0;
+        savDescEl.textContent = income > 0 ? `${retentionRate}% net income retained` : "Awaiting recorded income";
+    }
+
+    // Insight 4: Budget Usage Percentage
+    const bUsageEl = document.getElementById("insightBudgetUsage");
+    const bBufferEl = document.getElementById("insightBudgetBuffer");
+    if (bUsageEl && bBufferEl) {
+        if (monthlyBudget > 0) {
+            const bPct = Math.round((expense / monthlyBudget) * 100);
+            bUsageEl.textContent = `${bPct}% Utilized`;
+            bUsageEl.style.color = bPct >= 100 ? "var(--soft-danger)" : (bPct >= 80 ? "var(--soft-warning)" : "var(--soft-success)");
+            const rem = monthlyBudget - expense;
+            bBufferEl.textContent = rem >= 0 ? `${window.formatCurrency(rem)} buffer remaining` : `${window.formatCurrency(Math.abs(rem))} over budget`;
+        } else {
+            bUsageEl.textContent = "No Budget Set";
+            bUsageEl.style.color = "var(--text-main)";
+            bBufferEl.textContent = "Set cap in Budgets page";
+        }
+    }
+
+    // Insight 5: Estimated Monthly Savings
+    const estSavEl = document.getElementById("insightEstSavings");
+    const estSavDescEl = document.getElementById("insightEstSavingsDesc");
+
+    if (estSavEl && estSavDescEl) {
+        const now = new Date();
+        const day = now.getDate();
+        const totalDays = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const curMonthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+        const curMonthDebits = debitTxs.filter(t => t.transDate && t.transDate.startsWith(curMonthPrefix));
+        const curMonthCredits = creditTxs.filter(t => t.transDate && t.transDate.startsWith(curMonthPrefix));
+
+        const curMonthSpent = curMonthDebits.reduce((acc, t) => acc + Number(t.amount || 0), 0);
+        const curMonthIncome = curMonthCredits.reduce((acc, t) => acc + Number(t.amount || 0), 0);
+
+        let projectedSavings = 0;
+        if (curMonthIncome > 0 && day > 0) {
+            const dailyBurnRate = curMonthSpent / day;
+            const projectedExpense = dailyBurnRate * totalDays;
+            projectedSavings = curMonthIncome - projectedExpense;
+            estSavEl.textContent = (projectedSavings < 0 ? "-" : "") + window.formatCurrency(Math.abs(Math.round(projectedSavings)));
+            estSavEl.style.color = projectedSavings >= 0 ? "var(--soft-success)" : "var(--soft-danger)";
+            estSavDescEl.textContent = `Paced on day ${day}/${totalDays} burn rate`;
+        } else if (income > 0) {
+            const numMonths = Math.max(1, sortedMonthKeys.length);
+            projectedSavings = savings / numMonths;
+            estSavEl.textContent = (projectedSavings < 0 ? "-" : "") + window.formatCurrency(Math.abs(Math.round(projectedSavings)));
+            estSavEl.style.color = projectedSavings >= 0 ? "var(--soft-success)" : "var(--soft-danger)";
+            estSavDescEl.textContent = "Average monthly retention pace";
+        } else {
+            estSavEl.textContent = window.formatCurrency(0);
+            estSavDescEl.textContent = "Add income to generate forecast";
+        }
+    }
+}
+
+async function loadCategoryBreakdown() {
+    const container = document.getElementById("dashCategoryList");
+    try {
+        const txUrl = currentFyId > 0 ? `GetExpenseTransactionServlet?fyId=${currentFyId}` : "GetExpenseTransactionServlet";
+        const [catRes, txRes] = await Promise.all([
+            fetch("GetCategoryServlet", { headers: { "Accept": "application/json" } }),
+            fetch(txUrl, { headers: { "Accept": "application/json" } })
+        ]);
+
+        const catData = await catRes.json();
+        const txData = await txRes.json();
+        const sym = window.getUserCurrencySymbol();
+
+        const catSpent = {};
+        let maxSpent = 1;
+        if (txData.status === "success" && Array.isArray(txData.transactions)) {
+            txData.transactions.forEach(t => {
+                // Category spending reflects Debit (Expense) transactions
+                if (t.transactionType === "Debit") {
+                    const name = t.categoryName || "Other";
+                    catSpent[name] = (catSpent[name] || 0) + Number(t.amount || 0);
+                    if (catSpent[name] > maxSpent) maxSpent = catSpent[name];
+                }
+            });
+        }
+
+        if (catData.status === "success" && Array.isArray(catData.categories) && catData.categories.length > 0) {
+            container.innerHTML = "";
+            // Filter to expense categories or categories that have spending
+            const expenseCategories = catData.categories.filter(c => (c.categoryType || "Expense") === "Expense" || catSpent[c.categoryName || c.name]);
+            const displayCategories = expenseCategories.length > 0 ? expenseCategories : catData.categories;
+
+            displayCategories.slice(0, 5).forEach(c => {
+                const catName = c.categoryName || c.name || "";
+                const spent = catSpent[catName] || 0;
+                const pct = Math.min(100, Math.round((spent / maxSpent) * 100));
+
+                const div = document.createElement("div");
+                div.className = "d-flex flex-column gap-1 p-2 rounded-3";
+                div.style.backgroundColor = "var(--app-bg)";
+                div.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-tag text-primary"></i>
+                            <span class="fw-semibold small">${escapeHtml(catName)}</span>
+                        </div>
+                        <span class="fw-bold small" style="color: var(--soft-danger);">${window.formatCurrency(spent)}</span>
+                    </div>
+                    <div class="progress rounded-pill" style="height: 4px; background-color: var(--sidebar-border);">
+                        <div class="progress-bar bg-primary rounded-pill" style="width: ${pct}%;"></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        } else {
+            container.innerHTML = `<div class="text-center py-3 text-muted small">No expense categories found.</div>`;
+        }
+    } catch (e) {
+        container.innerHTML = `<div class="text-center py-3 text-muted small">Failed to load categories.</div>`;
+    }
+}
+
+function escapeHtml(str) {
+    if (!str) return "";
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+}
+</script>
+
+</body>
+</html>
