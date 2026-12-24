@@ -47,3 +47,9 @@ src/main/webapp/expTracker1.sql
 
 # Temporary database connection test
 src/main/java/com/expensetracker/TestConnection.java
+
+
+# Local backup files
+/Backup Exp/
+/ExpenseTrackerJava.rar
+/src/main/webapp/search_backup.html
