@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Google Fonts Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/bootstrap-layout.css">
+    <link rel="stylesheet" href="css/bootstrap-layout.css?v=summer">
     <style>
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -18,18 +18,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.06) 0%, rgba(15, 23, 42, 0.03) 100%);
+            background: linear-gradient(135deg, rgba(11, 122, 153, 0.06) 0%, rgba(11, 52, 70, 0.03) 100%);
             padding: 1.5rem;
             position: relative;
         }
         [data-bs-theme="dark"] body {
-            background: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+            background: linear-gradient(135deg, #041320 0%, #0b3446 100%);
         }
         .auth-card {
             width: 100%;
             max-width: 480px;
             border-radius: 1.25rem;
-            border: 1px solid var(--border-color, #e2e8f0);
+            border: 1px solid var(--border-color, #d3ecf4);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
             background: var(--card-bg, #ffffff);
             backdrop-filter: blur(16px);
@@ -42,13 +42,13 @@
             width: 52px;
             height: 52px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #0b7a99 0%, #00897b 100%);
             color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 8px 20px rgba(11, 122, 153, 0.3);
         }
         .nav-pills-auth {
             background-color: var(--bs-tertiary-bg);
@@ -64,9 +64,9 @@
             transition: all 0.2s ease;
         }
         .nav-pills-auth .nav-link.active {
-            background: var(--primary, #2563eb);
+            background: linear-gradient(135deg, #0b7a99 0%, #00897b 100%);
             color: #ffffff;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+            box-shadow: 0 4px 10px rgba(11, 122, 153, 0.25);
         }
         .theme-toggle-btn {
             position: absolute;
@@ -79,8 +79,8 @@
             align-items: center;
             justify-content: center;
             background: var(--card-bg, #ffffff);
-            border: 1px solid var(--border-color, #e2e8f0);
-            color: var(--text-color, #0f172a);
+            border: 1px solid var(--border-color, #d3ecf4);
+            color: var(--text-color, #0b3446);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             cursor: pointer;
             transition: transform 0.2s, background-color 0.2s;
@@ -418,5 +418,10 @@
             }
         });
     </script>
+<a href="index.html" class="btn btn-sm btn-outline-primary rounded-pill px-3" style="position:fixed; top:1rem; left:1rem;"><i class="fa-solid fa-house me-1"></i>Home</a>
+<script>
+// index.html's Sign Up button lands on the Create Account tab
+if (location.hash === "#signup") document.getElementById("register-tab").click();
+</script>
 </body>
 </html>

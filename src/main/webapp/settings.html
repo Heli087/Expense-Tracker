@@ -12,35 +12,10 @@
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Shared Bootstrap Layout CSS -->
-    <link href="css/bootstrap-layout.css" rel="stylesheet">
+    <link href="css/bootstrap-layout.css?v=summer" rel="stylesheet">
     <style>
-        .currency-card {
-            transition: all 0.2s ease-in-out;
-            background-color: var(--card-bg);
-            border: 1.5px solid var(--card-border);
-            position: relative;
-        }
-        .currency-card:hover {
-            border-color: var(--app-primary) !important;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
-        }
-        .currency-card.active {
-            border-color: var(--app-primary) !important;
-            background-color: var(--app-primary-subtle) !important;
-            box-shadow: 0 0 0 2px var(--app-primary-border);
-        }
-        .currency-card .active-indicator {
-            display: none;
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            color: var(--app-primary);
-            font-size: 0.95rem;
-        }
-        .currency-card.active .active-indicator {
-            display: block;
-        }
+        #selCurrency + .dropdown .fy-picker-btn { width: 100%; height: 42px; border-radius: var(--bs-border-radius); font-size: 1rem; font-weight: 400; }
+        #selCurrency + .dropdown .dropdown-menu { max-height: 240px; overflow-y: auto; }
     </style>
 </head>
 <body>
@@ -48,7 +23,7 @@
 <div class="app-wrapper">
     <!-- ================= SIDEBAR ================= -->
     <aside class="app-sidebar">
-        <a href="dashboard.html" class="sidebar-brand">
+        <a href="index.html" class="sidebar-brand" title="Home">
             <div class="sidebar-brand-icon">
                 <i class="fa-solid fa-wallet"></i>
             </div>
@@ -66,11 +41,7 @@
             </a>
             <a class="nav-link" href="transHistory.html">
                 <i class="fa-solid fa-receipt"></i>
-                <span>Transactions</span>
-            </a>
-            <a class="nav-link" href="categories.html">
-                <i class="fa-solid fa-tags"></i>
-                <span>Categories</span>
+                <span>Expenses</span>
             </a>
             <a class="nav-link" href="budget.html">
                 <i class="fa-solid fa-bullseye"></i>
@@ -152,7 +123,7 @@
         <main class="content-container">
             <div class="mb-4">
                 <h2 class="fw-bold mb-1">Profile &amp; Settings</h2>
-                <p class="text-muted mb-0">Manage your personal account information, avatar image, and default currency preference.</p>
+                <p class="text-muted mb-0">Update your details and currency.</p>
             </div>
 
             <div class="row g-4">
@@ -162,7 +133,7 @@
                         <!-- Circular Avatar Container -->
                         <div class="position-relative d-inline-block mx-auto mb-3">
                             <div id="profileAvatarContainer" class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold shadow-sm overflow-hidden" 
-                                 style="width: 104px; height: 104px; font-size: 2.2rem; background: linear-gradient(135deg, var(--app-primary), #0ea5e9);">
+                                 style="width: 104px; height: 104px; font-size: 2.2rem; background: linear-gradient(135deg, var(--app-primary), #00897b);">
                                 <span id="profileInitialText">U</span>
                             </div>
                         </div>
@@ -181,22 +152,6 @@
                             </button>
                         </div>
 
-                        <!-- Sync Status Feedback -->
-                        <div id="profileSyncStatus" class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-body-tertiary text-muted rounded-pill small fw-medium mx-auto mb-3">
-                            <i class="fa-solid fa-check text-success"></i>
-                            <span id="profileSyncText">Profile synchronized</span>
-                        </div>
-
-                        <div class="border-top pt-3 text-start">
-                            <div class="d-flex justify-content-between py-2 border-bottom">
-                                <span class="text-muted small">Account Role</span>
-                                <span class="badge badge-soft-primary px-3 py-1 rounded-pill">Personal User</span>
-                            </div>
-                            <div class="d-flex justify-content-between py-2">
-                                <span class="text-muted small">Active Currency</span>
-                                <span class="fw-bold small text-primary" id="activeCurrencyBadge">INR (₹)</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -207,7 +162,6 @@
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <div>
                                 <h5 class="fw-bold mb-0">Personal Information</h5>
-                                <span class="text-muted small">Update your name, contact details, and currency</span>
                             </div>
                         </div>
 
@@ -237,92 +191,18 @@
                                     <input type="tel" id="txtMobile" class="form-control" placeholder="+91 98765 43210">
                                 </div>
 
-                                <!-- CURRENCY SELECTION & LIVE PREVIEW -->
-                                <div class="col-12 mt-3 pt-3 border-top">
-                                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                                        <div>
-                                            <label for="selCurrency" class="form-label fw-bold text-main mb-0 fs-6">Application Currency &amp; Display Preference <span class="text-danger">*</span></label>
-                                            <div class="text-muted small">Select your preferred currency. All amounts throughout the app are dynamically converted from base transactions using live exchange rates.</div>
-                                        </div>
-                                        <span class="badge badge-soft-primary px-3 py-2 rounded-pill fw-semibold" id="settingsCurPill">USD ($)</span>
-                                    </div>
-
-                                    <!-- Single Dropdown Menu with Exchange Rates & Preview -->
-                                    <div class="row g-3 align-items-center">
-                                        <div class="col-12 col-md-6">
-                                            <label for="selCurrency" class="form-label fw-semibold small text-muted mb-1">Currency Dropdown (Live Rates vs INR)</label>
-                                            <div class="input-group mb-2">
-                                                <span class="input-group-text bg-body-tertiary fw-bold" id="selectedCurSymBadge" style="min-width: 46px; justify-content: center; font-size: 1.1rem;">$</span>
-                                                <select id="selCurrency" class="form-select" style="font-weight: 500;" required>
-                                                    <option value="INR" data-symbol="₹">INR - Indian Rupee (₹) — [Base: ₹1.00]</option>
-                                                    <option value="USD" data-symbol="$" selected>USD - US Dollar ($)</option>
-                                                    <option value="EUR" data-symbol="€">EUR - Euro (€)</option>
-                                                    <option value="GBP" data-symbol="£">GBP - British Pound (£)</option>
-                                                    <option value="AED" data-symbol="د.إ">AED - UAE Dirham (د.إ)</option>
-                                                    <option value="CAD" data-symbol="C$">CAD - Canadian Dollar (C$)</option>
-                                                    <option value="AUD" data-symbol="A$">AUD - Australian Dollar (A$)</option>
-                                                    <option value="JPY" data-symbol="¥">JPY - Japanese Yen (¥)</option>
-                                                    <option value="SGD" data-symbol="S$">SGD - Singapore Dollar (S$)</option>
-                                                    <option value="CHF" data-symbol="CHF">CHF - Swiss Franc (CHF)</option>
-                                                    <option value="SAR" data-symbol="SAR">SAR - Saudi Riyal (SAR)</option>
-                                                    <option value="KWD" data-symbol="KD">KWD - Kuwaiti Dinar (KD)</option>
-                                                </select>
-                                            </div>
-                                            <!-- Live Rate Info Box -->
-                                            <div class="p-2 px-3 rounded-3 border bg-body-tertiary d-flex align-items-center justify-content-between small">
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <i class="fa-solid fa-arrow-right-arrow-left text-primary"></i>
-                                                    <span class="text-muted">Rate vs INR:</span>
-                                                    <span class="fw-bold text-main" id="currentRateBadge">Loading exchange rates...</span>
-                                                </div>
-                                                <span class="badge badge-soft-success rounded-pill px-2 py-0" id="rateSourceBadge" style="font-size: 0.72rem;">Live Rate</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-12 col-md-6">
-                                            <label class="form-label fw-semibold small text-muted mb-1">Live Amount Display Preview</label>
-                                            <div class="p-2 px-3 rounded-3 border bg-body-tertiary d-flex align-items-center justify-content-between flex-wrap gap-2">
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white bg-success" style="width: 24px; height: 24px; font-size: 0.72rem;">
-                                                        <i class="fa-solid fa-plus"></i>
-                                                    </div>
-                                                    <div>
-                                                        <div class="text-muted" style="font-size: 0.68rem; text-transform: uppercase;">Inflow (₹5,000)</div>
-                                                        <div class="fw-bold text-success" id="previewIncomeAmt">+ $52.88</div>
-                                                    </div>
-                                                </div>
-                                                <div class="vr d-none d-sm-block"></div>
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white bg-danger" style="width: 24px; height: 24px; font-size: 0.72rem;">
-                                                        <i class="fa-solid fa-minus"></i>
-                                                    </div>
-                                                    <div>
-                                                        <div class="text-muted" style="font-size: 0.68rem; text-transform: uppercase;">Spent (₹500)</div>
-                                                        <div class="fw-bold text-danger" id="previewExpenseAmt">- $5.29</div>
-                                                    </div>
-                                                </div>
-                                                <div class="vr d-none d-sm-block"></div>
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white bg-primary" style="width: 24px; height: 24px; font-size: 0.72rem;">
-                                                        <i class="fa-solid fa-piggy-bank"></i>
-                                                    </div>
-                                                    <div>
-                                                        <div class="text-muted" style="font-size: 0.68rem; text-transform: uppercase;">Left (₹4,500)</div>
-                                                        <div class="fw-bold text-primary" id="previewBalanceAmt">$47.59</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-text mt-2 text-muted small">
-                                        <i class="fa-solid fa-circle-check text-success me-1"></i>
-                                        Exchange rates are fetched with respect to Indian Rupee (INR). Selecting a currency automatically updates all calculations and amounts across the app.
-                                    </div>
+                                <!-- CURRENCY -->
+                                <div class="col-12 col-md-6">
+                                    <label for="selCurrency" class="form-label fw-semibold small text-muted">Currency</label>
+                                    <select id="selCurrency" class="form-select" aria-label="Currency" required>
+                                        <option value="INR" data-symbol="₹">Indian Rupee (₹)</option>
+                                    </select>
+                                    <div class="form-text" id="currentRateBadge"></div>
                                 </div>
 
                                 <!-- Action Buttons -->
                                 <div class="col-12 d-flex justify-content-end gap-2 pt-3 border-top mt-4">
-                                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="loadProfileData()">Reset Changes</button>
+                                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="loadProfileData()">Reset</button>
                                     <button type="submit" id="saveProfileBtn" class="btn btn-primary rounded-pill px-5 fw-semibold">
                                         <i class="fa-solid fa-floppy-disk me-1"></i> Save Changes
                                     </button>
@@ -340,6 +220,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <!-- Shared Layout Script -->
 <script src="JS/layout.js"></script>
+<script src="JS/year-picker.js"></script>
 
 <!-- Profile & Settings Logic -->
 <script>
@@ -393,13 +274,13 @@ async function initCurrencyDropdown(selectedCurCode) {
         if (c.code === 'INR') {
             inrCost = 1.0;
             rate = 1.0;
-            opt.textContent = `INR - Indian Rupee (₹) — [Base: ₹1.00 INR]`;
+            opt.textContent = `Indian Rupee (₹)`;
         } else {
             if (liveRatesMap && liveRatesMap[c.code] && liveRatesMap[c.code] > 0) {
                 rate = liveRatesMap[c.code];
                 inrCost = 1 / rate;
             }
-            opt.textContent = `${c.code} - ${c.name} (${c.symbol}) — [1 ${c.code} = ₹${inrCost.toFixed(2)} INR]`;
+            opt.textContent = c.symbol === c.code ? `${c.name} (${c.code})` : `${c.name} (${c.symbol})`;
         }
 
         opt.setAttribute("data-rate", rate);
@@ -422,7 +303,6 @@ function updateCurrencyDisplay() {
     const opt = select.options[select.selectedIndex];
     const curCode = opt.value;
     const curSym = opt.getAttribute("data-symbol") || "$";
-    const rate = Number(opt.getAttribute("data-rate") || (curCode === 'INR' ? 1 : 0.01058));
     const inrCost = Number(opt.getAttribute("data-inrcost") || (curCode === 'INR' ? 1 : 94.55));
 
     currentSelectedCurrency = curCode;
@@ -438,30 +318,7 @@ function updateCurrencyDisplay() {
     if (activeBadge) activeBadge.textContent = `${curCode} (${curSym})`;
 
     const rateBadge = document.getElementById("currentRateBadge");
-    if (rateBadge) {
-        if (curCode === 'INR') {
-            rateBadge.textContent = "1 INR = ₹1.00 INR (Base Currency)";
-        } else {
-            rateBadge.textContent = `1 ${curCode} = ₹${inrCost.toFixed(2)} INR (e.g. ₹500 spent = ${curSym}${(500 * rate).toFixed(2)})`;
-        }
-    }
-
-    // Live display preview (e.g. ₹500 spent = converted amount in selected currency)
-    const sampleInflowINR = 5000;
-    const sampleSpentINR = 500;
-    const sampleLeftINR = 4500;
-
-    const convertedInflow = sampleInflowINR * rate;
-    const convertedSpent = sampleSpentINR * rate;
-    const convertedLeft = sampleLeftINR * rate;
-
-    const previewIncome = document.getElementById("previewIncomeAmt");
-    const previewExpense = document.getElementById("previewExpenseAmt");
-    const previewBalance = document.getElementById("previewBalanceAmt");
-
-    if (previewIncome) previewIncome.textContent = `+ ${curSym}${convertedInflow.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-    if (previewExpense) previewExpense.textContent = `- ${curSym}${convertedSpent.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-    if (previewBalance) previewBalance.textContent = `${curSym}${convertedLeft.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+    if (rateBadge) rateBadge.textContent = curCode === 'INR' ? "" : `1 ${curCode} = ₹${inrCost.toFixed(2)}`;
 }
 
 async function selectCurrency(curCode, curSym) {
@@ -559,7 +416,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 document.getElementById("profileName").textContent = fullName;
                 document.getElementById("profileEmail").textContent = email;
-                document.getElementById("activeCurrencyBadge").textContent = `${currencyCode} (${currencySymbol})`;
                 document.getElementById("sidebarUserName").textContent = fullName;
                 document.getElementById("navbarUserName").textContent = fullName;
             } else {

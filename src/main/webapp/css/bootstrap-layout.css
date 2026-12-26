@@ -1,33 +1,33 @@
 /* ==========================================================================
    Expense Tracker - Modern Financial Application Design System
-   Restrained Palette, Full Dark Mode Contrast, Accessible Typography
+   Summer Palette, Full Dark Mode Contrast, Accessible Typography
    ========================================================================== */
 
 :root,
 [data-bs-theme="light"] {
-    /* Brand Colors: Modern Royal Indigo */
-    --app-primary: #2563eb;
-    --app-primary-hover: #1d4ed8;
-    --app-primary-rgb: 37, 99, 235;
-    --app-primary-subtle: #eff6ff;
-    --app-primary-border: #bfdbfe;
+    /* Brand Colors: Summer ocean */
+    --app-primary: #0b7a99;
+    --app-primary-hover: #095f78;
+    --app-primary-rgb: 11, 122, 153;
+    --app-primary-subtle: #e2f6fb;
+    --app-primary-border: #aee3ee;
 
     /* Secondary Accent */
-    --app-accent: #0ea5e9;
-    --app-accent-subtle: #f0f9ff;
+    --app-accent: #00897b;
+    --app-accent-subtle: #eef8ff;
 
     /* Semantic Financial Indicators */
-    --soft-success: #16a34a;
-    --soft-success-hover: #15803d;
-    --soft-success-bg: #f0fdf4;
-    --soft-success-border: #bbf7d0;
-    --soft-success-text: #166534;
+    --soft-success: #0a8a5f;
+    --soft-success-hover: #08704d;
+    --soft-success-bg: #e8faf2;
+    --soft-success-border: #b7ecd4;
+    --soft-success-text: #065f46;
 
-    --soft-danger: #dc2626;
-    --soft-danger-hover: #b91c1c;
-    --soft-danger-bg: #fef2f2;
-    --soft-danger-border: #fecaca;
-    --soft-danger-text: #991b1b;
+    --soft-danger: #d63d5c;
+    --soft-danger-hover: #b52f4b;
+    --soft-danger-bg: #fff0f2;
+    --soft-danger-border: #ffc9d1;
+    --soft-danger-text: #8f2340;
 
     --soft-warning: #d97706;
     --soft-warning-hover: #b45309;
@@ -35,35 +35,35 @@
     --soft-warning-border: #fde68a;
     --soft-warning-text: #92400e;
 
-    --soft-info: #0284c7;
-    --soft-info-hover: #0369a1;
-    --soft-info-bg: #f0f9ff;
-    --soft-info-border: #bae6fd;
-    --soft-info-text: #075985;
+    --soft-info: #0369a1;
+    --soft-info-hover: #075985;
+    --soft-info-bg: #eef8ff;
+    --soft-info-border: #bfe3fb;
+    --soft-info-text: #0c4a6e;
 
     /* Surfaces & Neutrals */
-    --app-bg: #f8fafc;
+    --app-bg: #effaff;
     --sidebar-bg: #ffffff;
-    --sidebar-border: #e2e8f0;
+    --sidebar-border: #d3ecf4;
     --navbar-bg: rgba(255, 255, 255, 0.92);
-    --navbar-border: #e2e8f0;
+    --navbar-border: #d3ecf4;
     --card-bg: #ffffff;
-    --card-border: #e2e8f0;
-    --card-hover-border: #cbd5e1;
-    --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+    --card-border: #d3ecf4;
+    --card-hover-border: #c5e4ef;
+    --card-shadow: 0 1px 3px rgba(11, 52, 70, 0.04), 0 4px 14px rgba(11, 52, 70, 0.03);
 
     /* Typography */
-    --text-main: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
-    --text-light: #94a3b8;
+    --text-main: #0b3446;
+    --text-secondary: #1e4f66;
+    --text-muted: #4f7385;
+    --text-light: #93bed0;
 
     /* Input & Interactive */
     --input-bg: #ffffff;
-    --input-border: #cbd5e1;
-    --input-focus-border: #2563eb;
-    --input-text: #0f172a;
-    --input-placeholder: #94a3b8;
+    --input-border: #c5e4ef;
+    --input-focus-border: #0b7a99;
+    --input-text: #0b3446;
+    --input-placeholder: #93bed0;
 
     --sidebar-width: 260px;
     --border-radius-card: 1rem;
@@ -71,28 +71,28 @@
 }
 
 [data-bs-theme="dark"] {
-    /* Brand Colors: Vibrant Blue in Dark Mode */
-    --app-primary: #3b82f6;
-    --app-primary-hover: #60a5fa;
-    --app-primary-rgb: 59, 130, 246;
-    --app-primary-subtle: rgba(59, 130, 246, 0.16);
-    --app-primary-border: rgba(59, 130, 246, 0.35);
+    /* Brand Colors: Summer cool tones in dark mode */
+    --app-primary: #3fcfe0;
+    --app-primary-hover: #7fe3ee;
+    --app-primary-rgb: 63, 207, 224;
+    --app-primary-subtle: rgba(63, 207, 224, 0.16);
+    --app-primary-border: rgba(63, 207, 224, 0.35);
 
-    --app-accent: #38bdf8;
-    --app-accent-subtle: rgba(56, 189, 248, 0.15);
+    --app-accent: #6fd3ff;
+    --app-accent-subtle: rgba(111, 211, 255, 0.15);
 
     /* Semantic Financial Indicators */
-    --soft-success: #22c55e;
-    --soft-success-hover: #4ade80;
-    --soft-success-bg: rgba(34, 197, 94, 0.16);
-    --soft-success-border: rgba(34, 197, 94, 0.3);
-    --soft-success-text: #4ade80;
+    --soft-success: #5ee0a8;
+    --soft-success-hover: #8ff0c4;
+    --soft-success-bg: rgba(94, 224, 168, 0.16);
+    --soft-success-border: rgba(94, 224, 168, 0.3);
+    --soft-success-text: #8ff0c4;
 
-    --soft-danger: #ef4444;
-    --soft-danger-hover: #f87171;
-    --soft-danger-bg: rgba(239, 68, 68, 0.16);
-    --soft-danger-border: rgba(239, 68, 68, 0.3);
-    --soft-danger-text: #f87171;
+    --soft-danger: #ff6b81;
+    --soft-danger-hover: #ff94a2;
+    --soft-danger-bg: rgba(255, 107, 129, 0.16);
+    --soft-danger-border: rgba(255, 107, 129, 0.3);
+    --soft-danger-text: #ff94a2;
 
     --soft-warning: #f59e0b;
     --soft-warning-hover: #fbbf24;
@@ -100,35 +100,35 @@
     --soft-warning-border: rgba(245, 158, 11, 0.3);
     --soft-warning-text: #fcd34d;
 
-    --soft-info: #38bdf8;
-    --soft-info-hover: #7dd3fc;
-    --soft-info-bg: rgba(56, 189, 248, 0.16);
-    --soft-info-border: rgba(56, 189, 248, 0.3);
-    --soft-info-text: #7dd3fc;
+    --soft-info: #6fd3ff;
+    --soft-info-hover: #a5e2ff;
+    --soft-info-bg: rgba(111, 211, 255, 0.16);
+    --soft-info-border: rgba(111, 211, 255, 0.3);
+    --soft-info-text: #a5e2ff;
 
     /* Surfaces & Neutrals */
-    --app-bg: #0b0f19;
-    --sidebar-bg: #111827;
-    --sidebar-border: #1f2937;
-    --navbar-bg: rgba(17, 24, 39, 0.92);
-    --navbar-border: #1f2937;
-    --card-bg: #161e2e;
-    --card-border: #243044;
-    --card-hover-border: #3b4d66;
+    --app-bg: #061a2b;
+    --sidebar-bg: #0a2237;
+    --sidebar-border: #163a55;
+    --navbar-bg: rgba(10, 34, 55, 0.92);
+    --navbar-border: #163a55;
+    --card-bg: #0e2b43;
+    --card-border: #1c4463;
+    --card-hover-border: #2f6d92;
     --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 
     /* Typography with High Contrast */
-    --text-main: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --text-light: #64748b;
+    --text-main: #effaff;
+    --text-secondary: #c5e4ef;
+    --text-muted: #93bed0;
+    --text-light: #4f7385;
 
     /* Input & Interactive */
-    --input-bg: #161e2e;
-    --input-border: #2d3c52;
-    --input-focus-border: #3b82f6;
-    --input-text: #f8fafc;
-    --input-placeholder: #64748b;
+    --input-bg: #0e2b43;
+    --input-border: #255577;
+    --input-focus-border: #3fcfe0;
+    --input-text: #effaff;
+    --input-placeholder: #4f7385;
 }
 
 body {
@@ -231,7 +231,9 @@ p {
 }
 
 .sidebar-brand {
-    padding: 1.25rem 1.35rem;
+    height: 68px;
+    flex-shrink: 0;
+    padding: 0 1.35rem;
     display: flex;
     align-items: center;
     gap: 0.85rem;
@@ -244,13 +246,13 @@ p {
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--app-primary), #1d4ed8);
+    background: linear-gradient(135deg, var(--app-primary), #095f78);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 4px 12px rgba(11, 122, 153, 0.25);
 }
 
 .sidebar-brand-title {
@@ -321,7 +323,7 @@ p {
     color: #ffffff !important;
     background-color: var(--app-primary);
     font-weight: 600;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 4px 12px rgba(11, 122, 153, 0.25);
 }
 
 .sidebar-nav .nav-link.active i {
@@ -348,14 +350,14 @@ p {
 }
 
 .sidebar-user-pill:hover {
-    background-color: rgba(37, 99, 235, 0.15);
+    background-color: rgba(11, 122, 153, 0.15);
 }
 
 .sidebar-user-avatar {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--app-primary), #0ea5e9);
+    background: linear-gradient(135deg, var(--app-primary), #00897b);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -532,7 +534,7 @@ p {
     background-color: var(--app-primary);
     border-color: var(--app-primary);
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 2px 6px rgba(11, 122, 153, 0.25);
     font-weight: 500;
 }
 .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
@@ -764,11 +766,11 @@ p {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(140, 160, 180, 0.25);
+    background: rgba(110, 180, 205, 0.25);
     border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(140, 160, 180, 0.45);
+    background: rgba(110, 180, 205, 0.45);
 }
 
 /* ==========================================================================
@@ -845,3 +847,52 @@ p {
     from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+/* ==========================================================================
+   Summer palette: ocean blue and teal, mint for money in, coral for money out
+   ========================================================================== */
+:root, [data-bs-theme="light"], [data-bs-theme="dark"] {
+    --bs-primary: var(--app-primary);
+    --bs-primary-rgb: var(--app-primary-rgb);
+    --bs-link-color: var(--app-primary);
+    --bs-link-color-rgb: var(--app-primary-rgb);
+    --bs-link-hover-color: var(--app-primary-hover);
+}
+:root, [data-bs-theme="light"] {
+    --brand-gradient: linear-gradient(135deg, #0077b6 0%, #00897b 100%);
+    --on-brand: #ffffff;
+    --bs-success-rgb: 10, 138, 95; --bs-danger-rgb: 214, 61, 92; --bs-info-rgb: 3, 105, 161;
+    --bs-tertiary-bg: #e6f6fb; --bs-tertiary-bg-rgb: 230, 246, 251;
+}
+[data-bs-theme="dark"] {
+    --brand-gradient: linear-gradient(135deg, #6ff0e0 0%, #52b6ff 100%);
+    --on-brand: #042433;
+    --bs-success-rgb: 94, 224, 168; --bs-danger-rgb: 255, 148, 162; --bs-info-rgb: 111, 211, 255;
+    --bs-tertiary-bg: #12334d; --bs-tertiary-bg-rgb: 18, 51, 77;
+}
+
+.btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.sidebar-nav .nav-link.active, .sidebar-brand-icon, .sidebar-user-avatar, .progress-bar.bg-primary {
+    background-image: var(--brand-gradient) !important;
+    border-color: transparent !important;
+}
+.btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.sidebar-nav .nav-link.active, .sidebar-nav .nav-link.active i, .sidebar-brand-icon, .sidebar-user-avatar,
+.auth-card .nav-link.active {
+    color: var(--on-brand) !important;
+}
+.btn-primary { box-shadow: 0 4px 14px rgba(11, 52, 70, 0.22); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-outline-primary {
+    --bs-btn-color: var(--app-primary);
+    --bs-btn-border-color: var(--app-primary);
+    --bs-btn-hover-color: var(--on-brand);
+    --bs-btn-hover-bg: var(--app-primary);
+    --bs-btn-hover-border-color: var(--app-primary);
+    --bs-btn-active-color: var(--on-brand);
+    --bs-btn-active-bg: var(--app-primary);
+    --bs-btn-active-border-color: var(--app-primary);
+}
+.dropdown-menu { --bs-dropdown-link-active-bg: var(--app-primary); --bs-dropdown-link-active-color: var(--on-brand); }
+.form-check-input:checked { background-color: var(--app-primary); border-color: var(--app-primary); }
+.form-control:focus, .form-select:focus { border-color: var(--app-primary); box-shadow: 0 0 0 0.2rem rgba(var(--app-primary-rgb), 0.25); }

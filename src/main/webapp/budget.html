@@ -12,7 +12,7 @@
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Shared Bootstrap Layout CSS -->
-    <link href="css/bootstrap-layout.css" rel="stylesheet">
+    <link href="css/bootstrap-layout.css?v=summer" rel="stylesheet">
     <style>
         #setCategoryBudgetModal .btn,
         #monthlyBudgetModal .btn {
@@ -29,7 +29,7 @@
 <div class="app-wrapper">
     <!-- ================= SIDEBAR ================= -->
     <aside class="app-sidebar">
-        <a href="dashboard.html" class="sidebar-brand">
+        <a href="index.html" class="sidebar-brand" title="Home">
             <div class="sidebar-brand-icon">
                 <i class="fa-solid fa-wallet"></i>
             </div>
@@ -47,11 +47,7 @@
             </a>
             <a class="nav-link" href="transHistory.html">
                 <i class="fa-solid fa-receipt"></i>
-                <span>Transactions</span>
-            </a>
-            <a class="nav-link" href="categories.html">
-                <i class="fa-solid fa-tags"></i>
-                <span>Categories</span>
+                <span>Expenses</span>
             </a>
             <a class="nav-link active" href="budget.html">
                 <i class="fa-solid fa-bullseye"></i>
@@ -115,11 +111,6 @@
                     <i class="fa-solid fa-moon text-secondary" id="themeIcon"></i>
                 </button>
 
-                <button type="button" class="btn btn-primary rounded-pill px-3 py-1 btn-sm d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#setMonthlyBudgetModal" onclick="openMonthlyBudgetModal()">
-                    <i class="fa-solid fa-sliders"></i>
-                    <span>Set Monthly Budget</span>
-                </button>
-
                 <div class="dropdown">
                     <button class="nav-icon-btn p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <div class="sidebar-user-avatar user-avatar-initial" style="width: 34px; height: 34px; font-size: 0.82rem;">U</div>
@@ -138,18 +129,18 @@
         <main class="content-container">
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                 <div>
-                    <h2 class="fw-bold mb-1">Monthly Budgets &amp; Category Caps</h2>
-                    <p class="text-muted mb-0">Track live spending against your database-backed monthly and category targets.</p>
+                    <h2 class="fw-bold mb-1">Budgets</h2>
+                    <p class="text-muted mb-0">Set a limit and track your spending.</p>
                 </div>
 
                 <!-- Financial Year & Month Filter Controls -->
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <select id="budgetFySelect" class="form-select form-select-sm" style="min-width: 150px;">
+                    <select id="budgetFySelect" class="form-select form-select-sm" aria-label="Financial Year">
                         <option value="">Loading years...</option>
                     </select>
 
-                    <select id="budgetMonthSelect" class="form-select form-select-sm" style="min-width: 140px;">
-                        <option value="0">All Months (Annual Target)</option>
+                    <select id="budgetMonthSelect" class="form-select form-select-sm" aria-label="Month">
+                        <option value="0">Whole Year</option>
                         <option value="1">January</option>
                         <option value="2">February</option>
                         <option value="3">March</option>
@@ -164,8 +155,8 @@
                         <option value="12">December</option>
                     </select>
 
-                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#setMonthlyBudgetModal" onclick="openMonthlyBudgetModal()">
-                        <i class="fa-solid fa-sliders me-1"></i> Adjust Budget
+                    <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#setMonthlyBudgetModal" onclick="openMonthlyBudgetModal()">
+                        <i class="fa-solid fa-sliders me-1"></i> Set Budget
                     </button>
                 </div>
             </div>
@@ -186,7 +177,7 @@
                         <div class="fw-bold" id="budgetWarningAmounts">Spent: ₹0.00 | Rem: ₹0.00</div>
                         <span class="small" id="budgetWarningPct">0% used</span>
                     </div>
-                    <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" onclick="openMonthlyBudgetModal()">Adjust Budget</button>
+                    <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#setMonthlyBudgetModal" onclick="openMonthlyBudgetModal()">Adjust Budget</button>
                 </div>
             </div>
 
@@ -196,7 +187,7 @@
                 <div class="col-12 col-sm-6 col-xl">
                     <div class="card stat-card h-100 p-3">
                         <div class="d-flex align-items-center justify-content-between mb-2">
-                            <span class="text-muted fw-semibold small text-uppercase">1. Income</span>
+                            <span class="text-muted fw-semibold small text-uppercase">Income</span>
                             <div class="stat-icon" style="background-color: var(--soft-success-bg); color: var(--soft-success); width: 36px; height: 36px; font-size: 0.9rem;">
                                 <i class="fa-solid fa-wallet"></i>
                             </div>
@@ -210,7 +201,7 @@
                 <div class="col-12 col-sm-6 col-xl">
                     <div class="card stat-card h-100 p-3">
                         <div class="d-flex align-items-center justify-content-between mb-2">
-                            <span class="text-muted fw-semibold small text-uppercase">2. Budget</span>
+                            <span class="text-muted fw-semibold small text-uppercase">Budget</span>
                             <div class="stat-icon" style="background-color: var(--app-primary-subtle); color: var(--app-primary); width: 36px; height: 36px; font-size: 0.9rem;">
                                 <i class="fa-solid fa-bullseye"></i>
                             </div>
@@ -224,7 +215,7 @@
                 <div class="col-12 col-sm-6 col-xl">
                     <div class="card stat-card h-100 p-3">
                         <div class="d-flex align-items-center justify-content-between mb-2">
-                            <span class="text-muted fw-semibold small text-uppercase">3. Expenses</span>
+                            <span class="text-muted fw-semibold small text-uppercase">Spent</span>
                             <div class="stat-icon" style="background-color: var(--soft-danger-bg); color: var(--soft-danger); width: 36px; height: 36px; font-size: 0.9rem;">
                                 <i class="fa-solid fa-receipt"></i>
                             </div>
@@ -238,7 +229,7 @@
                 <div class="col-12 col-sm-6 col-xl">
                     <div class="card stat-card h-100 p-3">
                         <div class="d-flex align-items-center justify-content-between mb-2">
-                            <span class="text-muted fw-semibold small text-uppercase">4. Rem. Budget</span>
+                            <span class="text-muted fw-semibold small text-uppercase">Remaining</span>
                             <div class="stat-icon" style="background-color: var(--soft-info-bg); color: var(--soft-info); width: 36px; height: 36px; font-size: 0.9rem;">
                                 <i class="fa-solid fa-scale-balanced"></i>
                             </div>
@@ -252,13 +243,13 @@
                 <div class="col-12 col-sm-6 col-xl">
                     <div class="card stat-card h-100 p-3">
                         <div class="d-flex align-items-center justify-content-between mb-2">
-                            <span class="text-muted fw-semibold small text-uppercase">5. Net Savings</span>
+                            <span class="text-muted fw-semibold small text-uppercase">Savings</span>
                             <div class="stat-icon" style="background-color: var(--app-primary-subtle); color: var(--app-primary); width: 36px; height: 36px; font-size: 0.9rem;">
                                 <i class="fa-solid fa-piggy-bank"></i>
                             </div>
                         </div>
                         <h4 class="fw-bold mb-1" id="budgetNetSavings">₹0.00</h4>
-                        <span class="small text-muted">Income - Expenses</span>
+                        <span class="small text-muted">Income − Spent</span>
                     </div>
                 </div>
             </div>
@@ -267,10 +258,10 @@
             <div class="card p-4">
                 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                     <div>
-                        <h5 class="fw-bold mb-0">Category Budgets &amp; Limits</h5>
-                        <span class="text-muted small">Set custom spending caps on specific spending categories</span>
+                        <h5 class="fw-bold mb-0">Category Limits</h5>
+                        <span class="text-muted small">Limit what you spend in each category</span>
                     </div>
-                    <a href="categories.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                    <a href="transHistory.html#categories" class="btn btn-sm btn-outline-primary rounded-pill px-3">
                         <i class="fa-solid fa-tags me-1"></i> Manage Categories
                     </a>
                 </div>
@@ -291,7 +282,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0">
             <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold" id="setMonthlyBudgetModalLabel">Monthly Budget</h5>
+                <h5 class="modal-title fw-bold" id="setMonthlyBudgetModalLabel">Set Budget</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="monthlyBudgetForm">
@@ -314,7 +305,7 @@
                     <div class="mb-3">
                         <label for="modalBudgetMonth" class="form-label fw-semibold small">Month</label>
                         <select id="modalBudgetMonth" class="form-select">
-                            <option value="0">All Months (General Target)</option>
+                            <option value="0">Whole Year</option>
                             <option value="1">January</option>
                             <option value="2">February</option>
                             <option value="3">March</option>
@@ -387,6 +378,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <!-- Shared Layout Script -->
 <script src="JS/layout.js"></script>
+<script src="JS/year-picker.js"></script>
 
 <!-- Asynchronous Budget Page Logic -->
 <script>
@@ -575,7 +567,7 @@ async function fetchAndRenderBudgets() {
             const pct = Number(data.percentUsed || 0);
 
             document.getElementById("budgetIncome").textContent = window.formatCurrency ? window.formatCurrency(income) : sym + income.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById("budgetLimit").textContent = limit > 0 ? (window.formatCurrency ? window.formatCurrency(limit) : sym + limit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})) : "No cap";
+            document.getElementById("budgetLimit").textContent = limit > 0 ? (window.formatCurrency ? window.formatCurrency(limit) : sym + limit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})) : "Not set";
             document.getElementById("budgetSpent").textContent = window.formatCurrency ? window.formatCurrency(spent) : sym + spent.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
             
             const remEl = document.getElementById("budgetRemaining");
@@ -589,7 +581,7 @@ async function fetchAndRenderBudgets() {
             savingsEl.style.color = savings >= 0 ? "var(--soft-success)" : "var(--soft-danger)";
 
             document.getElementById("budgetPeriodLabel").textContent = limit > 0 ? (window.formatCurrency ? ((rem < 0 ? "-" : "") + window.formatCurrency(Math.abs(rem)) + (rem >= 0 ? " remaining" : " over budget")) : (sym + rem.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " remaining")) : "No limit set";
-            document.getElementById("budgetUsageLabel").textContent = limit > 0 ? pct + "% of cap used" : "Expenses recorded";
+            document.getElementById("budgetUsageLabel").textContent = limit > 0 ? pct + "% of budget used" : "Expenses recorded";
 
             // Budget Warning Banner Handling (Prompt Requirement #2)
             const alertBanner = document.getElementById("budgetWarningAlert");
@@ -612,11 +604,11 @@ async function fetchAndRenderBudgets() {
                             alertIconBox.style.color = "#ffffff";
                         }
                         if (alertIcon) alertIcon.className = "fa-solid fa-triangle-exclamation";
-                        if (alertTitle) alertTitle.textContent = "Monthly Budget Exceeded!";
+                        if (alertTitle) alertTitle.textContent = "Budget Exceeded!";
                         const limFmt = window.formatCurrency ? window.formatCurrency(limit) : `${sym}${limit.toLocaleString()}`;
                         const remFmt = window.formatCurrency ? window.formatCurrency(Math.abs(rem)) : `${sym}${Math.abs(rem).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
                         const spentFmt = window.formatCurrency ? window.formatCurrency(spent) : `${sym}${spent.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-                        if (alertText) alertText.textContent = `You have exceeded your ${limFmt} budget by ${remFmt}. Immediate spending review required.`;
+                        if (alertText) alertText.textContent = `You have exceeded your ${limFmt} budget by ${remFmt}.`;
                         if (alertAmounts) alertAmounts.textContent = `Spent: ${spentFmt} | Rem: -${remFmt}`;
                         if (alertPct) {
                             alertPct.textContent = `${pct}% used`;
@@ -632,10 +624,10 @@ async function fetchAndRenderBudgets() {
                             alertIconBox.style.color = "#ffffff";
                         }
                         if (alertIcon) alertIcon.className = "fa-solid fa-triangle-exclamation";
-                        if (alertTitle) alertTitle.textContent = "Budget Warning: Limit Approaching (80%+)";
+                        if (alertTitle) alertTitle.textContent = "Almost at your limit";
                         const remFmt = window.formatCurrency ? window.formatCurrency(rem) : `${sym}${rem.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
                         const spentFmt = window.formatCurrency ? window.formatCurrency(spent) : `${sym}${spent.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-                        if (alertText) alertText.textContent = `You have consumed ${pct}% of your monthly cap. Only ${remFmt} remaining.`;
+                        if (alertText) alertText.textContent = `You have used ${pct}% of your budget.`;
                         if (alertAmounts) alertAmounts.textContent = `Spent: ${spentFmt} | Rem: ${remFmt}`;
                         if (alertPct) {
                             alertPct.textContent = `${pct}% used`;
@@ -660,7 +652,7 @@ async function fetchAndRenderBudgets() {
 function renderCategoryBudgetsList(categories, sym) {
     const container = document.getElementById("categoryBudgetList");
     if (!categories || categories.length === 0) {
-        container.innerHTML = `<div class="text-center py-4 text-muted small">No categories found. Create categories first on the Categories page.</div>`;
+        container.innerHTML = `<div class="text-center py-4 text-muted small">No expense categories yet. <a href="transHistory.html#add">Add an expense</a> to create one.</div>`;
         return;
     }
 
@@ -708,7 +700,7 @@ function renderCategoryBudgetsList(categories, sym) {
                 <div class="d-flex align-items-center gap-3">
                     <div class="text-end">
                         <span class="fw-bold">${window.formatCurrency ? window.formatCurrency(spent) : sym + spent.toFixed(2)}</span>
-                        <span class="text-muted small"> / ${hasBudget ? (window.formatCurrency ? window.formatCurrency(budget) : sym + budget.toFixed(2)) : "No cap"}</span>
+                        <span class="text-muted small"> / ${hasBudget ? (window.formatCurrency ? window.formatCurrency(budget) : sym + budget.toFixed(2)) : "No limit"}</span>
                         ${hasBudget ? `<div class="small ${rem < 0 ? 'text-danger fw-semibold' : 'text-muted'}">${remDisplay}</div>` : ''}
                     </div>
                     <button type="button" class="btn btn-sm ${hasBudget ? 'btn-outline-secondary' : 'btn-outline-primary'} rounded-pill px-3" 
@@ -720,9 +712,7 @@ function renderCategoryBudgetsList(categories, sym) {
             ${hasBudget ? `
             <div class="progress rounded-pill" style="height: 8px; background-color: var(--sidebar-border);">
                 <div class="progress-bar ${barColor} rounded-pill" role="progressbar" style="width: ${Math.min(100, pct)}%;"></div>
-            </div>` : `
-            <div class="small text-muted fst-italic">No spending limit configured for this category.</div>
-            `}
+            </div>` : ''}
         `;
 
         container.appendChild(div);
@@ -731,7 +721,7 @@ function renderCategoryBudgetsList(categories, sym) {
 
 function openMonthlyBudgetModal() {
     if (currentBudgetData) {
-        document.getElementById("modalBudgetAmount").value = currentBudgetData.monthlyBudget || 15000;
+        document.getElementById("modalBudgetAmount").value = currentBudgetData.monthlyBudget || "";
         if (currentBudgetData.fyId > 0) {
             document.getElementById("modalBudgetFy").value = currentBudgetData.fyId;
         }

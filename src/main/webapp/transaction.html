@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transactions - Expense Tracker</title>
+    <title>Expenses - Expense Tracker</title>
 
     <!-- Google Font: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Shared Bootstrap Layout CSS -->
-    <link href="css/bootstrap-layout.css" rel="stylesheet">
+    <link href="css/bootstrap-layout.css?v=summer" rel="stylesheet">
 
     <style>
         .transactions-page .type-toggle-btn {
@@ -34,29 +34,29 @@
             background-color: var(--soft-danger) !important;
             border: 1px solid var(--soft-danger) !important;
             color: #ffffff !important;
-            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+            box-shadow: 0 2px 8px rgba(214, 61, 92, 0.25);
         }
         .transactions-page .btn-check:not(:checked) + #labelRadioExpense {
             background-color: transparent !important;
-            border: 1px solid rgba(220, 38, 38, 0.35) !important;
+            border: 1px solid rgba(214, 61, 92, 0.35) !important;
             color: var(--soft-danger) !important;
         }
         .transactions-page .btn-check:not(:checked) + #labelRadioExpense:hover {
-            background-color: rgba(220, 38, 38, 0.08) !important;
+            background-color: rgba(214, 61, 92, 0.08) !important;
         }
         .transactions-page .btn-check:checked + #labelRadioIncome {
             background-color: var(--soft-success) !important;
             border: 1px solid var(--soft-success) !important;
             color: #ffffff !important;
-            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+            box-shadow: 0 2px 8px rgba(10, 138, 95, 0.25);
         }
         .transactions-page .btn-check:not(:checked) + #labelRadioIncome {
             background-color: transparent !important;
-            border: 1px solid rgba(22, 163, 74, 0.35) !important;
+            border: 1px solid rgba(10, 138, 95, 0.35) !important;
             color: var(--soft-success) !important;
         }
         .transactions-page .btn-check:not(:checked) + #labelRadioIncome:hover {
-            background-color: rgba(22, 163, 74, 0.08) !important;
+            background-color: rgba(10, 138, 95, 0.08) !important;
         }
         .transactions-page #saveExpenseBtn {
             width: 100% !important;
@@ -72,7 +72,7 @@
             background-color: var(--soft-success);
             border-color: var(--soft-success);
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+            box-shadow: 0 2px 6px rgba(10, 138, 95, 0.25);
         }
         .transactions-page #saveExpenseBtn.btn-success:hover,
         .transactions-page #saveExpenseBtn.btn-success:focus,
@@ -114,6 +114,28 @@
         [data-bs-theme="dark"] .transactions-page .history-table thead th {
             background-color: var(--card-bg);
         }
+        .transactions-page .history-table th,
+        .transactions-page .history-table td {
+            padding-left: 0.35rem;
+            padding-right: 0.35rem;
+        }
+        .transactions-page .history-table td.text-end {
+            white-space: nowrap;
+        }
+        .transactions-page .history-table td.text-truncate {
+            max-width: 140px !important;
+        }
+        .transactions-page .history-table .badge {
+            padding-left: 0.5rem !important;
+            padding-right: 0.5rem !important;
+        }
+    </style>
+    <style>
+        /* filter bar: every control the same height, the three dropdowns the same width */
+        .filter-search, .filter-search > *, .filter-reset, .filter-col .fy-picker-btn { height: 40px; }
+        .filter-col .fy-picker-btn { width: 100%; min-width: 0; border-radius: var(--bs-border-radius); font-weight: 500; }
+        .filter-reset { width: 56px; }
+        @media (min-width: 1200px) { .filter-col { width: 196px; } }
     </style>
 </head>
 <body>
@@ -121,7 +143,7 @@
 <div class="app-wrapper">
     <!-- ================= SIDEBAR ================= -->
     <aside class="app-sidebar">
-        <a href="dashboard.html" class="sidebar-brand">
+        <a href="index.html" class="sidebar-brand" title="Home">
             <div class="sidebar-brand-icon">
                 <i class="fa-solid fa-wallet"></i>
             </div>
@@ -139,11 +161,7 @@
             </a>
             <a class="nav-link active" href="transHistory.html">
                 <i class="fa-solid fa-receipt"></i>
-                <span>Transactions</span>
-            </a>
-            <a class="nav-link" href="categories.html">
-                <i class="fa-solid fa-tags"></i>
-                <span>Categories</span>
+                <span>Expenses</span>
             </a>
             <a class="nav-link" href="budget.html">
                 <i class="fa-solid fa-bullseye"></i>
@@ -226,115 +244,29 @@
             <!-- PAGE HEADER -->
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
-                    <h2 class="fw-bold mb-1">Transactions</h2>
-                    <p class="text-muted mb-0 small">Add, view, filter and manage your income and expenses in one place.</p>
+                    <h2 class="fw-bold mb-0">Expenses</h2>
                 </div>
                 <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3 btn-sm" onclick="openCategoryManager()">
+                        <i class="fa-solid fa-tags me-1"></i> Categories
+                    </button>
                     <button type="button" class="btn btn-outline-secondary rounded-pill px-3 btn-sm" onclick="exportToCsv()">
                         <i class="fa-solid fa-download me-1"></i> Export CSV
                     </button>
                     <button type="button" class="btn btn-primary rounded-pill px-3 btn-sm" onclick="focusAddTransaction()">
-                        <i class="fa-solid fa-plus me-1"></i> Add Transaction
+                        <i class="fa-solid fa-plus me-1"></i> Add Expense
                     </button>
                 </div>
             </div>
 
             <!-- TWO-SECTION COMPACT LAYOUT: LEFT SIDE ADD (35-40%), RIGHT SIDE HISTORY (60-65%) -->
             <div class="row g-3 g-xl-4 align-items-start">
-                <!-- LEFT SIDE (Desktop): ADD TRANSACTION -->
-                <div class="col-12 col-lg-5 col-xl-4">
-                    <div class="add-trans-card p-3 p-xl-4" id="addTransactionCard">
-                        <a id="addSection" style="position: relative; top: -70px; display: block; visibility: hidden;"></a>
-                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom flex-wrap gap-1">
-                            <h5 class="fw-bold mb-0 text-body">
-                                <i class="fa-solid fa-circle-plus text-primary me-2"></i>Add Transaction
-                            </h5>
-                            <!-- Compact Financial Year line defaulting to active year -->
-                            <div class="d-flex align-items-center gap-1 small text-muted">
-                                <span class="fw-semibold">FY:</span>
-                                <span id="activeYearText" class="d-none">Loading...</span>
-                                <select id="selYear" class="form-select form-select-sm py-0 px-2 fw-semibold rounded-pill" style="font-size: 0.78rem; width: auto; background-color: var(--app-bg); border-color: var(--card-border); color: var(--text-secondary);" title="Select Financial Year">
-                                    <option value="">Loading...</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- No Financial Year Warning Notice -->
-                        <div id="noFyTransNotice" class="alert alert-warning border-0 rounded-3 p-3 mb-3 d-none">
-                            <div class="fw-bold mb-1"><i class="fa-solid fa-triangle-exclamation me-1"></i> No Financial Year configured</div>
-                            <div class="small text-muted mb-2">Create a Financial Year before adding transactions.</div>
-                            <a href="previousyear.html" class="btn btn-sm btn-primary rounded-pill px-3">
-                                <i class="fa-solid fa-plus me-1"></i> Add Financial Year
-                            </a>
-                        </div>
-
-                        <!-- Transaction Type Toggle: Expense / Income -->
-                        <div class="mb-3">
-                            <div class="btn-group w-100 p-1 rounded-3" style="background-color: var(--app-bg); display: flex !important; width: 100% !important;" role="group" aria-label="Transaction Type">
-                                <input type="radio" class="btn-check" name="txTypeRadio" id="typeRadioExpense" value="Debit" autocomplete="off" checked>
-                                <label class="btn btn-outline-danger border-0 type-toggle-btn d-flex align-items-center justify-content-center gap-1" for="typeRadioExpense" id="labelRadioExpense" style="flex: 1 1 50% !important; width: 50% !important;">
-                                    <i class="fa-solid fa-arrow-up"></i>
-                                    <span>Expense</span>
-                                </label>
-
-                                <input type="radio" class="btn-check" name="txTypeRadio" id="typeRadioIncome" value="Credit" autocomplete="off">
-                                <label class="btn btn-outline-success border-0 type-toggle-btn d-flex align-items-center justify-content-center gap-1" for="typeRadioIncome" id="labelRadioIncome" style="flex: 1 1 50% !important; width: 50% !important;">
-                                    <i class="fa-solid fa-arrow-down"></i>
-                                    <span>Income</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Add Transaction Form -->
-                        <form id="addTransactionForm" class="transaction-form d-flex flex-column gap-2">
-                            <input type="hidden" id="txTypeHidden" value="Debit">
-
-                            <!-- Category -->
-                            <div>
-                                <label for="expenseCategorySelect" id="lblCategory" class="form-label fw-semibold small text-muted mb-1">Category <span class="text-danger">*</span></label>
-                                <select id="expenseCategorySelect" class="form-select form-select-sm" required>
-                                    <option value="">Select Expense Category</option>
-                                </select>
-                            </div>
-
-                            <!-- Amount with dynamic currency -->
-                            <div>
-                                <label for="expenseAmount" id="lblAmount" class="form-label fw-semibold small text-muted mb-1">Amount Spent (<span class="currency-symbol-label">₹</span>) <span class="text-danger">*</span></label>
-                                <div class="input-group input-group-sm">
-                                    <span class="input-group-text currency-symbol-label fw-bold">₹</span>
-                                    <input type="number" step="0.01" min="0.01" id="expenseAmount" class="form-control form-control-sm" placeholder="0.00" required>
-                                </div>
-                            </div>
-
-                            <!-- Date -->
-                            <div>
-                                <label for="expenseDate" class="form-label fw-semibold small text-muted mb-1">Date <span class="text-danger">*</span></label>
-                                <input type="date" id="expenseDate" class="form-control form-control-sm" required>
-                            </div>
-
-                            <!-- Note (Optional) -->
-                            <div>
-                                <label for="expenseRemark" class="form-label fw-semibold small text-muted mb-1">Note (Optional)</label>
-                                <input type="text" id="expenseRemark" class="form-control form-control-sm" placeholder="e.g. Dinner with friends" maxlength="255">
-                            </div>
-
-                            <!-- Save Button -->
-                            <div class="pt-2 w-100" style="width: 100% !important;">
-                                <button type="submit" id="saveExpenseBtn" class="btn btn-primary rounded-pill w-100 fw-semibold py-2" style="width: 100% !important; min-width: 100% !important; max-width: 100% !important; display: block !important; box-sizing: border-box !important;">
-                                    <i class="fa-solid fa-check me-1"></i> <span id="saveBtnText">Save Expense</span>
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
                 <!-- RIGHT SIDE: TRANSACTION HISTORY -->
-                <div class="col-12 col-lg-7 col-xl-8">
+                <div class="col-12">
                     <div class="history-card p-3 p-xl-4">
                         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                             <div>
-                                <h5 class="fw-bold mb-0">Transaction History</h5>
-                                <span class="text-muted small">Browse, filter, edit, or delete past entries</span>
+                                <h5 class="fw-bold mb-0">History</h5>
                             </div>
                             <span class="badge badge-soft-primary px-3 py-1 rounded-pill fw-medium" id="historyCountBadge">0 Records</span>
                         </div>
@@ -343,39 +275,32 @@
                         <div class="p-2 p-sm-3 mb-3 border rounded-3" style="background-color: var(--app-bg);">
                             <div class="row g-2 align-items-center">
                                 <!-- Search Keyword -->
-                                <div class="col-12 col-sm-6 col-md-3">
-                                    <div class="input-group input-group-sm">
+                                <div class="col-12 col-xl">
+                                    <div class="input-group filter-search">
                                         <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
                                         <input type="text" id="filterKeyword" class="form-control" placeholder="Search remark...">
                                     </div>
                                 </div>
 
                                 <!-- Type Filter -->
-                                <div class="col-6 col-sm-6 col-md-2">
-                                    <select id="filterType" class="form-select form-select-sm">
+                                <div class="col-12 col-sm-4 col-xl-auto filter-col">
+                                    <select id="filterType" class="form-select" aria-label="Type">
                                         <option value="">All Types</option>
                                         <option value="Credit">Income</option>
                                         <option value="Debit">Expense</option>
                                     </select>
                                 </div>
 
-                                <!-- Category Filter -->
-                                <div class="col-6 col-sm-4 col-md-2">
-                                    <select id="filterCategory" class="form-select form-select-sm">
-                                        <option value="">All Categories</option>
-                                    </select>
-                                </div>
-
                                 <!-- Financial Year Filter -->
-                                <div class="col-6 col-sm-4 col-md-2">
-                                    <select id="filterYear" class="form-select form-select-sm">
+                                <div class="col-12 col-sm-4 col-xl-auto filter-col">
+                                    <select id="filterYear" class="form-select" aria-label="Financial Year">
                                         <option value="">All Financial Years</option>
                                     </select>
                                 </div>
 
                                 <!-- Sort By Filter -->
-                                <div class="col-6 col-sm-4 col-md-2">
-                                    <select id="filterSort" class="form-select form-select-sm">
+                                <div class="col-12 col-sm-4 col-xl-auto filter-col">
+                                    <select id="filterSort" class="form-select" aria-label="Sort">
                                         <option value="newest" selected>Newest First</option>
                                         <option value="oldest">Oldest First</option>
                                         <option value="amount_desc">Amount High to Low</option>
@@ -384,8 +309,8 @@
                                 </div>
 
                                 <!-- Reset Filter Button -->
-                                <div class="col-12 col-md-1 d-flex">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm w-100 rounded-pill" onclick="resetFilters()" title="Reset Filters">
+                                <div class="col-12 col-xl-auto d-flex justify-content-end">
+                                    <button type="button" class="btn btn-outline-secondary rounded-pill filter-reset" onclick="resetFilters()" title="Reset Filters">
                                         <i class="fa-solid fa-rotate-left"></i>
                                     </button>
                                 </div>
@@ -420,6 +345,78 @@
                 </div>
             </div>
         </main>
+    </div>
+</div>
+
+<!-- ================= ADD EXPENSE / INCOME ================= -->
+<div class="modal fade transactions-page" id="addEntryModal" tabindex="-1" aria-labelledby="addEntryTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="addEntryTitle">Add Expense</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="noFyTransNotice" class="alert alert-warning border-0 rounded-3 p-3 mb-3 d-none">
+                    <div class="fw-bold mb-2">Add a financial year first</div>
+                    <a href="previousyear.html" class="btn btn-sm btn-primary rounded-pill px-3">Add Year</a>
+                </div>
+                <form id="addTransactionForm" class="d-flex flex-column gap-3" novalidate>
+                    <input type="hidden" id="txTypeHidden" value="Debit">
+                    <!-- filled from the date, so the user does not have to pick it -->
+                    <span id="activeYearText" class="d-none"></span>
+                    <select id="selYear" class="d-none" aria-hidden="true" tabindex="-1"></select>
+
+                    <div>
+                        <label for="expenseAmount" id="lblAmount" class="form-label fw-semibold small mb-1">Amount</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text fw-bold" id="amountSign"></span>
+                            <input type="number" step="0.01" min="0.01" id="expenseAmount" class="form-control fw-bold" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="expenseCategorySelect" class="form-label fw-semibold small mb-1">Category</label>
+                        <div class="btn-group w-100 p-1 rounded-3 mb-2" style="background-color: var(--app-bg);" role="group" aria-label="Expense or income">
+                            <input type="radio" class="btn-check" name="txTypeRadio" id="typeRadioExpense" value="Debit" autocomplete="off" checked>
+                            <label class="btn btn-outline-danger border-0 type-toggle-btn" for="typeRadioExpense" id="labelRadioExpense">Expense</label>
+                            <input type="radio" class="btn-check" name="txTypeRadio" id="typeRadioIncome" value="Credit" autocomplete="off">
+                            <label class="btn btn-outline-success border-0 type-toggle-btn" for="typeRadioIncome" id="labelRadioIncome">Income</label>
+                        </div>
+                        <select id="expenseCategorySelect" class="form-select"></select>
+                        <input type="text" id="newCategoryName" class="form-control mt-2 d-none" maxlength="50" autocomplete="off" aria-label="New category name">
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label for="expenseDate" class="form-label fw-semibold small mb-1">Date</label>
+                            <input type="date" id="expenseDate" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="expenseRemark" class="form-label fw-semibold small mb-1">Note</label>
+                            <input type="text" id="expenseRemark" class="form-control" placeholder="Optional" maxlength="255">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="saveExpenseBtn" class="btn btn-primary rounded-pill w-100 fw-semibold py-2">
+                        <i class="fa-solid fa-check me-1"></i> <span id="saveBtnText">Save Expense</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MANAGE CATEGORIES ================= -->
+<div class="modal fade" id="categoryManagerModal" tabindex="-1" aria-labelledby="categoryManagerTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="categoryManagerTitle">Categories</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4" id="categoryManagerList"></div>
+        </div>
     </div>
 </div>
 
@@ -478,6 +475,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <!-- Shared Layout Script -->
 <script src="JS/layout.js"></script>
+<script src="JS/year-picker.js"></script>
 
 <!-- Integrated Transactions Page Logic -->
 <script>
@@ -488,7 +486,7 @@ let currentTxType = "Debit"; // "Debit" for Expense, "Credit" for Income
 
 document.addEventListener("DOMContentLoaded", async function () {
     // 1. Set today's date as smart default for Add Form
-    const today = new Date().toISOString().split("T")[0];
+    const today = new Date().toLocaleDateString("en-CA");
     document.getElementById("expenseDate").value = today;
 
     // 2. Load all base data concurrently
@@ -544,8 +542,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         const remark = remarkInput.value.trim();
         const txType = currentTxType;
 
-        if (!categoryId) {
-            window.showToast("Please select a category.", "warning");
+        const newName = document.getElementById("newCategoryName").value.trim();
+        if (!categoryId || (categoryId === "__new__" && !newName)) {
+            window.showToast("Please choose or name a category.", "warning");
             catSelect.focus();
             return;
         }
@@ -580,7 +579,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         saveBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status"></span> Saving...`;
 
         const formData = new URLSearchParams();
-        formData.append("categoryId", categoryId);
         formData.append("fyId", fyId);
         formData.append("amount", amount);
         formData.append("transDate", transDate);
@@ -588,6 +586,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         formData.append("transactionType", txType);
 
         try {
+            formData.append("categoryId", categoryId === "__new__" ? await findOrCreateCategory(newName, txType) : categoryId);
             const res = await fetch("AddExpenseServlet", {
                 method: "POST",
                 headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
@@ -599,10 +598,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 const msg = txType === "Credit" ? "Income recorded successfully!" : "Expense added successfully!";
                 window.showToast(msg, "success");
 
-                // Clear/reset only necessary fields
-                amountInput.value = "";
-                remarkInput.value = "";
-                catSelect.value = "";
+                bootstrap.Modal.getOrCreateInstance(document.getElementById("addEntryModal")).hide();
 
                 // AUTOMATICALLY REFRESH TRANSACTION HISTORY BELOW
                 localStorage.setItem("expense_tracker_crud_event", Date.now().toString());
@@ -612,7 +608,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
         } catch (err) {
             console.error("Add transaction error:", err);
-            window.showToast("Server communication error.", "danger");
+            window.showToast(err.userMessage || "Server communication error.", "danger");
         } finally {
             saveBtn.disabled = false;
             updateSaveButtonText();
@@ -622,7 +618,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     // 7. Filter Bar Event Listeners
     document.getElementById("filterKeyword").addEventListener("input", applyFilters);
     document.getElementById("filterType").addEventListener("change", applyFilters);
-    document.getElementById("filterCategory").addEventListener("change", applyFilters);
     document.getElementById("filterYear").addEventListener("change", applyFilters);
     document.getElementById("filterSort").addEventListener("change", applyFilters);
 
@@ -692,20 +687,125 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    // Check if URL has #addSection, #addTransactionCard, or auto-focus requested
-    if (window.location.hash === "#addSection" || window.location.hash === "#addTransactionCard" || window.location.search.includes("action=add")) {
+    document.getElementById("expenseCategorySelect").addEventListener("change", toggleNewCategory);
+    document.getElementById("addEntryModal").addEventListener("shown.bs.modal", () => document.getElementById("expenseAmount").focus());
+    switchTransactionType("Debit");
+
+    // Links from other pages: #add opens the popup, #categories opens the list
+    const hash = window.location.hash;
+    if (["#add", "#addSection", "#addTransactionCard"].includes(hash) || window.location.search.includes("action=add")) {
         focusAddTransaction();
+    } else if (hash === "#categories") {
+        openCategoryManager();
     }
+    if (hash) history.replaceState(null, "", window.location.pathname);
 });
 
+// Opens the Add popup with a clean form
 function focusAddTransaction() {
-    const card = document.getElementById("addTransactionCard");
-    if (card) {
-        card.scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => {
-            const catSelect = document.getElementById("expenseCategorySelect");
-            if (catSelect) catSelect.focus();
-        }, 300);
+    document.getElementById("expenseAmount").value = "";
+    document.getElementById("expenseRemark").value = "";
+    document.getElementById("expenseDate").value = new Date().toLocaleDateString("en-CA");
+    syncYearWithExpenseDate();
+    document.getElementById("typeRadioExpense").checked = true;
+    switchTransactionType("Debit");
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("addEntryModal")).show();
+}
+
+// "+ New Category" reveals a box for its name
+function toggleNewCategory() {
+    const isNew = document.getElementById("expenseCategorySelect").value === "__new__";
+    const input = document.getElementById("newCategoryName");
+    input.classList.toggle("d-none", !isNew);
+    input.placeholder = currentTxType === "Credit" ? "New source, e.g. Salary" : "New category, e.g. Food";
+    if (isNew) input.focus();
+    else input.value = "";
+}
+
+async function postForm(servlet, fields) {
+    const res = await fetch(servlet, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+        body: new URLSearchParams(fields).toString()
+    });
+    return res.json();
+}
+
+// Use the matching category, or create it
+async function findOrCreateCategory(name, txType) {
+    const type = txType === "Credit" ? "Income" : "Expense";
+    const existing = allCategories.find(c =>
+        (c.categoryName || c.name || "").toLowerCase() === name.toLowerCase() &&
+        (c.categoryType || "Expense") === type);
+    if (existing) return existing.categoryId || existing.id;
+
+    const data = await postForm("AddCategoryServlet", { categoryName: name, categoryDesc: "", categoryType: type });
+    if (data.status !== "success") {
+        const error = new Error(data.message);
+        error.userMessage = data.message;
+        throw error;
+    }
+    await loadCategories();
+    return data.categoryId;
+}
+
+// ---- Rename or delete categories ----
+function openCategoryManager() {
+    renderCategoryManager();
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("categoryManagerModal")).show();
+}
+
+function renderCategoryManager() {
+    const box = document.getElementById("categoryManagerList");
+    box.innerHTML = "";
+    if (allCategories.length === 0) {
+        box.innerHTML = '<p class="text-muted mb-0">No categories yet.</p>';
+        return;
+    }
+    ["Expense", "Income"].forEach(type => {
+        const items = allCategories.filter(c => (c.categoryType || "Expense") === type);
+        if (items.length === 0) return;
+        box.insertAdjacentHTML("beforeend", `<div class="small text-muted fw-semibold mt-2 mb-1">${type}</div>`);
+        items.forEach(c => {
+            const row = document.createElement("div");
+            row.className = "d-flex align-items-center gap-2 py-1";
+            row.innerHTML = `<span class="flex-grow-1 text-truncate">${escapeHtml(c.categoryName || c.name)}</span>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-circle" title="Delete"><i class="fa-solid fa-trash"></i></button>`;
+            const [rename, remove] = row.querySelectorAll("button");
+            rename.addEventListener("click", () => renameCategory(c));
+            remove.addEventListener("click", () => removeCategory(c));
+            box.appendChild(row);
+        });
+    });
+}
+
+async function renameCategory(c) {
+    const name = (prompt("New name", c.categoryName || c.name) || "").trim();
+    if (!name) return;
+    await saveCategoryChange("EditCategoryServlet", {
+        categoryId: c.categoryId || c.id, categoryName: name,
+        categoryDesc: c.categoryDesc || "", categoryType: c.categoryType || "Expense"
+    });
+}
+
+async function removeCategory(c) {
+    if (!confirm(`Delete category '${c.categoryName || c.name}'?`)) return;
+    await saveCategoryChange("DeleteCategoryServlet", { categoryId: c.categoryId || c.id });
+}
+
+async function saveCategoryChange(servlet, fields) {
+    try {
+        const data = await postForm(servlet, fields);
+        if (data.status !== "success") {
+            window.showToast(data.message || "Could not save the change", "danger");
+            return;
+        }
+        await Promise.all([loadCategories(), loadTransactions()]);
+        renderCategoryManager();
+    } catch (err) {
+        console.error("Category change error:", err);
+        window.showToast("Server communication error.", "danger");
     }
 }
 
@@ -715,14 +815,17 @@ function switchTransactionType(type) {
     updateAmountLabel();
     updateSaveButtonText();
     renderAddCategoryDropdown();
+    toggleNewCategory();
+    document.getElementById("addEntryTitle").textContent = type === "Credit" ? "Add Income" : "Add Expense";
 }
 
 function updateAmountLabel() {
     const isIncome = currentTxType === "Credit";
-    const sym = window.getUserCurrencySymbol();
-    const lblAmount = document.getElementById("lblAmount");
-    lblAmount.innerHTML = (isIncome ? "Amount Received" : "Amount Spent") + 
-        ` (<span class="currency-symbol-label">${sym}</span>) <span class="text-danger">*</span>`;
+    const color = isIncome ? "var(--soft-success)" : "var(--soft-danger)";
+    const sign = document.getElementById("amountSign");
+    sign.textContent = (isIncome ? "+ " : "\u2212 ") + window.getUserCurrencySymbol();
+    sign.style.color = color;
+    document.getElementById("expenseAmount").style.color = color;
 }
 
 function updateSaveButtonText() {
@@ -768,34 +871,6 @@ async function loadCategories() {
 
             // Render Add Form Category dropdown
             renderAddCategoryDropdown();
-
-            // Populate Filter Bar Category dropdown
-            const filterSelect = document.getElementById("filterCategory");
-            filterSelect.innerHTML = '<option value="">All Categories</option>';
-
-            const expGroup = document.createElement("optgroup");
-            expGroup.label = "Expense Categories";
-            const incGroup = document.createElement("optgroup");
-            incGroup.label = "Income Categories";
-
-            data.categories.forEach(c => {
-                const id = c.categoryId || c.id;
-                const name = c.categoryName || c.name;
-                const type = (c.categoryType || "Expense").toLowerCase();
-
-                const opt = document.createElement("option");
-                opt.value = id;
-                opt.textContent = name;
-
-                if (type === "income") {
-                    incGroup.appendChild(opt);
-                } else {
-                    expGroup.appendChild(opt);
-                }
-            });
-
-            if (expGroup.children.length > 0) filterSelect.appendChild(expGroup);
-            if (incGroup.children.length > 0) filterSelect.appendChild(incGroup);
         }
     } catch (e) {
         console.error("Load categories error:", e);
@@ -823,6 +898,11 @@ function renderAddCategoryDropdown() {
         opt.textContent = catName;
         select.appendChild(opt);
     });
+
+    const addNew = document.createElement("option");
+    addNew.value = "__new__";
+    addNew.textContent = "+ New Category";
+    select.appendChild(addNew);
 }
 
 function populateEditCategoryDropdown(type, selectedCatId = null) {
@@ -969,7 +1049,6 @@ function syncYearWithExpenseDate() {
 function getFilteredTransactions() {
     const keyword = document.getElementById("filterKeyword").value.toLowerCase().trim();
     const typeFilter = document.getElementById("filterType").value;
-    const catFilter = document.getElementById("filterCategory").value;
     const yearFilter = document.getElementById("filterYear").value;
     const sortBy = document.getElementById("filterSort").value;
 
@@ -978,9 +1057,8 @@ function getFilteredTransactions() {
             (t.remark || "").toLowerCase().includes(keyword) || 
             (t.categoryName || "").toLowerCase().includes(keyword);
         const matchType = !typeFilter || t.transactionType === typeFilter;
-        const matchCat = !catFilter || String(t.categoryId) === String(catFilter);
         const matchYear = !yearFilter || String(t.fyId) === String(yearFilter);
-        return matchKw && matchType && matchCat && matchYear;
+        return matchKw && matchType && matchYear;
     });
 
     // Sort
@@ -1009,9 +1087,9 @@ function applyFilters() {
 function resetFilters() {
     document.getElementById("filterKeyword").value = "";
     document.getElementById("filterType").value = "";
-    document.getElementById("filterCategory").value = "";
     document.getElementById("filterYear").value = "";
     document.getElementById("filterSort").value = "newest";
+    ["filterType", "filterYear", "filterSort"].forEach(id => document.getElementById(id).dispatchEvent(new Event("sync")));
     applyFilters();
 }
 
@@ -1032,7 +1110,7 @@ function renderTable(list) {
         const tr = document.createElement("tr");
         const isCredit = tx.transactionType === "Credit";
         const amtColor = isCredit ? "var(--soft-success)" : "var(--soft-danger)";
-        const amtPrefix = isCredit ? "" : "- ";
+        const amtPrefix = isCredit ? "+ " : "- ";
         const typeBadge = isCredit
             ? `<span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-down me-1"></i>Income</span>`
             : `<span class="badge badge-soft-danger rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-up me-1"></i>Expense</span>`;
