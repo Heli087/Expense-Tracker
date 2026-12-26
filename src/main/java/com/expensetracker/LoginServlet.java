@@ -44,18 +44,18 @@ public class LoginServlet extends HttpServlet {
         try (Connection con = DBConnection.getConnection()) {
 
             String sql =
-                "SELECT user_id, full_name, email " +
+                "SELECT user_id, full_name, email, password " +
                 "FROM users " +
-                "WHERE email = ? AND password = ?";
+                "WHERE email = ?";
 
             PreparedStatement ps = con.prepareStatement(sql);
 
             ps.setString(1, email.trim());
-            ps.setString(2, password);
+            
 
             ResultSet rs = ps.executeQuery();
 
-            if (rs.next()) {
+            if (rs.next() && PasswordUtil.matches(password, rs.getString("password"))) {
 
                 // Create Session
                 HttpSession session = request.getSession(true);

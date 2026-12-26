@@ -93,7 +93,7 @@ public class RegisterServlet extends HttpServlet {
                 ps.setString(1, fullName.trim());
                 ps.setString(2, username.trim());
                 ps.setString(3, email.trim());
-                ps.setString(4, password);
+                ps.setString(4, PasswordUtil.hash(password));
 
                 if (mobile == null || mobile.trim().isEmpty()) {
                     ps.setNull(5, java.sql.Types.VARCHAR);

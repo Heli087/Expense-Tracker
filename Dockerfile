@@ -16,4 +16,5 @@ RUN rm -rf /usr/local/tomcat/webapps/*
 
 COPY --from=build /app/target/ExpenseTracker.war /usr/local/tomcat/webapps/ROOT.war
 
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=60"
 EXPOSE 8080
