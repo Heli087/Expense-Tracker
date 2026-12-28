@@ -15,13 +15,29 @@
     <style>
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
             background: linear-gradient(135deg, rgba(91, 63, 224, 0.06) 0%, rgba(23, 19, 58, 0.03) 100%);
-            padding: 1.5rem;
+            padding: 4.5rem 1.5rem 2rem;
             position: relative;
+        }
+        @media (max-width: 575.98px) {
+            body {
+                align-items: flex-start;
+                padding: 4.25rem 0.9rem 1.5rem;
+            }
+            .brand-logo-icon {
+                width: 64px !important;
+                height: 64px !important;
+                border-radius: 16px !important;
+            }
+            .nav-pills-auth .nav-link {
+                font-size: 0.82rem;
+                padding: 0.55rem 0.65rem;
+                white-space: nowrap;
+            }
         }
         [data-bs-theme="dark"] body {
             background: linear-gradient(135deg, #07051c 0%, #17133a 100%);
@@ -70,9 +86,10 @@
             box-shadow: 0 4px 10px rgba(91, 63, 224, 0.25);
         }
         .theme-toggle-btn {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 10;
             width: 42px;
             height: 42px;
             border-radius: 50%;
@@ -114,7 +131,7 @@
         </div>
 
         <!-- Auth Navigation Pills -->
-        <ul class="nav nav-pills nav-pills-auth nav-fill mb-4" id="authTab" role="tablist">
+        <ul class="nav nav-pills nav-pills-auth nav-fill flex-nowrap mb-4" id="authTab" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-panel" type="button" role="tab" aria-controls="login-panel" aria-selected="true">
                     <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Sign In
@@ -212,16 +229,16 @@
         <!-- Social Sign In Divider -->
         <div class="position-relative my-4">
             <hr class="text-secondary opacity-25">
-            <span class="position-absolute top-50 start-50 translate-middle px-3 bg-body small text-secondary">or continue with</span>
+            <span class="position-absolute top-50 start-50 translate-middle px-3 small text-secondary" style="background-color: var(--card-bg);">or continue with</span>
         </div>
 
         <div class="row g-2">
-            <div class="col-6">
+            <div class="col-12 col-sm-6">
                 <button id="googleBtn" type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
                     <i class="fa-brands fa-google text-danger"></i> Google
                 </button>
             </div>
-            <div class="col-6">
+            <div class="col-12 col-sm-6">
                 <button id="appleBtn" type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
                     <i class="fa-brands fa-apple"></i> Apple
                 </button>
@@ -419,7 +436,7 @@
             }
         });
     </script>
-<a href="index.html" class="btn btn-sm btn-outline-primary rounded-pill px-3" style="position:fixed; top:1rem; left:1rem;"><i class="fa-solid fa-house me-1"></i>Home</a>
+<a href="index.html" class="btn btn-sm btn-outline-primary rounded-pill px-3" style="position:fixed; top:1rem; left:1rem; z-index:10;"><i class="fa-solid fa-house me-1"></i>Home</a>
 <script>
 // index.html's Sign Up button lands on the Create Account tab
 if (location.hash === "#signup") document.getElementById("register-tab").click();

@@ -37,11 +37,12 @@
         script.onload = () => {
             google.accounts.id.initialize({ client_id: clientId, callback: signedIn });
             const holder = document.createElement("div");
-            holder.className = "d-flex justify-content-center";
+            holder.className = "d-flex justify-content-center w-100 overflow-hidden";
             google_.replaceWith(holder);
+            const targetWidth = Math.max(180, Math.min(holder.clientWidth || 260, 400));
             google.accounts.id.renderButton(holder, {
                 theme: "outline", size: "large", text: "continue_with",
-                width: Math.max(200, Math.min(holder.clientWidth, 400))
+                width: targetWidth
             });
             ready = true;
         };
