@@ -647,7 +647,45 @@
     };
 
     /* ==========================================================================
-       11. DOM Ready Initializer
+       11. Responsive Table Data-Label Sync (for Stacked Mobile Cards)
+       ========================================================================== */
+    function initResponsiveTables() {
+        document.querySelectorAll('.table-responsive').forEach(wrapper => {
+            if (!wrapper.hasAttribute('tabindex')) wrapper.setAttribute('tabindex', '0');
+            if (!wrapper.hasAttribute('role')) wrapper.setAttribute('role', 'region');
+            if (!wrapper.hasAttribute('aria-label')) wrapper.setAttribute('aria-label', 'Data table');
+
+            const table = wrapper.querySelector('table');
+            if (!table) return;
+
+            const syncLabels = () => {
+                const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+                if (!headers.length) return;
+                table.querySelectorAll('tbody tr').forEach(tr => {
+                    const cells = tr.querySelectorAll('td');
+                    cells.forEach((td, idx) => {
+                        if (td.hasAttribute('colspan')) {
+                            td.removeAttribute('data-label');
+                            return;
+                        }
+                        if (headers[idx] && !td.getAttribute('data-label')) {
+                            td.setAttribute('data-label', headers[idx]);
+                        }
+                    });
+                });
+            };
+
+            syncLabels();
+            const tbody = table.querySelector('tbody');
+            if (tbody && typeof MutationObserver !== 'undefined') {
+                const observer = new MutationObserver(syncLabels);
+                observer.observe(tbody, { childList: true, subtree: true });
+            }
+        });
+    }
+
+    /* ==========================================================================
+       12. DOM Ready Initializer
        ========================================================================== */
     document.addEventListener('DOMContentLoaded', () => {
         initTheme();
@@ -655,6 +693,7 @@
         initSidebarControls();
         highlightActiveNavLink();
         initNotificationBell();
+        initResponsiveTables();
 
         // Bind any logout buttons with data-action="logout"
         document.querySelectorAll('[data-action="logout"]').forEach(btn => {

@@ -906,3 +906,129 @@ p {
 }
 .sidebar-brand-icon i, .brand-logo-icon i { display: none; }
 .brand-logo-icon { width: 96px !important; height: 96px !important; border-radius: 22px !important; }
+
+/* ==========================================================================
+   Mobile & Form-Factor Adaptation
+   ========================================================================== */
+img, video {
+    max-inline-size: 100%;
+    block-size: auto;
+}
+
+body {
+    overflow-wrap: break-word;
+}
+
+.page-actions .btn,
+.btn-nowrap {
+    white-space: nowrap;
+}
+
+/* Responsive container-aware tables (stacked cards on narrow containers) */
+.table-responsive {
+    container-type: inline-size;
+}
+
+@container (width < 560px) {
+    .table-responsive .table,
+    .table-responsive .table thead,
+    .table-responsive .table tbody,
+    .table-responsive .table tr,
+    .table-responsive .table td {
+        display: block;
+    }
+
+    .table-responsive .table thead {
+        display: none;
+    }
+
+    .table-responsive .table tbody tr {
+        border: 1px solid var(--card-border);
+        border-radius: 0.75rem;
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 0.65rem;
+        background-color: var(--app-bg);
+    }
+
+    .table-responsive .table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .table-responsive .table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.38rem 0;
+        border-bottom: 1px solid var(--card-border);
+        text-align: right !important;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .table-responsive .table tbody td:last-child {
+        border-bottom: none;
+    }
+
+    .table-responsive .table tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    .table-responsive .table tbody tr:has(td[colspan]) {
+        border: none;
+        background: transparent;
+        padding: 0.5rem 0;
+        margin-bottom: 0;
+    }
+
+    .table-responsive .table tbody td[colspan] {
+        display: block;
+        width: 100%;
+        text-align: center !important;
+        border-bottom: none;
+    }
+
+    .table-responsive .table tbody td[colspan]::before {
+        display: none;
+        content: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .app-navbar {
+        padding: 0 0.85rem;
+        height: 60px;
+    }
+
+    .navbar-actions {
+        gap: 0.45rem;
+    }
+
+    .content-container {
+        padding: 1rem 0.85rem;
+    }
+
+    .card.p-4,
+    .history-card.p-3,
+    .history-card.p-xl-4 {
+        padding: 1rem !important;
+    }
+
+    h2, .h2, .page-title {
+        font-size: 1.45rem !important;
+    }
+}
+
+@media (pointer: coarse) {
+    .nav-icon-btn {
+        width: 42px;
+        height: 42px;
+    }
+}
