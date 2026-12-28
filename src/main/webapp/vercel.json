@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/:path*", "destination": "https://spendspace-api.onrender.com/:path*" }
+    { "source": "/:path*", "destination": "https://spendspace-api-ydc9.onrender.com/:path*" }
   ]
 }
