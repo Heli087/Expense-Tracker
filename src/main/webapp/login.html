@@ -217,12 +217,12 @@
 
         <div class="row g-2">
             <div class="col-6">
-                <button type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
+                <button id="googleBtn" type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
                     <i class="fa-brands fa-google text-danger"></i> Google
                 </button>
             </div>
             <div class="col-6">
-                <button type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
+                <button id="appleBtn" type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
                     <i class="fa-brands fa-apple"></i> Apple
                 </button>
             </div>
@@ -424,5 +424,6 @@
 // index.html's Sign Up button lands on the Create Account tab
 if (location.hash === "#signup") document.getElementById("register-tab").click();
 </script>
+<script src="JS/social.js"></script>
 </body>
 </html>
