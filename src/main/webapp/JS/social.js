@@ -28,7 +28,7 @@
         }
     }
 
-    // When a client ID is configured, Google's own button replaces the placeholder
+    // When a client ID is configured, overlay Google's official button transparently over our styled button
     async function start() {
         const { clientId } = await (await fetch("GoogleLoginServlet")).json();
         if (!clientId) return;
@@ -36,11 +36,13 @@
         script.src = "https://accounts.google.com/gsi/client";
         script.onload = () => {
             google.accounts.id.initialize({ client_id: clientId, callback: signedIn });
-            const holder = document.createElement("div");
-            holder.className = "d-flex justify-content-center w-100 overflow-hidden";
-            google_.replaceWith(holder);
-            const targetWidth = Math.max(180, Math.min(holder.clientWidth || 260, 400));
-            google.accounts.id.renderButton(holder, {
+            const wrap = document.getElementById("googleBtnWrap") || google_.parentElement;
+            const overlay = document.createElement("div");
+            overlay.className = "gsi-overlay";
+            overlay.setAttribute("aria-label", "Continue with Google");
+            wrap.appendChild(overlay);
+            const targetWidth = Math.max(200, Math.min(wrap.clientWidth || 260, 400));
+            google.accounts.id.renderButton(overlay, {
                 theme: "outline", size: "large", text: "continue_with",
                 width: targetWidth
             });

@@ -111,6 +111,37 @@
             background-color: var(--bs-tertiary-bg);
             color: var(--bs-secondary-color);
         }
+        .social-btn-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .social-auth-btn {
+            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .social-btn-wrap:hover .social-auth-btn,
+        .social-auth-btn:hover {
+            background-color: var(--app-primary-subtle, rgba(91, 63, 224, 0.12));
+            border-color: var(--app-primary, #5b3fe0);
+            color: var(--text-main, #17133a);
+            box-shadow: 0 4px 12px rgba(91, 63, 224, 0.18);
+            transform: translateY(-1px);
+        }
+        .social-btn-wrap:active .social-auth-btn,
+        .social-auth-btn:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 2px 6px rgba(91, 63, 224, 0.15);
+        }
+        .gsi-overlay {
+            position: absolute;
+            inset: 0;
+            opacity: 0.001;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+        }
     </style>
 </head>
 <body data-no-auth="true">
@@ -234,12 +265,14 @@
 
         <div class="row g-2">
             <div class="col-12 col-sm-6">
-                <button id="googleBtn" type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
-                    <i class="fa-brands fa-google text-danger"></i> Google
-                </button>
+                <div class="social-btn-wrap" id="googleBtnWrap">
+                    <button id="googleBtn" type="button" class="btn btn-outline-secondary social-auth-btn w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
+                        <i class="fa-brands fa-google text-danger"></i> Google
+                    </button>
+                </div>
             </div>
             <div class="col-12 col-sm-6">
-                <button id="appleBtn" type="button" class="btn btn-outline-secondary w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
+                <button id="appleBtn" type="button" class="btn btn-outline-secondary social-auth-btn w-100 py-2 small fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2">
                     <i class="fa-brands fa-apple"></i> Apple
                 </button>
             </div>
