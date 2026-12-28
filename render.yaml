@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: expense-tracker-api
+    name: spendspace-api
     runtime: docker
     plan: free
     region: singapore

@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker - Know where your money goes</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>SpendSpace - Plan Better. Spend Smarter.</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/bootstrap-layout.css?v=summer" rel="stylesheet">
+    <link href="css/bootstrap-layout.css?v=brand" rel="stylesheet">
     <style>
         .home-wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
         .home-nav { position: sticky; top: 0; z-index: 10; background: var(--navbar-bg); border-bottom: 1px solid var(--navbar-border); backdrop-filter: blur(12px); }
@@ -16,7 +17,7 @@
         .hero { text-align: center; padding: 4.5rem 0 2.5rem; }
         .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem) !important; font-weight: 800; }
         .hero p { max-width: 620px; margin: 1rem auto 2rem; font-size: 1.1rem; color: var(--text-muted); }
-        .shot { display: block; width: 100%; height: auto; border: 1px solid var(--card-border); border-radius: 1rem; box-shadow: 0 18px 50px rgba(4, 30, 48, 0.25); }
+        .shot { display: block; width: 100%; height: auto; border: 1px solid var(--card-border); border-radius: 1rem; box-shadow: 0 18px 50px rgba(7, 5, 28, 0.25); }
         .section { padding: 3.5rem 0 0; }
         .section-title { text-align: center; margin-bottom: 2rem; }
         .feature-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem;
@@ -31,7 +32,7 @@
         h1, h2, h4, h5, .home-brand, .step { font-family: 'Outfit', sans-serif; letter-spacing: -0.01em; }
         h2.section-title { font-size: 2.1rem !important; }
         .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4.4rem) !important; line-height: 1.08; }
-        .flow { background: linear-gradient(90deg, #00b4d8, #2ec4a6, #4f8df7, #00b4d8); background-size: 300% 100%;
+        .flow { background: linear-gradient(90deg, #8b5cf6, #14c8b4, #4f6ef7, #8b5cf6); background-size: 300% 100%;
             -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 7s linear infinite; }
         .kicker { display: inline-block; padding: 0.35rem 0.9rem; margin-bottom: 1.25rem; border-radius: 50rem; font-size: 0.85rem; font-weight: 600;
             background: var(--app-primary-subtle); color: var(--app-primary); }
@@ -39,13 +40,13 @@
         /* soft drifting colour blobs behind the hero */
         .hero { position: relative; isolation: isolate; }
         .blob { position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: 0.35; pointer-events: none; animation: drift 14s ease-in-out infinite alternate; }
-        .blob-a { width: 300px; height: 300px; left: 0; top: 30px; background: #00b4d8; }
-        .blob-b { width: 260px; height: 260px; right: 0; top: 120px; background: #2ec4a6; animation-delay: -7s; }
+        .blob-a { width: 300px; height: 300px; left: 0; top: 30px; background: #8b5cf6; }
+        .blob-b { width: 260px; height: 260px; right: 0; top: 120px; background: #14c8b4; animation-delay: -7s; }
 
         /* rupee, piggy bank and chart icons bobbing beside the headline */
         .float-icon { position: absolute; width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
             font-size: 1.35rem; background: var(--card-bg); border: 1px solid var(--card-border); color: var(--app-primary);
-            box-shadow: 0 10px 25px rgba(4, 30, 48, 0.18); animation: bob 4.5s ease-in-out infinite; }
+            box-shadow: 0 10px 25px rgba(7, 5, 28, 0.18); animation: bob 4.5s ease-in-out infinite; }
 
         /* entrance on load, then reveal on scroll */
         .hero > :not(.blob):not(.float-icon) { animation: rise 0.8s cubic-bezier(.2,.7,.2,1) both; }
@@ -57,14 +58,39 @@
 
         /* hover */
         .home-wrap .card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
-        .home-wrap .card:hover { transform: translateY(-6px); border-color: var(--app-primary); box-shadow: 0 16px 34px rgba(4, 30, 48, 0.18); }
+        .home-wrap .card:hover { transform: translateY(-6px); border-color: var(--app-primary); box-shadow: 0 16px 34px rgba(7, 5, 28, 0.18); }
         .feature-icon { transition: transform 0.3s ease; }
         .card:hover .feature-icon { transform: rotate(-8deg) scale(1.15); }
-        .shot-frame { overflow: hidden; border-radius: 1rem; box-shadow: 0 18px 50px rgba(4, 30, 48, 0.25); }
+        .shot-frame { overflow: hidden; border-radius: 1rem; box-shadow: 0 18px 50px rgba(7, 5, 28, 0.25); }
         .shot-frame .shot { box-shadow: none; transition: transform 0.5s ease; }
         .shot-frame:hover .shot { transform: scale(1.035); }
         .btn-lg { transition: transform 0.2s ease, filter 0.2s ease; }
         .btn-lg:hover { transform: translateY(-3px); }
+
+        /* section headings and "A look inside", in the logo's violet, blue and teal */
+        :root { --logo-text: linear-gradient(100deg, #6d28d9, #2563eb 45%, #0f766e 75%, #6d28d9); --logo-copy: #4c3f91; }
+        [data-bs-theme="dark"] { --logo-text: linear-gradient(100deg, #c084fc, #6c8cff 45%, #2ee6d0 75%, #c084fc); --logo-copy: #bdb4f5; }
+        h2.section-title, .look-text h4 { font-family: 'Sora', sans-serif; font-weight: 800; background: var(--logo-text); background-size: 250% 100%;
+            -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s linear infinite; }
+        h2.section-title { display: table; margin-left: auto; margin-right: auto; padding-bottom: 0.9rem; position: relative; font-size: clamp(2rem, 4.5vw, 2.8rem) !important; }
+        h2.section-title::after { content: ""; position: absolute; left: 25%; right: 25%; bottom: 0; height: 4px; border-radius: 4px;
+            background: linear-gradient(90deg, #8b3dff, #4f6ef7, #2ee6d0); box-shadow: 0 0 16px rgba(139, 61, 255, 0.7); }
+        h2.section-title.reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
+
+        .look-text { position: relative; padding: 1.75rem; border-radius: 1.25rem; border: 1px solid transparent;
+            background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+                        linear-gradient(140deg, #8b3dff, rgba(79, 110, 247, 0.25) 50%, #2ee6d0) border-box;
+            box-shadow: 0 14px 40px rgba(124, 58, 237, 0.18); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .look-text:hover { transform: translateY(-6px); box-shadow: 0 20px 55px rgba(124, 58, 237, 0.4); }
+        .look-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-bottom: 1.1rem; border-radius: 16px;
+            font-size: 1.3rem; color: #fff; background: linear-gradient(135deg, #8b3dff, #4f56f0 55%, #14b8a6); box-shadow: 0 8px 22px rgba(124, 58, 237, 0.45);
+            transition: transform 0.3s ease; }
+        .look-text:hover .look-icon { transform: rotate(-8deg) scale(1.12); }
+        .look-text h4 { font-size: 1.9rem !important; margin-bottom: 0.6rem; }
+        .look-text p { margin: 0; font-size: 1.08rem; line-height: 1.7; font-weight: 500; color: var(--logo-copy); }
+        .section .shot-frame { border: 1px solid rgba(139, 92, 246, 0.45); transition: box-shadow 0.4s ease; }
+        .section .shot-frame:hover { box-shadow: 0 0 0 1px #8b5cf6, 0 22px 60px rgba(124, 58, 237, 0.45); }
+        .section .shot-frame .shot { border: 0; }
 
         @keyframes flow { to { background-position: 300% 0; } }
         @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
@@ -85,7 +111,7 @@
     <div class="home-wrap">
         <a href="index.html" class="home-brand">
             <span class="sidebar-brand-icon"><i class="fa-solid fa-wallet"></i></span>
-            <span class="d-none d-sm-inline">Expense Tracker</span>
+            <span class="d-none d-sm-inline">SpendSpace</span>
         </a>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="nav-icon-btn" id="themeToggle" title="Toggle Light/Dark Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
@@ -105,13 +131,13 @@
         <span class="float-icon" style="right:5%; top:4.5rem; animation-delay:-1.5s;"><i class="fa-solid fa-piggy-bank"></i></span>
         <span class="float-icon" style="right:13%; bottom:1rem; animation-delay:-3s;"><i class="fa-solid fa-chart-column"></i></span>
         <span class="kicker"><i class="fa-solid fa-sun me-1"></i> Your money, made simple</span>
-        <h1>Know where your<br><span class="flow">money goes</span></h1>
-        <p>Expense Tracker keeps your income and spending in one place, warns you before you cross your budget and shows your year in simple charts.</p>
+        <h1>Plan Better.<br><span class="flow">Spend Smarter.</span></h1>
+        <p>SpendSpace keeps your income and spending in one place, warns you before you cross your budget and shows your year in simple charts.</p>
         <a href="login.html#signup" class="btn btn-primary btn-lg rounded-pill px-4" data-signed-out>Get started</a>
         <a href="dashboard.html" class="btn btn-primary btn-lg rounded-pill px-4 d-none" data-signed-in>Open Dashboard</a>
     </section>
 
-    <div class="shot-frame"><img class="shot" src="images/dashboard.jpg" width="972" height="608" alt="Dashboard with income, expenses, money left and budget"></div>
+    <div class="shot-frame"><img class="shot" src="images/dashboard.jpg?v=2" width="972" height="608" alt="Dashboard with income, expenses, money left and budget"></div>
 
     <section class="section">
         <h2 class="fw-bold section-title">What you can do</h2>
@@ -132,14 +158,14 @@
     </section>
 
     <section class="section">
-        <h2 class="fw-bold section-title">A look inside</h2>
+        <h2 class="fw-bold section-title">A look <span>inside</span></h2>
         <div class="row g-4 align-items-center">
-            <div class="col-lg-4"><h4 class="fw-bold">Expenses</h4><p class="text-muted mb-0">Every entry in one list, newest first. Edit or delete any of them.</p></div>
-            <div class="col-lg-8"><div class="shot-frame"><img class="shot" src="images/expenses.jpg" width="972" height="608" loading="lazy" alt="List of income and expense entries"></div></div>
-            <div class="col-lg-8 order-last order-lg-0"><div class="shot-frame"><img class="shot" src="images/budgets.jpg" width="972" height="608" loading="lazy" alt="Monthly budget with category limits"></div></div>
-            <div class="col-lg-4"><h4 class="fw-bold">Budgets</h4><p class="text-muted mb-0">See what you have spent, what is left and which category is over its limit.</p></div>
-            <div class="col-lg-4"><h4 class="fw-bold">Reports</h4><p class="text-muted mb-0">Charts for the whole financial year, ready to print.</p></div>
-            <div class="col-lg-8"><div class="shot-frame"><img class="shot" src="images/reports.jpg" width="972" height="608" loading="lazy" alt="Charts of monthly income and expenses"></div></div>
+            <div class="col-lg-4"><div class="look-text"><span class="look-icon"><i class="fa-solid fa-receipt"></i></span><h4>Expenses</h4><p>Every entry in one list, newest first. Edit or delete any of them.</p></div></div>
+            <div class="col-lg-8"><div class="shot-frame"><img class="shot" src="images/expenses.jpg?v=2" width="972" height="608" loading="lazy" alt="List of income and expense entries"></div></div>
+            <div class="col-lg-8 order-last order-lg-0"><div class="shot-frame"><img class="shot" src="images/budgets.jpg?v=2" width="972" height="608" loading="lazy" alt="Monthly budget with category limits"></div></div>
+            <div class="col-lg-4"><div class="look-text"><span class="look-icon"><i class="fa-solid fa-bullseye"></i></span><h4>Budgets</h4><p>See what you have spent, what is left and which category is over its limit.</p></div></div>
+            <div class="col-lg-4"><div class="look-text"><span class="look-icon"><i class="fa-solid fa-chart-pie"></i></span><h4>Reports</h4><p>Charts for the whole financial year, ready to print.</p></div></div>
+            <div class="col-lg-8"><div class="shot-frame"><img class="shot" src="images/reports.jpg?v=2" width="972" height="608" loading="lazy" alt="Charts of monthly income and expenses"></div></div>
         </div>
     </section>
 
@@ -152,7 +178,7 @@
         </div>
     </section>
 
-    <footer class="text-center text-muted small py-5">© 2026 Expense Tracker. Screenshots show sample data.</footer>
+    <footer class="text-center text-muted small py-5">© 2026 SpendSpace. Screenshots show sample data.</footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

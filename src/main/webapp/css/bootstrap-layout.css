@@ -1,20 +1,20 @@
 /* ==========================================================================
-   Expense Tracker - Modern Financial Application Design System
+   SpendSpace - Modern Financial Application Design System
    Summer Palette, Full Dark Mode Contrast, Accessible Typography
    ========================================================================== */
 
 :root,
 [data-bs-theme="light"] {
     /* Brand Colors: Summer ocean */
-    --app-primary: #0b7a99;
-    --app-primary-hover: #095f78;
-    --app-primary-rgb: 11, 122, 153;
-    --app-primary-subtle: #e2f6fb;
-    --app-primary-border: #aee3ee;
+    --app-primary: #5b3fe0;
+    --app-primary-hover: #4a2fc4;
+    --app-primary-rgb: 91, 63, 224;
+    --app-primary-subtle: #efebff;
+    --app-primary-border: #cfc4fb;
 
     /* Secondary Accent */
-    --app-accent: #00897b;
-    --app-accent-subtle: #eef8ff;
+    --app-accent: #0d9488;
+    --app-accent-subtle: #eef4ff;
 
     /* Semantic Financial Indicators */
     --soft-success: #0a8a5f;
@@ -37,33 +37,33 @@
 
     --soft-info: #0369a1;
     --soft-info-hover: #075985;
-    --soft-info-bg: #eef8ff;
+    --soft-info-bg: #eef4ff;
     --soft-info-border: #bfe3fb;
     --soft-info-text: #0c4a6e;
 
     /* Surfaces & Neutrals */
-    --app-bg: #effaff;
+    --app-bg: #f6f5fe;
     --sidebar-bg: #ffffff;
-    --sidebar-border: #d3ecf4;
+    --sidebar-border: #e4e1f6;
     --navbar-bg: rgba(255, 255, 255, 0.92);
-    --navbar-border: #d3ecf4;
+    --navbar-border: #e4e1f6;
     --card-bg: #ffffff;
-    --card-border: #d3ecf4;
-    --card-hover-border: #c5e4ef;
-    --card-shadow: 0 1px 3px rgba(11, 52, 70, 0.04), 0 4px 14px rgba(11, 52, 70, 0.03);
+    --card-border: #e4e1f6;
+    --card-hover-border: #d3cef1;
+    --card-shadow: 0 1px 3px rgba(23, 19, 58, 0.04), 0 4px 14px rgba(23, 19, 58, 0.03);
 
     /* Typography */
-    --text-main: #0b3446;
-    --text-secondary: #1e4f66;
-    --text-muted: #4f7385;
-    --text-light: #93bed0;
+    --text-main: #17133a;
+    --text-secondary: #37325e;
+    --text-muted: #625d85;
+    --text-light: #a8a3c8;
 
     /* Input & Interactive */
     --input-bg: #ffffff;
-    --input-border: #c5e4ef;
-    --input-focus-border: #0b7a99;
-    --input-text: #0b3446;
-    --input-placeholder: #93bed0;
+    --input-border: #d3cef1;
+    --input-focus-border: #5b3fe0;
+    --input-text: #17133a;
+    --input-placeholder: #a8a3c8;
 
     --sidebar-width: 260px;
     --border-radius-card: 1rem;
@@ -72,14 +72,14 @@
 
 [data-bs-theme="dark"] {
     /* Brand Colors: Summer cool tones in dark mode */
-    --app-primary: #3fcfe0;
-    --app-primary-hover: #7fe3ee;
-    --app-primary-rgb: 63, 207, 224;
-    --app-primary-subtle: rgba(63, 207, 224, 0.16);
-    --app-primary-border: rgba(63, 207, 224, 0.35);
+    --app-primary: #a78bfa;
+    --app-primary-hover: #c4b0ff;
+    --app-primary-rgb: 167, 139, 250;
+    --app-primary-subtle: rgba(167, 139, 250, 0.16);
+    --app-primary-border: rgba(167, 139, 250, 0.35);
 
-    --app-accent: #6fd3ff;
-    --app-accent-subtle: rgba(111, 211, 255, 0.15);
+    --app-accent: #5ab0ff;
+    --app-accent-subtle: rgba(90, 176, 255, 0.15);
 
     /* Semantic Financial Indicators */
     --soft-success: #5ee0a8;
@@ -100,35 +100,35 @@
     --soft-warning-border: rgba(245, 158, 11, 0.3);
     --soft-warning-text: #fcd34d;
 
-    --soft-info: #6fd3ff;
-    --soft-info-hover: #a5e2ff;
-    --soft-info-bg: rgba(111, 211, 255, 0.16);
-    --soft-info-border: rgba(111, 211, 255, 0.3);
-    --soft-info-text: #a5e2ff;
+    --soft-info: #5ab0ff;
+    --soft-info-hover: #a9d2ff;
+    --soft-info-bg: rgba(90, 176, 255, 0.16);
+    --soft-info-border: rgba(90, 176, 255, 0.3);
+    --soft-info-text: #a9d2ff;
 
     /* Surfaces & Neutrals */
-    --app-bg: #061a2b;
-    --sidebar-bg: #0a2237;
-    --sidebar-border: #163a55;
-    --navbar-bg: rgba(10, 34, 55, 0.92);
-    --navbar-border: #163a55;
-    --card-bg: #0e2b43;
-    --card-border: #1c4463;
-    --card-hover-border: #2f6d92;
+    --app-bg: #07051c;
+    --sidebar-bg: #0d0a29;
+    --sidebar-border: #241f4f;
+    --navbar-bg: rgba(13, 10, 41, 0.92);
+    --navbar-border: #241f4f;
+    --card-bg: #121030;
+    --card-border: #2a2662;
+    --card-hover-border: #5546b4;
     --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 
     /* Typography with High Contrast */
-    --text-main: #effaff;
-    --text-secondary: #c5e4ef;
-    --text-muted: #93bed0;
-    --text-light: #4f7385;
+    --text-main: #f4f2ff;
+    --text-secondary: #d0ccef;
+    --text-muted: #9e99c6;
+    --text-light: #5f5a89;
 
     /* Input & Interactive */
-    --input-bg: #0e2b43;
-    --input-border: #255577;
-    --input-focus-border: #3fcfe0;
-    --input-text: #effaff;
-    --input-placeholder: #4f7385;
+    --input-bg: #121030;
+    --input-border: #353072;
+    --input-focus-border: #a78bfa;
+    --input-text: #f4f2ff;
+    --input-placeholder: #5f5a89;
 }
 
 body {
@@ -246,13 +246,13 @@ p {
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--app-primary), #095f78);
+    background: linear-gradient(135deg, var(--app-primary), #4a2fc4);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
-    box-shadow: 0 4px 12px rgba(11, 122, 153, 0.25);
+    box-shadow: 0 4px 12px rgba(91, 63, 224, 0.25);
 }
 
 .sidebar-brand-title {
@@ -323,7 +323,7 @@ p {
     color: #ffffff !important;
     background-color: var(--app-primary);
     font-weight: 600;
-    box-shadow: 0 4px 12px rgba(11, 122, 153, 0.25);
+    box-shadow: 0 4px 12px rgba(91, 63, 224, 0.25);
 }
 
 .sidebar-nav .nav-link.active i {
@@ -350,14 +350,14 @@ p {
 }
 
 .sidebar-user-pill:hover {
-    background-color: rgba(11, 122, 153, 0.15);
+    background-color: rgba(91, 63, 224, 0.15);
 }
 
 .sidebar-user-avatar {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--app-primary), #00897b);
+    background: linear-gradient(135deg, var(--app-primary), #0d9488);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -534,7 +534,7 @@ p {
     background-color: var(--app-primary);
     border-color: var(--app-primary);
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(11, 122, 153, 0.25);
+    box-shadow: 0 2px 6px rgba(91, 63, 224, 0.25);
     font-weight: 500;
 }
 .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
@@ -766,11 +766,11 @@ p {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(110, 180, 205, 0.25);
+    background: rgba(140, 125, 220, 0.25);
     border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(110, 180, 205, 0.45);
+    background: rgba(140, 125, 220, 0.45);
 }
 
 /* ==========================================================================
@@ -849,7 +849,7 @@ p {
 }
 
 /* ==========================================================================
-   Summer palette: ocean blue and teal, mint for money in, coral for money out
+   Logo palette: navy, violet, blue and teal, mint for money in, coral for money out
    ========================================================================== */
 :root, [data-bs-theme="light"], [data-bs-theme="dark"] {
     --bs-primary: var(--app-primary);
@@ -859,16 +859,16 @@ p {
     --bs-link-hover-color: var(--app-primary-hover);
 }
 :root, [data-bs-theme="light"] {
-    --brand-gradient: linear-gradient(135deg, #0077b6 0%, #00897b 100%);
+    --brand-gradient: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
     --on-brand: #ffffff;
     --bs-success-rgb: 10, 138, 95; --bs-danger-rgb: 214, 61, 92; --bs-info-rgb: 3, 105, 161;
-    --bs-tertiary-bg: #e6f6fb; --bs-tertiary-bg-rgb: 230, 246, 251;
+    --bs-tertiary-bg: #efecfc; --bs-tertiary-bg-rgb: 239, 236, 252;
 }
 [data-bs-theme="dark"] {
-    --brand-gradient: linear-gradient(135deg, #6ff0e0 0%, #52b6ff 100%);
-    --on-brand: #042433;
-    --bs-success-rgb: 94, 224, 168; --bs-danger-rgb: 255, 148, 162; --bs-info-rgb: 111, 211, 255;
-    --bs-tertiary-bg: #12334d; --bs-tertiary-bg-rgb: 18, 51, 77;
+    --brand-gradient: linear-gradient(135deg, #8b3dff 0%, #4f56f0 55%, #1f7fd6 100%);
+    --on-brand: #ffffff;
+    --bs-success-rgb: 94, 224, 168; --bs-danger-rgb: 255, 148, 162; --bs-info-rgb: 90, 176, 255;
+    --bs-tertiary-bg: #1c1946; --bs-tertiary-bg-rgb: 28, 25, 70;
 }
 
 .btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active,
@@ -881,7 +881,7 @@ p {
 .auth-card .nav-link.active {
     color: var(--on-brand) !important;
 }
-.btn-primary { box-shadow: 0 4px 14px rgba(11, 52, 70, 0.22); }
+.btn-primary { box-shadow: 0 4px 14px rgba(23, 19, 58, 0.22); }
 .btn-primary:hover { filter: brightness(1.06); }
 .btn-outline-primary {
     --bs-btn-color: var(--app-primary);
@@ -896,3 +896,13 @@ p {
 .dropdown-menu { --bs-dropdown-link-active-bg: var(--app-primary); --bs-dropdown-link-active-color: var(--on-brand); }
 .form-check-input:checked { background-color: var(--app-primary); border-color: var(--app-primary); }
 .form-control:focus, .form-select:focus { border-color: var(--app-primary); box-shadow: 0 0 0 0.2rem rgba(var(--app-primary-rgb), 0.25); }
+
+/* Tag line under the SpendSpace name in the sidebar */
+.sidebar-brand-subtitle { font-size: 0.68rem; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+
+/* SpendSpace logo in place of the wallet icon */
+.sidebar-brand-icon, .brand-logo-icon {
+    background: #07041f url("../images/logo.png") center / cover no-repeat !important;
+}
+.sidebar-brand-icon i, .brand-logo-icon i { display: none; }
+.brand-logo-icon { width: 96px !important; height: 96px !important; border-radius: 22px !important; }

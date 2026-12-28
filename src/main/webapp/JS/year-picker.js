@@ -12,7 +12,7 @@
         .fy-picker-btn:hover, .fy-picker-btn.show { color: var(--text-main); border-color: var(--app-primary); }
         .fy-picker-btn > i { font-size: 0.7rem; color: var(--text-muted); }
         .fy-tag { margin-left: 0.5rem; padding: 0.1rem 0.45rem; border-radius: 50rem; font-size: 0.68rem; font-weight: 500;
-            color: var(--text-muted); background: rgba(147, 190, 208, 0.16); }
+            color: var(--text-muted); background: rgba(158, 153, 198, 0.16); }
     `;
     document.head.appendChild(style);
 
@@ -71,5 +71,5 @@
         draw();
     }
 
-    document.querySelectorAll("#reportFySelect, #budgetFySelect, #budgetMonthSelect, #selCurrency, #dashFySelect, #searchFy, #filterType, #filterYear, #filterSort").forEach(enhance);
+    document.querySelectorAll("#reportFySelect, #budgetFySelect, #budgetMonthSelect, #selCurrency, #selCountry, #dashFySelect, #searchFy, #filterType, #filterYear, #filterSort").forEach(enhance);
 })();

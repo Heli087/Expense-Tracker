@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial Reports - Expense Tracker</title>
+    <title>Financial Reports - SpendSpace</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
 
     <!-- Google Font: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +13,7 @@
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Shared Bootstrap Layout CSS -->
-    <link href="css/bootstrap-layout.css?v=summer" rel="stylesheet">
+    <link href="css/bootstrap-layout.css?v=brand" rel="stylesheet">
     <!-- Chart.js for Data Visualization -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -26,8 +27,8 @@
                 <i class="fa-solid fa-wallet"></i>
             </div>
             <div>
-                <div class="sidebar-brand-title">Expense Tracker</div>
-                <div class="sidebar-brand-subtitle">Personal Finance</div>
+                <div class="sidebar-brand-title">SpendSpace</div>
+                <div class="sidebar-brand-subtitle">Plan Better. Spend Smarter.</div>
             </div>
         </a>
 
@@ -689,8 +690,8 @@ function getMonthsForCurrentYear() {
 
 function renderAllCharts() {
     const isDark = document.documentElement.getAttribute("data-bs-theme") === "dark";
-    const textColor = isDark ? "#c5e4ef" : "#356277";
-    const gridColor = isDark ? "rgba(147, 190, 208, 0.12)" : "rgba(147, 190, 208, 0.18)";
+    const textColor = isDark ? "#d0ccef" : "#4a4578";
+    const gridColor = isDark ? "rgba(158, 153, 198, 0.12)" : "rgba(158, 153, 198, 0.18)";
     const sym = window.getUserCurrencySymbol();
 
     const months = getMonthsForCurrentYear();
@@ -769,10 +770,10 @@ function renderAllCharts() {
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: isDark ? '#103f54' : '#ffffff',
-                            titleColor: isDark ? '#effaff' : '#0b3446',
-                            bodyColor: isDark ? '#6fd3ff' : '#0b7a99',
-                            borderColor: isDark ? '#1e4f66' : '#d3ecf4',
+                            backgroundColor: isDark ? '#231f4f' : '#ffffff',
+                            titleColor: isDark ? '#f4f2ff' : '#17133a',
+                            bodyColor: isDark ? '#2dd4bf' : '#5b3fe0',
+                            borderColor: isDark ? '#37325e' : '#e4e1f6',
                             borderWidth: 1,
                             padding: 10,
                             boxPadding: 4,
@@ -819,7 +820,7 @@ function renderAllCharts() {
             if (categoryDoughnutChart) { categoryDoughnutChart.destroy(); categoryDoughnutChart = null; }
 
             const palette = [
-                "#3fcfe0", "#ff6b81", "#22c58b", "#f59e0b", "#3fcfe0",
+                "#a78bfa", "#ff6b81", "#22c58b", "#f59e0b", "#a78bfa",
                 "#ff8c69", "#4cc9a0", "#f97316", "#ffd166", "#0077b6"
             ];
 
@@ -836,7 +837,7 @@ function renderAllCharts() {
                         data: catAmounts,
                         backgroundColor: bgColors,
                         borderWidth: 2,
-                        borderColor: isDark ? "#0e2b43" : "#ffffff",
+                        borderColor: isDark ? "#121030" : "#ffffff",
                         hoverOffset: 6
                     }]
                 },
@@ -855,10 +856,10 @@ function renderAllCharts() {
                             }
                         },
                         tooltip: {
-                            backgroundColor: isDark ? '#103f54' : '#ffffff',
-                            titleColor: isDark ? '#effaff' : '#0b3446',
-                            bodyColor: isDark ? '#6fd3ff' : '#0b7a99',
-                            borderColor: isDark ? '#1e4f66' : '#d3ecf4',
+                            backgroundColor: isDark ? '#231f4f' : '#ffffff',
+                            titleColor: isDark ? '#f4f2ff' : '#17133a',
+                            bodyColor: isDark ? '#2dd4bf' : '#5b3fe0',
+                            borderColor: isDark ? '#37325e' : '#e4e1f6',
                             borderWidth: 1,
                             padding: 10,
                             callbacks: {
@@ -905,7 +906,7 @@ function renderAllCharts() {
                         backgroundColor: isDark ? "rgba(255, 107, 129, 0.15)" : "rgba(214, 61, 92, 0.08)",
                         borderWidth: 3,
                         pointBackgroundColor: isDark ? "#ff6b81" : "#d63d5c",
-                        pointBorderColor: isDark ? "#0e2b43" : "#ffffff",
+                        pointBorderColor: isDark ? "#121030" : "#ffffff",
                         pointBorderWidth: 2,
                         pointRadius: 4,
                         pointHoverRadius: 6,
@@ -920,10 +921,10 @@ function renderAllCharts() {
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: isDark ? '#103f54' : '#ffffff',
-                            titleColor: isDark ? '#effaff' : '#0b3446',
+                            backgroundColor: isDark ? '#231f4f' : '#ffffff',
+                            titleColor: isDark ? '#f4f2ff' : '#17133a',
                             bodyColor: isDark ? '#ff94a2' : '#d63d5c',
-                            borderColor: isDark ? '#1e4f66' : '#d3ecf4',
+                            borderColor: isDark ? '#37325e' : '#e4e1f6',
                             borderWidth: 1,
                             padding: 10,
                             callbacks: {

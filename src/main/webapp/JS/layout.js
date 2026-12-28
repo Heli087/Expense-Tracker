@@ -1,5 +1,5 @@
 /**
- * Expense Tracker - Shared Layout, Theme, Currency & Session Management
+ * SpendSpace - Shared Layout, Theme, Currency & Session Management
  */
 
 (function () {

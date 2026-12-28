@@ -1,5 +1,5 @@
 -- =============================================================================
--- Expense Tracker - Complete Database Schema & Seed Script
+-- SpendSpace - Complete Database Schema & Seed Script
 -- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS expense_tracker;
