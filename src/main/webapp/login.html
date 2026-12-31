@@ -93,20 +93,12 @@
             z-index: 10;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             padding: 0.85rem 1rem;
             pointer-events: none;
         }
         .auth-topbar > * {
             pointer-events: auto;
-        }
-        .home-back-btn {
-            height: 40px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--card-bg, #ffffff);
-            backdrop-filter: blur(8px);
         }
         .theme-toggle-btn {
             width: 40px;
@@ -165,11 +157,8 @@
 </head>
 <body data-no-auth="true">
 
-    <!-- Top Action Bar (Home & Theme Toggle) -->
+    <!-- Top Action Bar (Theme Toggle) -->
     <div class="auth-topbar">
-        <a href="index.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 home-back-btn">
-            <i class="fa-solid fa-house me-1"></i>Home
-        </a>
         <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light and dark mode" title="Toggle theme">
             <i class="fa-solid fa-moon" id="themeIcon"></i>
         </button>
