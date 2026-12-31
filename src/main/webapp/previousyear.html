@@ -20,7 +20,7 @@
 <div class="app-wrapper">
     <!-- ================= SIDEBAR ================= -->
     <aside class="app-sidebar">
-        <a href="home.html" class="sidebar-brand" title="Home">
+        <a href="home" class="sidebar-brand" title="Home">
             <div class="sidebar-brand-icon">
                 <i class="fa-solid fa-wallet"></i>
             </div>
@@ -32,44 +32,44 @@
 
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main</div>
-            <a class="nav-link" href="dashboard.html">
+            <a class="nav-link" href="dashboard">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </a>
-            <a class="nav-link" href="transHistory.html">
+            <a class="nav-link" href="transHistory">
                 <i class="fa-solid fa-receipt"></i>
                 <span>Expenses</span>
             </a>
-            <a class="nav-link" href="budget.html">
+            <a class="nav-link" href="budget">
                 <i class="fa-solid fa-bullseye"></i>
                 <span>Budgets</span>
             </a>
 
             <div class="nav-section-title">Analytics</div>
-            <a class="nav-link" href="reports.html">
+            <a class="nav-link" href="reports">
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Reports</span>
             </a>
-            <a class="nav-link" href="search.html">
+            <a class="nav-link" href="search">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <span>Search</span>
             </a>
 
             <div class="nav-section-title">Financial</div>
-            <a class="nav-link active" href="previousyear.html">
+            <a class="nav-link active" href="previousyear">
                 <i class="fa-solid fa-calendar-days"></i>
                 <span>Financial Years</span>
             </a>
 
             <div class="nav-section-title">Account</div>
-            <a class="nav-link" href="settings.html">
+            <a class="nav-link" href="settings">
                 <i class="fa-solid fa-gear"></i>
                 <span>Settings</span>
             </a>
         </nav>
 
         <div class="sidebar-footer">
-            <a href="settings.html" class="sidebar-user-pill">
+            <a href="settings" class="sidebar-user-pill">
                 <div class="sidebar-user-avatar user-avatar-initial">U</div>
                 <div class="overflow-hidden">
                     <div class="fw-bold small text-truncate" id="sidebarUserName">Loading...</div>
@@ -108,7 +108,7 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end border-0 rounded-4 mt-2">
                         <li><h6 class="dropdown-header" id="navbarUserName">User</h6></li>
-                        <li><a class="dropdown-item py-2" href="settings.html"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
+                        <li><a class="dropdown-item py-2" href="settings"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
                     </ul>
@@ -463,7 +463,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const incomeEl = document.getElementById("deleteFyIncome");
             const warningAlert = document.getElementById("deleteFyWarningAlert");
             const deleteBtn = document.getElementById("confirmDeleteFyBtn");
-            const sym = window.getUserCurrencySymbol ? window.getUserCurrencySymbol() : "₹";
+            const sym = window.getUserCurrencySymbol ? window.getUserCurrencySymbol() : "â‚¹";
 
             if (!fyId) {
                 detailsCard.classList.add("d-none");
@@ -485,7 +485,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const isActive = Boolean(yearObj.isActive);
             const statusText = isActive ? "Active" : (yearObj.status || "Archived");
 
-            periodEl.textContent = `${fromStr} — ${toStr}`;
+            periodEl.textContent = `${fromStr} â€” ${toStr}`;
             statusEl.textContent = statusText;
             spentEl.textContent = `${sym}${spent.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
             incomeEl.textContent = `${sym}${income.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
@@ -661,7 +661,7 @@ function renderYearsView(years) {
                         <span class="badge ${badgeClass} px-3 py-1 rounded-pill">
                             ${statusText}
                         </span>
-                        <span class="text-muted small">${fromStr} — ${toStr}</span>
+                        <span class="text-muted small">${fromStr} â€” ${toStr}</span>
                     </div>
                     <h4 class="fw-bold mb-3">${escapeHtml(name)}</h4>
 
@@ -684,7 +684,7 @@ function renderYearsView(years) {
                 </div>
 
                 <div class="d-flex gap-2">
-                    <a href="search.html?fyId=${fyId}" class="btn btn-outline-primary btn-sm rounded-pill w-100">
+                    <a href="search?fyId=${fyId}" class="btn btn-outline-primary btn-sm rounded-pill w-100">
                         View Details <i class="fa-solid fa-arrow-right ms-1"></i>
                     </a>
                 </div>
@@ -703,7 +703,7 @@ function renderYearsView(years) {
             <td class="text-end fw-semibold" style="color: var(--soft-success);">${window.formatCurrency ? window.formatCurrency(income) : sym + income.toFixed(2)}</td>
             <td class="text-end fw-bold" style="color: ${savings >= 0 ? 'var(--soft-success)' : 'var(--soft-danger)'};">${window.formatCurrency ? ((savings < 0 ? '-' : '') + window.formatCurrency(Math.abs(savings))) : sym + savings.toFixed(2)}</td>
             <td class="text-center text-nowrap">
-                <a href="search.html?fyId=${fyId}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1">
+                <a href="search?fyId=${fyId}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1">
                     Details
                 </a>
             </td>

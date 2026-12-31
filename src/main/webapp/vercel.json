@@ -1,8 +1,18 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     { "source": "/", "destination": "/home.html" },
     { "source": "/home", "destination": "/home.html" },
-    { "source": "/index.html", "destination": "/home.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/budget", "destination": "/budget.html" },
+    { "source": "/categories", "destination": "/categories.html" },
+    { "source": "/previousyear", "destination": "/previousyear.html" },
+    { "source": "/reports", "destination": "/reports.html" },
+    { "source": "/search", "destination": "/search.html" },
+    { "source": "/settings", "destination": "/settings.html" },
+    { "source": "/transaction", "destination": "/transaction.html" },
+    { "source": "/transHistory", "destination": "/transHistory.html" },
     { "source": "/:path*", "destination": "https://spendspace-api-ydc9.onrender.com/:path*" }
   ]
 }

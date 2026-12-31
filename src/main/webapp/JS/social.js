@@ -19,7 +19,7 @@
             });
             const data = await response.json();
             if (data.status === "success") {
-                window.location.href = "dashboard.html";
+                window.location.href = "dashboard";
             } else {
                 say(data.message || "Google sign-in failed.");
             }

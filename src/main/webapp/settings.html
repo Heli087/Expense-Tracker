@@ -28,7 +28,7 @@
 <div class="app-wrapper">
     <!-- ================= SIDEBAR ================= -->
     <aside class="app-sidebar">
-        <a href="home.html" class="sidebar-brand" title="Home">
+        <a href="home" class="sidebar-brand" title="Home">
             <div class="sidebar-brand-icon">
                 <i class="fa-solid fa-wallet"></i>
             </div>
@@ -40,44 +40,44 @@
 
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main</div>
-            <a class="nav-link" href="dashboard.html">
+            <a class="nav-link" href="dashboard">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </a>
-            <a class="nav-link" href="transHistory.html">
+            <a class="nav-link" href="transHistory">
                 <i class="fa-solid fa-receipt"></i>
                 <span>Expenses</span>
             </a>
-            <a class="nav-link" href="budget.html">
+            <a class="nav-link" href="budget">
                 <i class="fa-solid fa-bullseye"></i>
                 <span>Budgets</span>
             </a>
 
             <div class="nav-section-title">Analytics</div>
-            <a class="nav-link" href="reports.html">
+            <a class="nav-link" href="reports">
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Reports</span>
             </a>
-            <a class="nav-link" href="search.html">
+            <a class="nav-link" href="search">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <span>Search</span>
             </a>
 
             <div class="nav-section-title">Financial</div>
-            <a class="nav-link" href="previousyear.html">
+            <a class="nav-link" href="previousyear">
                 <i class="fa-solid fa-calendar-days"></i>
                 <span>Financial Years</span>
             </a>
 
             <div class="nav-section-title">Account</div>
-            <a class="nav-link active" href="settings.html">
+            <a class="nav-link active" href="settings">
                 <i class="fa-solid fa-gear"></i>
                 <span>Settings</span>
             </a>
         </nav>
 
         <div class="sidebar-footer">
-            <a href="settings.html" class="sidebar-user-pill">
+            <a href="settings" class="sidebar-user-pill">
                 <div class="sidebar-user-avatar user-avatar-initial">U</div>
                 <div class="overflow-hidden">
                     <div class="fw-bold small text-truncate" id="sidebarUserName">Loading...</div>
@@ -116,7 +116,7 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end border-0 rounded-4 mt-2">
                         <li><h6 class="dropdown-header" id="navbarUserName">User</h6></li>
-                        <li><a class="dropdown-item py-2" href="settings.html"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
+                        <li><a class="dropdown-item py-2" href="settings"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
                     </ul>
@@ -203,7 +203,7 @@
                                 <div class="col-12 col-md-6">
                                     <label for="selCurrency" class="form-label fw-semibold small text-muted">Currency</label>
                                     <select id="selCurrency" class="form-select" aria-label="Currency" required>
-                                        <option value="INR" data-symbol="₹">Indian Rupee (₹)</option>
+                                        <option value="INR" data-symbol="â‚¹">Indian Rupee (â‚¹)</option>
                                     </select>
                                     <div class="form-text" id="currentRateBadge"></div>
                                 </div>
@@ -234,14 +234,14 @@
 <!-- Profile & Settings Logic -->
 <script>
 const SUPPORTED_CURRENCIES = [
-    { code: 'INR', symbol: '₹', name: 'Indian Rupee', defaultInr: 1.0 },
+    { code: 'INR', symbol: 'â‚¹', name: 'Indian Rupee', defaultInr: 1.0 },
     { code: 'USD', symbol: '$', name: 'US Dollar', defaultInr: 94.55 },
-    { code: 'EUR', symbol: '€', name: 'Euro', defaultInr: 109.81 },
-    { code: 'GBP', symbol: '£', name: 'British Pound', defaultInr: 127.87 },
-    { code: 'AED', symbol: 'د.إ', name: 'UAE Dirham', defaultInr: 25.74 },
+    { code: 'EUR', symbol: 'â‚¬', name: 'Euro', defaultInr: 109.81 },
+    { code: 'GBP', symbol: 'Â£', name: 'British Pound', defaultInr: 127.87 },
+    { code: 'AED', symbol: 'Ø¯.Ø¥', name: 'UAE Dirham', defaultInr: 25.74 },
     { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar', defaultInr: 68.37 },
     { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', defaultInr: 68.24 },
-    { code: 'JPY', symbol: '¥', name: 'Japanese Yen', defaultInr: 0.61 },
+    { code: 'JPY', symbol: 'Â¥', name: 'Japanese Yen', defaultInr: 0.61 },
     { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', defaultInr: 74.63 },
     { code: 'CHF', symbol: 'CHF', name: 'Swiss Franc', defaultInr: 116.74 },
     { code: 'SAR', symbol: 'SAR', name: 'Saudi Riyal', defaultInr: 25.21 },
@@ -283,7 +283,7 @@ async function initCurrencyDropdown(selectedCurCode) {
         if (c.code === 'INR') {
             inrCost = 1.0;
             rate = 1.0;
-            opt.textContent = `Indian Rupee (₹)`;
+            opt.textContent = `Indian Rupee (â‚¹)`;
         } else {
             if (liveRatesMap && liveRatesMap[c.code] && liveRatesMap[c.code] > 0) {
                 rate = liveRatesMap[c.code];
@@ -327,7 +327,7 @@ function updateCurrencyDisplay() {
     if (activeBadge) activeBadge.textContent = `${curCode} (${curSym})`;
 
     const rateBadge = document.getElementById("currentRateBadge");
-    if (rateBadge) rateBadge.textContent = curCode === 'INR' ? "" : `1 ${curCode} = ₹${inrCost.toFixed(2)}`;
+    if (rateBadge) rateBadge.textContent = curCode === 'INR' ? "" : `1 ${curCode} = â‚¹${inrCost.toFixed(2)}`;
 }
 
 async function selectCurrency(curCode, curSym) {
@@ -359,7 +359,7 @@ async function selectCurrency(curCode, curSym) {
         });
         const data = await res.json();
         if (data.status === "success") {
-            const costMsg = curCode === 'INR' ? 'Base Currency: ₹1.00' : `1 ${curCode} ≈ ₹${inrCost.toFixed(2)} INR`;
+            const costMsg = curCode === 'INR' ? 'Base Currency: â‚¹1.00' : `1 ${curCode} â‰ˆ â‚¹${inrCost.toFixed(2)} INR`;
             window.showToast(`Currency set to ${curCode} (${curSym}). Exchange rate: ${costMsg}!`, "success");
         } else {
             console.warn("Currency update response:", data);
@@ -389,7 +389,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const mobile = window.contactNumber.read();
         const currencySelect = document.getElementById("selCurrency");
         const currencyCode = currencySelect.value;
-        const currencySymbol = currencySelect.options[currencySelect.selectedIndex].getAttribute("data-symbol") || "₹";
+        const currencySymbol = currencySelect.options[currencySelect.selectedIndex].getAttribute("data-symbol") || "â‚¹";
 
         if (!fullName || !username || !email) {
             window.showToast("Please fill in all required fields.", "warning");

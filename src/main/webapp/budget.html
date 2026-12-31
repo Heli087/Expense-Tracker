@@ -30,7 +30,7 @@
 <div class="app-wrapper">
     <!-- ================= SIDEBAR ================= -->
     <aside class="app-sidebar">
-        <a href="home.html" class="sidebar-brand" title="Home">
+        <a href="home" class="sidebar-brand" title="Home">
             <div class="sidebar-brand-icon">
                 <i class="fa-solid fa-wallet"></i>
             </div>
@@ -42,44 +42,44 @@
 
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main</div>
-            <a class="nav-link" href="dashboard.html">
+            <a class="nav-link" href="dashboard">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </a>
-            <a class="nav-link" href="transHistory.html">
+            <a class="nav-link" href="transHistory">
                 <i class="fa-solid fa-receipt"></i>
                 <span>Expenses</span>
             </a>
-            <a class="nav-link active" href="budget.html">
+            <a class="nav-link active" href="budget">
                 <i class="fa-solid fa-bullseye"></i>
                 <span>Budgets</span>
             </a>
 
             <div class="nav-section-title">Analytics</div>
-            <a class="nav-link" href="reports.html">
+            <a class="nav-link" href="reports">
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Reports</span>
             </a>
-            <a class="nav-link" href="search.html">
+            <a class="nav-link" href="search">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <span>Search</span>
             </a>
 
             <div class="nav-section-title">Financial</div>
-            <a class="nav-link" href="previousyear.html">
+            <a class="nav-link" href="previousyear">
                 <i class="fa-solid fa-calendar-days"></i>
                 <span>Financial Years</span>
             </a>
 
             <div class="nav-section-title">Account</div>
-            <a class="nav-link" href="settings.html">
+            <a class="nav-link" href="settings">
                 <i class="fa-solid fa-gear"></i>
                 <span>Settings</span>
             </a>
         </nav>
 
         <div class="sidebar-footer">
-            <a href="settings.html" class="sidebar-user-pill">
+            <a href="settings" class="sidebar-user-pill">
                 <div class="sidebar-user-avatar user-avatar-initial">U</div>
                 <div class="overflow-hidden">
                     <div class="fw-bold small text-truncate" id="sidebarUserName">Loading...</div>
@@ -118,7 +118,7 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end border-0 rounded-4 mt-2">
                         <li><h6 class="dropdown-header" id="navbarUserName">User</h6></li>
-                        <li><a class="dropdown-item py-2" href="settings.html"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
+                        <li><a class="dropdown-item py-2" href="settings"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
                     </ul>
@@ -175,14 +175,14 @@
                 </div>
                 <div class="d-flex align-items-center gap-3">
                     <div class="text-end d-none d-sm-block">
-                        <div class="fw-bold" id="budgetWarningAmounts">Spent: ₹0.00 | Rem: ₹0.00</div>
+                        <div class="fw-bold" id="budgetWarningAmounts">Spent: â‚¹0.00 | Rem: â‚¹0.00</div>
                         <span class="small" id="budgetWarningPct">0% used</span>
                     </div>
                     <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#setMonthlyBudgetModal" onclick="openMonthlyBudgetModal()">Adjust Budget</button>
                 </div>
             </div>
 
-            <!-- OVERALL FINANCIAL FLOW & BUDGET CARDS (Income → Expenses → Savings) -->
+            <!-- OVERALL FINANCIAL FLOW & BUDGET CARDS (Income â†’ Expenses â†’ Savings) -->
             <div class="row g-3 mb-4">
                 <!-- 1. Total Income -->
                 <div class="col-12 col-sm-6 col-xl">
@@ -193,7 +193,7 @@
                                 <i class="fa-solid fa-wallet"></i>
                             </div>
                         </div>
-                        <h4 class="fw-bold mb-1" style="color: var(--soft-success);" id="budgetIncome">₹0.00</h4>
+                        <h4 class="fw-bold mb-1" style="color: var(--soft-success);" id="budgetIncome">â‚¹0.00</h4>
                         <span class="small text-muted">Money received</span>
                     </div>
                 </div>
@@ -207,7 +207,7 @@
                                 <i class="fa-solid fa-bullseye"></i>
                             </div>
                         </div>
-                        <h4 class="fw-bold mb-1 text-primary" id="budgetLimit">₹0.00</h4>
+                        <h4 class="fw-bold mb-1 text-primary" id="budgetLimit">â‚¹0.00</h4>
                         <span class="small text-muted" id="budgetPeriodLabel">Target limit</span>
                     </div>
                 </div>
@@ -221,7 +221,7 @@
                                 <i class="fa-solid fa-receipt"></i>
                             </div>
                         </div>
-                        <h4 class="fw-bold mb-1" style="color: var(--soft-danger);" id="budgetSpent">₹0.00</h4>
+                        <h4 class="fw-bold mb-1" style="color: var(--soft-danger);" id="budgetSpent">â‚¹0.00</h4>
                         <span class="small text-muted" id="budgetUsageLabel">0% used</span>
                     </div>
                 </div>
@@ -235,7 +235,7 @@
                                 <i class="fa-solid fa-scale-balanced"></i>
                             </div>
                         </div>
-                        <h4 class="fw-bold mb-1" id="budgetRemaining">₹0.00</h4>
+                        <h4 class="fw-bold mb-1" id="budgetRemaining">â‚¹0.00</h4>
                         <span class="small text-muted">Budget left</span>
                     </div>
                 </div>
@@ -249,8 +249,8 @@
                                 <i class="fa-solid fa-piggy-bank"></i>
                             </div>
                         </div>
-                        <h4 class="fw-bold mb-1" id="budgetNetSavings">₹0.00</h4>
-                        <span class="small text-muted">Income − Spent</span>
+                        <h4 class="fw-bold mb-1" id="budgetNetSavings">â‚¹0.00</h4>
+                        <span class="small text-muted">Income âˆ’ Spent</span>
                     </div>
                 </div>
             </div>
@@ -262,7 +262,7 @@
                         <h5 class="fw-bold mb-0">Category Limits</h5>
                         <span class="text-muted small">Limit what you spend in each category</span>
                     </div>
-                    <a href="transHistory.html#categories" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                    <a href="transHistory#categories" class="btn btn-sm btn-outline-primary rounded-pill px-3">
                         <i class="fa-solid fa-tags me-1"></i> Manage Categories
                     </a>
                 </div>
@@ -289,9 +289,9 @@
             <form id="monthlyBudgetForm">
                 <div class="modal-body p-4">
                     <div class="mb-3">
-                        <label for="modalBudgetAmount" class="form-label fw-semibold small">Amount (<span class="currency-symbol-label">₹</span>) <span class="text-danger">*</span></label>
+                        <label for="modalBudgetAmount" class="form-label fw-semibold small">Amount (<span class="currency-symbol-label">â‚¹</span>) <span class="text-danger">*</span></label>
                         <div class="input-group">
-                            <span class="input-group-text currency-symbol-label">₹</span>
+                            <span class="input-group-text currency-symbol-label">â‚¹</span>
                             <input type="number" step="any" min="0.01" id="modalBudgetAmount" class="form-control" placeholder="15000" required>
                         </div>
                     </div>
@@ -353,9 +353,9 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="modalCatBudgetAmount" class="form-label fw-semibold small">Spending Limit (<span class="currency-symbol-label">₹</span>) <span class="text-danger">*</span></label>
+                        <label for="modalCatBudgetAmount" class="form-label fw-semibold small">Spending Limit (<span class="currency-symbol-label">â‚¹</span>) <span class="text-danger">*</span></label>
                         <div class="input-group">
-                            <span class="input-group-text currency-symbol-label">₹</span>
+                            <span class="input-group-text currency-symbol-label">â‚¹</span>
                             <input type="number" step="any" min="0.01" id="modalCatBudgetAmount" class="form-control" placeholder="e.g. 500" required>
                         </div>
                         <div class="form-text">Set the maximum spending threshold for this category.</div>
@@ -573,7 +573,7 @@ async function fetchAndRenderBudgets() {
             
             const remEl = document.getElementById("budgetRemaining");
             if (remEl) {
-                remEl.textContent = limit > 0 ? (window.formatCurrency ? (rem < 0 ? "-" : "") + window.formatCurrency(Math.abs(rem)) : sym + rem.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})) : "—";
+                remEl.textContent = limit > 0 ? (window.formatCurrency ? (rem < 0 ? "-" : "") + window.formatCurrency(Math.abs(rem)) : sym + rem.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})) : "â€”";
                 remEl.style.color = rem >= 0 ? "var(--app-primary)" : "var(--soft-danger)";
             }
 
@@ -653,7 +653,7 @@ async function fetchAndRenderBudgets() {
 function renderCategoryBudgetsList(categories, sym) {
     const container = document.getElementById("categoryBudgetList");
     if (!categories || categories.length === 0) {
-        container.innerHTML = `<div class="text-center py-4 text-muted small">No expense categories yet. <a href="transHistory.html#add">Add an expense</a> to create one.</div>`;
+        container.innerHTML = `<div class="text-center py-4 text-muted small">No expense categories yet. <a href="transHistory#add">Add an expense</a> to create one.</div>`;
         return;
     }
 

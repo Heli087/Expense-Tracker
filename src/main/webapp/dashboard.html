@@ -64,7 +64,7 @@
 <div class="app-wrapper">
     <!-- ================= SIDEBAR ================= -->
     <aside class="app-sidebar">
-        <a href="home.html" class="sidebar-brand" title="Home">
+        <a href="home" class="sidebar-brand" title="Home">
             <div class="sidebar-brand-icon">
                 <i class="fa-solid fa-wallet"></i>
             </div>
@@ -76,44 +76,44 @@
 
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main</div>
-            <a class="nav-link active" href="dashboard.html">
+            <a class="nav-link active" href="dashboard">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </a>
-            <a class="nav-link" href="transHistory.html">
+            <a class="nav-link" href="transHistory">
                 <i class="fa-solid fa-receipt"></i>
                 <span>Expenses</span>
             </a>
-            <a class="nav-link" href="budget.html">
+            <a class="nav-link" href="budget">
                 <i class="fa-solid fa-bullseye"></i>
                 <span>Budgets</span>
             </a>
 
             <div class="nav-section-title">Analytics</div>
-            <a class="nav-link" href="reports.html">
+            <a class="nav-link" href="reports">
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Reports</span>
             </a>
-            <a class="nav-link" href="search.html">
+            <a class="nav-link" href="search">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <span>Search</span>
             </a>
 
             <div class="nav-section-title">Financial</div>
-            <a class="nav-link" href="previousyear.html">
+            <a class="nav-link" href="previousyear">
                 <i class="fa-solid fa-calendar-days"></i>
                 <span>Financial Years</span>
             </a>
 
             <div class="nav-section-title">Account</div>
-            <a class="nav-link" href="settings.html">
+            <a class="nav-link" href="settings">
                 <i class="fa-solid fa-gear"></i>
                 <span>Settings</span>
             </a>
         </nav>
 
         <div class="sidebar-footer">
-            <a href="settings.html" class="sidebar-user-pill">
+            <a href="settings" class="sidebar-user-pill">
                 <div class="sidebar-user-avatar user-avatar-initial">U</div>
                 <div class="overflow-hidden">
                     <div class="fw-bold small text-truncate" id="sidebarUserName">Loading...</div>
@@ -152,7 +152,7 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end border-0 rounded-4 mt-2">
                         <li><h6 class="dropdown-header" id="navbarUserName">User</h6></li>
-                        <li><a class="dropdown-item py-2" href="settings.html"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
+                        <li><a class="dropdown-item py-2" href="settings"><i class="fa-solid fa-user me-2 text-primary"></i>Profile Settings</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
                     </ul>
@@ -176,10 +176,10 @@
                     </div>
 
                     <div class="d-flex align-items-center gap-2 dash-action-btns">
-                        <a href="transHistory.html#add" class="btn btn-primary rounded-pill px-3" style="height: 38px; display: inline-flex; align-items: center;">
+                        <a href="transHistory#add" class="btn btn-primary rounded-pill px-3" style="height: 38px; display: inline-flex; align-items: center;">
                             <i class="fa-solid fa-plus me-1"></i> Add Expense
                         </a>
-                        <a href="budget.html" class="btn btn-outline-primary rounded-pill px-3" style="height: 38px; display: inline-flex; align-items: center;">
+                        <a href="budget" class="btn btn-outline-primary rounded-pill px-3" style="height: 38px; display: inline-flex; align-items: center;">
                             <i class="fa-solid fa-sliders me-1"></i> Manage Budget
                         </a>
                     </div>
@@ -213,10 +213,10 @@
                 </div>
                 <div class="d-flex align-items-center gap-3">
                     <div class="text-end d-none d-sm-block">
-                        <div class="fw-bold" id="dashBudgetWarningStats">₹0 / ₹0</div>
+                        <div class="fw-bold" id="dashBudgetWarningStats">â‚¹0 / â‚¹0</div>
                         <span class="small text-muted" id="dashBudgetWarningPct">0% used</span>
                     </div>
-                    <a href="budget.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">Manage Budget</a>
+                    <a href="budget" class="btn btn-sm btn-outline-primary rounded-pill px-3">Manage Budget</a>
                 </div>
             </div>
 
@@ -244,7 +244,7 @@
                             <div>
                                 <h6 class="fw-bold mb-1 text-truncate" id="insightTopCategory">Analyzing...</h6>
                                 <div class="d-flex align-items-center justify-content-between small text-muted">
-                                    <span id="insightTopCategoryAmt">₹0.00</span>
+                                    <span id="insightTopCategoryAmt">â‚¹0.00</span>
                                     <span class="badge badge-soft-danger rounded-pill px-2" id="insightTopCategoryPct">0%</span>
                                 </div>
                             </div>
@@ -273,7 +273,7 @@
                                 <i class="fa-solid fa-piggy-bank text-success"></i>
                             </div>
                             <div>
-                                <h6 class="fw-bold mb-1" id="insightSavingsVal">₹0.00</h6>
+                                <h6 class="fw-bold mb-1" id="insightSavingsVal">â‚¹0.00</h6>
                                 <div class="small text-muted" id="insightSavingsDesc">0% retention rate</div>
                             </div>
                         </div>
@@ -301,7 +301,7 @@
                                 <i class="fa-solid fa-calculator text-primary"></i>
                             </div>
                             <div>
-                                <h6 class="fw-bold mb-1" id="insightEstSavings">₹0.00</h6>
+                                <h6 class="fw-bold mb-1" id="insightEstSavings">â‚¹0.00</h6>
                                 <div class="small text-muted" id="insightEstSavingsDesc">Projected month-end</div>
                             </div>
                         </div>
@@ -322,7 +322,7 @@
                         </div>
                         <div class="d-flex align-items-baseline gap-1 mb-1">
                             <span class="fs-4 fw-bold" style="color: var(--soft-success);">+</span>
-                            <h3 class="fw-bold mb-0" style="color: var(--soft-success);" id="dashTotalIncome"><span class="currency-symbol-label">₹</span>0.00</h3>
+                            <h3 class="fw-bold mb-0" style="color: var(--soft-success);" id="dashTotalIncome"><span class="currency-symbol-label">â‚¹</span>0.00</h3>
                         </div>
                     </div>
                 </div>
@@ -338,7 +338,7 @@
                         </div>
                         <div class="d-flex align-items-baseline gap-1 mb-1">
                             <span class="fs-4 fw-bold" style="color: var(--soft-danger);">-</span>
-                            <h3 class="fw-bold mb-0" style="color: var(--soft-danger);" id="dashTotalExpense"><span class="currency-symbol-label">₹</span>0.00</h3>
+                            <h3 class="fw-bold mb-0" style="color: var(--soft-danger);" id="dashTotalExpense"><span class="currency-symbol-label">â‚¹</span>0.00</h3>
                         </div>
                     </div>
                 </div>
@@ -352,7 +352,7 @@
                                 <i class="fa-solid fa-piggy-bank"></i>
                             </div>
                         </div>
-                        <h3 class="fw-bold mb-1" id="dashNetSavings"><span class="currency-symbol-label">₹</span>0.00</h3>
+                        <h3 class="fw-bold mb-1" id="dashNetSavings"><span class="currency-symbol-label">â‚¹</span>0.00</h3>
                     </div>
                 </div>
 
@@ -366,11 +366,11 @@
                             </div>
                         </div>
                         <div class="d-flex align-items-baseline gap-1 mb-1">
-                            <h3 class="fw-bold mb-0" id="dashBudgetRemaining"><span class="currency-symbol-label">₹</span>0.00</h3>
+                            <h3 class="fw-bold mb-0" id="dashBudgetRemaining"><span class="currency-symbol-label">â‚¹</span>0.00</h3>
                             <span class="small text-muted">left</span>
                         </div>
                         <div class="d-flex justify-content-between small text-muted mb-1">
-                            <span>Cap: <strong id="dashMonthlyBudget"><span class="currency-symbol-label">₹</span>0.00</strong></span>
+                            <span>Cap: <strong id="dashMonthlyBudget"><span class="currency-symbol-label">â‚¹</span>0.00</strong></span>
                             <span id="dashBudgetPercentText">0%</span>
                         </div>
                         <div class="progress rounded-pill" style="height: 6px; background-color: var(--sidebar-border);">
@@ -422,7 +422,7 @@
                             <div>
                                 <h5 class="fw-bold mb-0">Spending by Category</h5>
                             </div>
-                            <a href="transHistory.html#categories" class="btn btn-sm btn-outline-primary rounded-pill px-3">Manage</a>
+                            <a href="transHistory#categories" class="btn btn-sm btn-outline-primary rounded-pill px-3">Manage</a>
                         </div>
                         <div id="dashCategoryList" class="d-flex flex-column gap-2">
                             <div class="text-center py-3 text-muted small">Loading categories...</div>
@@ -433,7 +433,7 @@
                     <div class="card p-4">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <h5 class="fw-bold mb-0">Financial Year</h5>
-                            <a href="previousyear.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">All Years</a>
+                            <a href="previousyear" class="btn btn-sm btn-outline-primary rounded-pill px-3">All Years</a>
                         </div>
                         <div class="p-3 rounded-3 mt-2" style="background-color: var(--app-bg);">
                             <div class="d-flex align-items-center gap-2 mb-1">
@@ -860,7 +860,7 @@ async function loadDashboardStats() {
             const pct = monthlyBudget > 0 ? Math.min(100, Math.round((expense / monthlyBudget) * 100)) : 0;
 
             document.getElementById("dashMonthlyBudget").textContent = monthlyBudget > 0 ? window.formatCurrency(monthlyBudget) : "Not set";
-            document.getElementById("dashBudgetRemaining").textContent = monthlyBudget > 0 ? window.formatCurrency(budgetRemaining) : "—";
+            document.getElementById("dashBudgetRemaining").textContent = monthlyBudget > 0 ? window.formatCurrency(budgetRemaining) : "â€”";
             document.getElementById("dashBudgetPercentText").textContent = monthlyBudget > 0 ? pct + "% used" : "No limit";
 
             const pBar = document.getElementById("dashBudgetProgressBar");

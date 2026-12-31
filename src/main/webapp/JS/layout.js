@@ -188,7 +188,7 @@
             });
 
             if (response.status === 401) {
-                window.location.href = basePath + 'login.html';
+                window.location.href = basePath + 'login';
                 return;
             }
 
@@ -233,11 +233,11 @@
                 });
 
             } else {
-                window.location.href = basePath + 'login.html';
+                window.location.href = basePath + 'login';
             }
         } catch (error) {
             console.error('Session check error:', error);
-            window.location.href = basePath + 'login.html';
+            window.location.href = basePath + 'login';
         }
     }
 
@@ -255,7 +255,7 @@
             console.error('Logout error:', err);
         } finally {
             sessionStorage.removeItem('user_currency');
-            window.location.href = basePath + 'login.html';
+            window.location.href = basePath + 'login';
         }
     };
 
@@ -286,16 +286,17 @@
        6. Active Navigation Auto-Highlight
        ========================================================================== */
     function highlightActiveNavLink() {
-        const currentPath = window.location.pathname.split('/').pop() || 'dashboard.html';
+        const cleanPage = (p) => (p || '').split('?')[0].split('#')[0].replace(/\.html$/i, '');
+        const currentPath = cleanPage(window.location.pathname.split('/').pop()) || 'dashboard';
         const navLinks = document.querySelectorAll('.sidebar-nav .nav-link');
 
         navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            const isTransMatch = (href === 'transHistory.html' || href === 'transaction.html') &&
-                                 (currentPath === 'transHistory.html' || currentPath === 'transaction.html');
-            if (href && (href === currentPath || (currentPath === '' && href === 'dashboard.html') || isTransMatch)) {
+            const href = cleanPage(link.getAttribute('href'));
+            const isTransMatch = (href === 'transHistory' || href === 'transaction') &&
+                                 (currentPath === 'transHistory' || currentPath === 'transaction');
+            if (href && (href === currentPath || isTransMatch)) {
                 link.classList.add('active');
-            } else if (href && !href.startsWith('#')) {
+            } else if (href && !link.getAttribute('href').startsWith('#')) {
                 link.classList.remove('active');
             }
         });
@@ -503,7 +504,7 @@
                         icon: 'fa-triangle-exclamation',
                         title: 'Monthly Budget Exceeded!',
                         text: `You have spent ${sym}${spent.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} of your ${sym}${limit.toLocaleString()} budget (${pct}% used).`,
-                        link: basePath + 'budget.html'
+                        link: basePath + 'budget'
                     });
                 } else if (pct >= 80) {
                     notifications.push({
@@ -511,7 +512,7 @@
                         icon: 'fa-triangle-exclamation',
                         title: 'Budget Alert (80%+ Reached)',
                         text: `You have used ${pct}% of your budget. Only ${sym}${rem.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} remaining.`,
-                        link: basePath + 'budget.html'
+                        link: basePath + 'budget'
                     });
                 }
             }
@@ -530,7 +531,7 @@
                                 icon: 'fa-circle-exclamation',
                                 title: `Category Limit Exceeded: ${c.categoryName}`,
                                 text: `${sym}${cSpent.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} spent of ${sym}${cBudget.toLocaleString()} limit.`,
-                                link: basePath + 'budget.html'
+                                link: basePath + 'budget'
                             });
                         } else if (cPct >= 80) {
                             notifications.push({
@@ -538,7 +539,7 @@
                                 icon: 'fa-triangle-exclamation',
                                 title: `Category Warning: ${c.categoryName}`,
                                 text: `${cPct}% of category spending cap consumed.`,
-                                link: basePath + 'budget.html'
+                                link: basePath + 'budget'
                             });
                         }
                     }
@@ -557,7 +558,7 @@
                             icon: 'fa-receipt',
                             title: 'High Spending Notice',
                             text: `Recent transaction of ${window.formatCurrency(highTx.amount)} on ${highTx.categoryName || 'Expense'}.`,
-                            link: basePath + 'transHistory.html'
+                            link: basePath + 'transHistory'
                         });
                     }
                 }
@@ -576,7 +577,7 @@
                         icon: 'fa-piggy-bank',
                         title: 'Savings Update',
                         text: `You have retained ${sym}${sav.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} (${rate}% savings rate) this period.`,
-                        link: basePath + 'reports.html'
+                        link: basePath + 'reports'
                     });
                 } else if (exp > inc && exp > 0) {
                     notifications.push({
@@ -584,7 +585,7 @@
                         icon: 'fa-chart-line-down',
                         title: 'Negative Cash Flow',
                         text: `Expenses exceed income by ${sym}${Math.abs(sav).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}.`,
-                        link: basePath + 'reports.html'
+                        link: basePath + 'reports'
                     });
                 }
             }
@@ -706,7 +707,7 @@
             globalSearch.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     const q = globalSearch.value.trim();
-                    window.location.href = basePath + 'search.html' + (q ? '?keyword=' + encodeURIComponent(q) : '');
+                    window.location.href = basePath + 'search' + (q ? '?keyword=' + encodeURIComponent(q) : '');
                 }
             });
         }

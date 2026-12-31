@@ -210,7 +210,7 @@
                         </div>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
-                            <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+                            <input type="password" class="form-control" id="loginPassword" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="current-password">
                             <button class="btn btn-outline-secondary" type="button" id="toggleLoginPasswordBtn" title="Toggle password visibility">
                                 <i class="fa-regular fa-eye" id="loginPasswordEye"></i>
                             </button>
@@ -362,7 +362,7 @@
                 if (res.ok) {
                     const data = await res.json();
                     if (data && data.status === "logged_in") {
-                        window.location.replace("dashboard.html");
+                        window.location.replace("dashboard");
                     }
                 }
             } catch (_) {}
@@ -404,7 +404,7 @@
 
                 const data = await response.json();
                 if (data.status === "success") {
-                    window.location.href = "dashboard.html";
+                    window.location.href = "dashboard";
                 } else {
                     showAlert(data.message || "Invalid email or password.", "danger");
                     loginSubmitBtn.disabled = false;
